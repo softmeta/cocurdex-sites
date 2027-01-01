@@ -95,12 +95,12 @@ function CodeBlock({ code }: { code: string }) {
 }
 
 const cliLines = [
-  "cocurdex .",
-  'cocurdex issue create --title "Fix login" --priority high',
-  "cocurdex session list --json",
-  "cocurdex team get --lead <session-id>",
-  'cocurdex search "rate limit" --kind note',
-  "cocurdex skills install --scope project",
+  "windilo .",
+  'windilo issue create --title "Fix login" --priority high',
+  "windilo session list --json",
+  "windilo team get --lead <session-id>",
+  'windilo search "rate limit" --kind note',
+  "windilo skills install --scope project",
 ];
 
 export function HomePage({ locale }: { locale: SiteLocale }) {
@@ -159,7 +159,7 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
                 </Link>
               </div>
               <p className="mt-6 font-mono text-[0.8125rem] text-fd-muted-foreground">
-                <span className="text-fd-primary">$</span> cocurdex .
+                <span className="text-fd-primary">$</span> windilo .
               </p>
             </div>
             <ul className="mx-auto mt-14 grid max-w-5xl list-none gap-px overflow-hidden rounded-xl border border-fd-border bg-fd-border p-0 text-left sm:grid-cols-2 lg:grid-cols-3">
@@ -325,7 +325,7 @@ export function HomePage({ locale }: { locale: SiteLocale }) {
           <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
             <div className="overflow-hidden rounded-xl border border-fd-border bg-fd-card">
               <div className="flex h-9 items-center border-fd-border border-b bg-fd-muted/50 px-4 font-mono text-[0.6875rem] text-fd-muted-foreground">
-                zsh — cocurdex
+                zsh — windilo
               </div>
               <pre className="m-0 overflow-x-auto p-5 font-mono text-[0.8125rem] leading-7">
                 {cliLines.map((cmd) => (

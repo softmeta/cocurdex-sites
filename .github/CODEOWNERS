@@ -1,6 +1,6 @@
 # 高风险路径必须由仓库所有者审查。
 # 登录名取自 git 历史，不是猜测：
-# 本仓库与 softmeta/cocurdex 的人类提交都是 ladieman217。
+# 本仓库与 softmeta/windilo 的人类提交都是 ladieman217。
 
 /.github/ @ladieman217
 /.cursor/ @ladieman217

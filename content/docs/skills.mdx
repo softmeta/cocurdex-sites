@@ -1,24 +1,24 @@
 ---
 title: Skills
-description: Install and use Cocurdex product skills (cocurdex-*) for notes, issues, slide decks, teams, assistants, settings, and shipping work.
+description: Install and use Windilo product skills (windilo-*) for notes, issues, slide decks, teams, assistants, settings, and shipping work.
 ---
 
-**Product skills** teach agents how to work with Cocurdex notes, issues, slide decks, and the product knowledge flow. Skill names are **namespaced** with the `cocurdex-` prefix so they do not clash with other global skills.
+**Product skills** teach agents how to work with Windilo notes, issues, slide decks, and the product knowledge flow. Skill names are **namespaced** with the `windilo-` prefix so they do not clash with other global skills.
 
 Skills are **not auto-installed**. Install from **Settings → Connections**, on the **Skills** tab, or from the CLI.
 
-**Settings → Connections**, on the **Skills** tab, is also the manager for skills that are not in the product pack. **Discover** searches skills.sh. You can also read a GitHub repository (`owner/repo` or a URL) or a folder on this computer and pick which skills to install. An installed skill opens as **Preview** or **Source**; a shortened preview says to open the file for the rest. **Check for updates** and **Review update** show the changed files before you apply them. **Remove** deletes the skill for every agent that can see it and keeps a backup under `skill-backups` for 14 days. **Restore** puts a locally edited Cocurdex skill back to the built-in copy.
+**Settings → Connections**, on the **Skills** tab, is also the manager for skills that are not in the product pack. **Discover** searches skills.sh. You can also read a GitHub repository (`owner/repo` or a URL) or a folder on this computer and pick which skills to install. An installed skill opens as **Preview** or **Source**; a shortened preview says to open the file for the rest. **Check for updates** and **Review update** show the changed files before you apply them. **Remove** deletes the skill for every agent that can see it and keeps a backup under `skill-backups` for 14 days. **Restore** puts a locally edited Windilo skill back to the built-in copy.
 
 On a wide pane the list sits beside the detail, on the installed list and on **Discover**. On a narrow pane only the list is shown. Choosing a row opens the detail across the pane. **Back to list** returns to the list.
 
 ## Install
 
 ```bash
-cocurdex skills list
-cocurdex skills status --scope project
-cocurdex skills install --scope project
+windilo skills list
+windilo skills status --scope project
+windilo skills install --scope project
 # or into ~/.agents/skills
-cocurdex skills install --scope global
+windilo skills install --scope global
 ```
 
 | Scope | Meaning |
@@ -26,10 +26,10 @@ cocurdex skills install --scope global
 | `project` | Install under the workspace's `.agents/skills` (`--root` defaults to `cwd`) |
 | `global` | Install into `~/.agents/skills` |
 
-Managed installs write a marker file so Cocurdex can update or remove its own pack. Updating a managed install also deletes skills that were retired from the pack, so old names do not linger. If skills already exist **without** that marker, install reports a conflict — rename or remove the conflicting folders and retry.
+Managed installs write a marker file so Windilo can update or remove its own pack. Updating a managed install also deletes skills that were retired from the pack, so old names do not linger. If skills already exist **without** that marker, install reports a conflict — rename or remove the conflicting folders and retry.
 
 ```bash
-cocurdex skills remove --scope project
+windilo skills remove --scope project
 ```
 
 ## Where agents find skills
@@ -56,44 +56,44 @@ The last directory that contains a skill name is the one in the menu. Every work
 
 | Skill | Purpose |
 | --- | --- |
-| `cocurdex-note` | Create, update, and link notes — including PRDs and technical specs — through the CLI |
-| `cocurdex-issue` | Create, list, move, and refine issues; also answers to “todo”, “ticket”, and “backlog” |
-| `cocurdex-deck` | Create and revise [slide decks](/docs/decks/), check them, and export PPTX or PDF. Invoke it as `/cocurdex-deck` |
-| `cocurdex-ship` | Implement an issue or spec note, run the project's checks, and move the issue through its columns. You invoke it explicitly; agents do not start it on their own |
-| `cocurdex-team` | Lead an [agent team](/docs/teams/#agent-teams): decide when a team helps, brief teammates, merge their reports |
-| `cocurdex-settings` | Inspect and change app and project settings through the `settings_*` agent tools |
-| `cocurdex-persona` | Create and talk to [assistants](/docs/assistants/), manage their routines, and hand repository work to a work session, from the CLI. Invoke it as `/cocurdex-persona` |
+| `windilo-note` | Create, update, and link notes — including PRDs and technical specs — through the CLI |
+| `windilo-issue` | Create, list, move, and refine issues; also answers to “todo”, “ticket”, and “backlog” |
+| `windilo-deck` | Create and revise [slide decks](/docs/decks/), check them, and export PPTX or PDF. Invoke it as `/windilo-deck` |
+| `windilo-ship` | Implement an issue or spec note, run the project's checks, and move the issue through its columns. You invoke it explicitly; agents do not start it on their own |
+| `windilo-team` | Lead an [agent team](/docs/teams/#agent-teams): decide when a team helps, brief teammates, merge their reports |
+| `windilo-settings` | Inspect and change app and project settings through the `settings_*` agent tools |
+| `windilo-persona` | Create and talk to [assistants](/docs/assistants/), manage their routines, and hand repository work to a work session, from the CLI. Invoke it as `/windilo-persona` |
 
 Todo, ticket, and backlog item all mean **issue** — one pool, not separate trackers.
 
 <Callout title="Retired skills">
-Earlier packs also shipped `cocurdex-ask`, `cocurdex-grill`, `cocurdex-prd`, `cocurdex-spec`, `cocurdex-todo`, `cocurdex-ticket`, `cocurdex-link`, and `cocurdex-layout`. Their useful parts were folded into `cocurdex-note` and `cocurdex-issue`; reinstalling or updating the pack removes the old folders.
+Earlier packs also shipped `windilo-ask`, `windilo-grill`, `windilo-prd`, `windilo-spec`, `windilo-todo`, `windilo-ticket`, `windilo-link`, and `windilo-layout`. Their useful parts were folded into `windilo-note` and `windilo-issue`; reinstalling or updating the pack removes the old folders.
 </Callout>
 
 ## Recommended product flow
 
 ```text
-/cocurdex-note   (PRD or spec as a note)
-  → /cocurdex-issue  (slice into issues)
-  → /cocurdex-ship   (implement one issue)
+/windilo-note   (PRD or spec as a note)
+  → /windilo-issue  (slice into issues)
+  → /windilo-ship   (implement one issue)
 ```
 
 | Step | Skill | Writes |
 | --- | --- | --- |
-| Requirements and design | `/cocurdex-note` | Private notes (PRDs, specs, free-form) |
-| Board work | `/cocurdex-issue` | Issues via `cocurdex issue …` |
-| Implement | `/cocurdex-ship` | Code + issue status updates |
+| Requirements and design | `/windilo-note` | Private notes (PRDs, specs, free-form) |
+| Board work | `/windilo-issue` | Issues via `windilo issue …` |
+| Implement | `/windilo-ship` | Code + issue status updates |
 
-Slide decks sit beside that loop. `/cocurdex-deck` writes them with `cocurdex deck`.
+Slide decks sit beside that loop. `/windilo-deck` writes them with `windilo deck`.
 
 ## Privacy default
 
-PRDs, specs, notes, issues, and slide decks are **private app-owned data**. Opening a project folder is **not** permission to dump product docs into `.cocurdex/` or Markdown trees; publishing a note into a repository needs an explicit export.
+PRDs, specs, notes, issues, and slide decks are **private app-owned data**. Opening a project folder is **not** permission to dump product docs into `.windilo/` or Markdown trees; publishing a note into a repository needs an explicit export.
 
 Issue structure (list / create / move / validate) always goes through:
 
 ```bash
-cocurdex issue …
+windilo issue …
 ```
 
 Skills must not invent issue ids or rewrite status by hand-editing files.
@@ -104,10 +104,10 @@ Chat mode does not offer **Skill** in the **+** menu, or skills in the `/` menu.
 
 1. Install the skill pack (project or global).
 2. Start an agent session. Claude Agent, Codex, OpenCode, and ACP Registry agents load skills from the directories in [Where agents find skills](#where-agents-find-skills).
-3. Invoke with the slash form your agent supports (for example `/cocurdex-issue`), type `/` in a Work or assistant composer, or pick one from that composer's **+ → Skill** menu.
+3. Invoke with the slash form your agent supports (for example `/windilo-issue`), type `/` in a Work or assistant composer, or pick one from that composer's **+ → Skill** menu.
 4. Attach an issue or note from **+ → Issue** / **+ → Note**: the agent receives its full content in the prompt, so the skill does not need to fetch it again.
 
-Other non-product skills (`tdd`, code review, etc.) may still exist in your environment; product knowledge work should stay on the `cocurdex-*` set so data boundaries stay correct.
+Other non-product skills (`tdd`, code review, etc.) may still exist in your environment; product knowledge work should stay on the `windilo-*` set so data boundaries stay correct.
 
 ## Related
 

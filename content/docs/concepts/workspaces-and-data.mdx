@@ -1,11 +1,11 @@
 ---
 title: Workspaces and data
-description: How Cocurdex stores workspaces, notes, issues, slide decks, and search data on your machine — and what stays private.
+description: How Windilo stores workspaces, notes, issues, slide decks, and search data on your machine — and what stays private.
 ---
 
 ## Workspace
 
-A **workspace** is the project context Cocurdex attaches to — typically a directory on disk where agents, the terminal, and the editor operate.
+A **workspace** is the project context Windilo attaches to — typically a directory on disk where agents, the terminal, and the editor operate.
 
 | Property | Meaning |
 | --- | --- |
@@ -18,9 +18,9 @@ A workspace can include several source folders. Use **Edit workspace** to **Add 
 Open from the desktop UI or:
 
 ```bash
-cocurdex .
-cocurdex open /path/to/project
-cocurdex workspace list
+windilo .
+windilo open /path/to/project
+windilo workspace list
 ```
 
 Sessions and many product views are oriented around the active workspace. Notes, issues, and decks may optionally associate with a workspace id; they are not “files inside the project tree” by default. The Decks list shows every deck in one list.
@@ -29,7 +29,7 @@ The [local web client](/docs/devices-and-web/) on this computer — and any [pai
 
 ## App-owned data
 
-Notes, issues, slide decks, views, tags, links, and search indexes live in **app-owned storage** (`cocurdex.sqlite`), not as a dual-write Markdown tree.
+Notes, issues, slide decks, views, tags, links, and search indexes live in **app-owned storage** (`windilo.sqlite`), not as a dual-write Markdown tree.
 
 Important rules:
 
@@ -37,21 +37,21 @@ Important rules:
 2. The **CLI** is the supported external read/write boundary for automation and agents.  
 3. Markdown import/export is **explicit** — not a second live database.  
 4. Private table schemas and file paths are **not** a public API.  
-5. Upgrades **migrate** the database forward and keep your data. Before a migration, Cocurdex writes a `cocurdex.sqlite.pre-migration-<timestamp>` snapshot next to it and keeps the newest three.
-6. A database written by a **newer** app version is refused, never downgraded. Only a file that is not a Cocurdex database is replaced, and it is first moved aside as a `.bak-<timestamp>` file.
+5. Upgrades **migrate** the database forward and keep your data. Before a migration, Windilo writes a `windilo.sqlite.pre-migration-<timestamp>` snapshot next to it and keeps the newest three.
+6. A database written by a **newer** app version is refused, never downgraded. Only a file that is not a Windilo database is replaced, and it is first moved aside as a `.bak-<timestamp>` file.
 
 ### What lives where
 
 | Data | Authority |
 | --- | --- |
-| Notes, issues, slide decks, views, tags, links, FTS indexes | Daemon + `cocurdex.sqlite` |
-| Agent roles, team tasks, worktree settings, session records | Daemon + `cocurdex.sqlite` |
-| Assistants and routines | Daemon + `cocurdex.sqlite`. Deleting an assistant keeps its memories in the rsrs store |
+| Notes, issues, slide decks, views, tags, links, FTS indexes | Daemon + `windilo.sqlite` |
+| Agent roles, team tasks, worktree settings, session records | Daemon + `windilo.sqlite` |
+| Assistants and routines | Daemon + `windilo.sqlite`. Deleting an assistant keeps its memories in the rsrs store |
 | Installed ACP Registry agents | Recorded in app settings; downloaded binaries live in the app's data directory |
 | Managed git worktrees | Created by the daemon under the configured worktree root |
 | Project source files | Your workspace directory on disk |
 | Agent provider auth (e.g. Codex) | That tool’s own config (for example under `~/.codex`) |
-| Provider API keys Cocurdex stores | Desktop app: the system keyring only. Headless Linux: an owner-only (`0600`) `credentials.json` in the data directory. Headless macOS and Windows: the system keyring, or that file when the keyring is unavailable |
+| Provider API keys Windilo stores | Desktop app: the system keyring only. Headless Linux: an owner-only (`0600`) `credentials.json` in the data directory. Headless macOS and Windows: the system keyring, or that file when the keyring is unavailable |
 | Product skill files (optional) | Project or global skills directories after install |
 | Long-term memory | The local rsrs store at `~/.rsrs`, after you turn memory on. Optional multi-device sync uses an rsrs account; it stays off until you connect one. See [Memory](/docs/memory/) |
 
@@ -59,15 +59,15 @@ Important rules:
 
 | Platform | Default location |
 | --- | --- |
-| macOS | `~/Library/Application Support/Cocurdex` |
-| Windows | `%APPDATA%\Cocurdex` |
-| Linux | `$XDG_CONFIG_HOME/Cocurdex` (default `~/.config/Cocurdex`) |
+| macOS | `~/Library/Application Support/Windilo` |
+| Windows | `%APPDATA%\Windilo` |
+| Linux | `$XDG_CONFIG_HOME/Windilo` (default `~/.config/Windilo`) |
 
 This location stays the same across releases, so updates keep reading your existing data.
 
 ## Why this exists
 
-Path-as-identity file trees make stable IDs, transactions, full-text search, and backlinks harder. SQLite gives those properties without asking every tool to parse the repo. Agents keep interoperability through `cocurdex note|issue|deck|search …` instead of inventing parallel `.scratch` trees.
+Path-as-identity file trees make stable IDs, transactions, full-text search, and backlinks harder. SQLite gives those properties without asking every tool to parse the repo. Agents keep interoperability through `windilo note|issue|deck|search …` instead of inventing parallel `.scratch` trees.
 
 ## Daemon
 
@@ -78,10 +78,10 @@ The daemon:
 - Runs sessions, assistant routines, teams, script runs, and worktree setup  
 
 ```bash
-cocurdex daemon status
+windilo daemon status
 ```
 
-If CLI data commands fail, run `cocurdex daemon status`. The CLI packaged with the desktop app, and a headless install, start the daemon when they can. A development CLI that cannot start one tells you to open the desktop app. With **Keep running in the background** on, quitting the desktop app leaves its daemon running.
+If CLI data commands fail, run `windilo daemon status`. The CLI packaged with the desktop app, and a headless install, start the daemon when they can. A development CLI that cannot start one tells you to open the desktop app. With **Keep running in the background** on, quitting the desktop app leaves its daemon running.
 
 ## Cloud and team later
 
@@ -98,7 +98,7 @@ End-user behavior for sync will appear here as features ship.
 
 ## Safety checklist
 
-- Do not open or migrate `cocurdex.sqlite` in scripts  
+- Do not open or migrate `windilo.sqlite` in scripts  
 - Do not scrape private schema as an integration surface  
 - Prefer CLI `--json` and returned UUIDs  
 - Treat product notes, issues, and decks as private until you explicitly publish  

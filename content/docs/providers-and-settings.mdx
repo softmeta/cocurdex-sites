@@ -1,23 +1,23 @@
 ---
 title: Providers and settings
-description: Agent CLIs, provider configs, model catalogs, MCP servers, network proxy, git commit models, devices, the settings assistant, diagnostics, and other desktop settings in Cocurdex.
+description: Agent CLIs, provider configs, model catalogs, MCP servers, network proxy, git commit models, devices, the settings assistant, diagnostics, and other desktop settings in Windilo.
 ---
 
-Most Cocurdex configuration lives in the desktop app's **Settings**. This page covers the settings that change how agents and models behave — agent CLIs, providers, MCP, network, git, worktree environments, and devices.
+Most Windilo configuration lives in the desktop app's **Settings**. This page covers the settings that change how agents and models behave — agent CLIs, providers, MCP, network, git, worktree environments, and devices.
 
 ## Agent CLIs
 
 **Settings → Agent CLIs** lists every agent you can pick when starting a session. Built-in **Pi** is pinned at the top and cannot be disabled. For each agent it shows the detected version and status (**Built in**, **Ready**, **Not installed**, **Update required**, **Update available**, **Login required**, **Disabled**), a copyable install command, a docs link, and — for agents that report it — your plan usage. Agents that are not installed are folded under **Not installed (N)** until you expand that group. Disabled agents are folded under **Disabled (N)** with status **Disabled**. The agent menu on a new session hides missing and disabled agents; an agent you already selected stays visible if it is later uninstalled or disabled. **Update to v…** installs a newer ACP Registry build. Registry agents that support it offer **Log in** and **Log out**. **Add from ACP Registry** installs more agents, or registers one with your own command. See [Agents](/docs/agents/#acp-registry-agents).
 
 ```bash
-cocurdex agent updates
-cocurdex agent update <agent>
-cocurdex agent login <agent>
+windilo agent updates
+windilo agent update <agent>
+windilo agent login <agent>
 ```
 
 Open an installed agent's detail dialog and use the **Enabled** switch to disable it temporarily. Pi and agents under **Not installed** do not show the switch. Turning it off asks you to confirm — for example **Disable Codex?**. The message says that disabling that agent stops its running sessions and pauses new sessions, model discovery, and usage checks. Existing session history is kept, and you can re-enable it anytime. While it is disabled, capability checks, login, and MCP servers injected for that agent are paused too. The detail line reads **Temporarily disabled. New sessions, model discovery, and usage checks are paused.** Turn **Enabled** back on to resume; that does not ask again.
 
-On macOS and Linux, if a CLI is not found, Cocurdex refreshes the login-shell `PATH` and searches again for local ACP CLIs such as `cursor-agent`, `devin`, `grok`, and `agy`. CLIs installed with `n`, `nvm`, `fnm`, `volta`, `mise`, `asdf`, or under `~/.local/bin` are detected even when the background daemon started at login before that shell environment was populated.
+On macOS and Linux, if a CLI is not found, Windilo refreshes the login-shell `PATH` and searches again for local ACP CLIs such as `cursor-agent`, `devin`, `grok`, and `agy`. CLIs installed with `n`, `nvm`, `fnm`, `volta`, `mise`, `asdf`, or under `~/.local/bin` are detected even when the background daemon started at login before that shell environment was populated.
 
 **Run limits** on the same page cap how many agent runs execute at once. Delegated runs (teammates and script-run subagents) past a limit wait in the queue; runs you start yourself are never held back.
 
@@ -51,21 +51,21 @@ The model list shows **Models** (the name and id, plus **Default** and **Edited*
 Templates fill the endpoint for common providers; **Import JSON** bulk-loads a provider definition. Manage everything in the UI, then verify from the CLI:
 
 ```bash
-cocurdex provider list
-cocurdex provider models <provider-id>
+windilo provider list
+windilo provider models <provider-id>
 ```
 
-Provider configs and models are also scriptable: `cocurdex provider add|update|login|key|model|default|import|export` — see [CLI](/docs/cli/#providers).
+Provider configs and models are also scriptable: `windilo provider add|update|login|key|model|default|import|export` — see [CLI](/docs/cli/#providers).
 
 External agent CLIs (`claude`, `codex`, `opencode`, and ACP Registry agents such as `cursor-agent` or `grok`) keep their own authentication — Codex account state under `~/.codex`, for example. Their model menus use that agent's catalog. Pi uses the provider configs on this page.
 
-API keys you save on a provider config stay on this computer. The desktop app stores them only in the system keyring. A headless Linux install stores them in an owner-only (`0600`) `credentials.json` in the [data directory](/docs/concepts/workspaces-and-data/#data-directory). Headless macOS and Windows use the system keyring, and that file only when the keyring is unavailable. `cocurdex daemon health` prints `credentials    system keyring` or `credentials    owner-only file in the data directory`.
+API keys you save on a provider config stay on this computer. The desktop app stores them only in the system keyring. A headless Linux install stores them in an owner-only (`0600`) `credentials.json` in the [data directory](/docs/concepts/workspaces-and-data/#data-directory). Headless macOS and Windows use the system keyring, and that file only when the keyring is unavailable. `windilo daemon health` prints `credentials    system keyring` or `credentials    owner-only file in the data directory`.
 
 A custom, local, or proxy provider with no API key is used the same way for one-shot text as for an agent run. That covers Pi session titles, an assistant's greeting, and a generated commit message.
 
 ## MCP servers
 
-**Settings → Connections**, on the **MCP** tab, is the tool servers Cocurdex gives to your agents. The page title is **Connections**. **Apps** and **Skills** are the other tabs. New sessions pick up changes; a running session keeps the tools it already has.
+**Settings → Connections**, on the **MCP** tab, is the tool servers Windilo gives to your agents. The page title is **Connections**. **Apps** and **Skills** are the other tabs. New sessions pick up changes; a running session keeps the tools it already has.
 
 On a wide pane the server list sits beside the detail. On a narrow pane only the list is shown. Choosing a row opens the detail across the pane. **Back to list** returns to the list.
 
@@ -79,8 +79,8 @@ On a wide pane the server list sits beside the detail. On a narrow pane only the
 - **Advanced → Tool exposure** is **Direct** (every tool on the agent's list), **On demand** (tools load when the agent searches), **Code mode** (Pi calls them from generated code), or **Hidden**.
 
 ```bash
-cocurdex mcp list
-cocurdex mcp import --from codex
+windilo mcp list
+windilo mcp import --from codex
 ```
 
 The rest of the commands are on [CLI](/docs/cli/#mcp-servers).
@@ -112,10 +112,10 @@ Scope notes:
 
 Two layers:
 
-- **Settings → Worktrees**: the root directory for managed worktrees (blank = default location) and whether to fetch remotes before creating a worktree. The inventory lists every checkout Cocurdex created, which sessions use it, and offers delete / new-session actions.
-- **Settings → Workspaces → Worktree settings**: per-workspace **setup** and **cleanup** scripts plus **actions**. Setup runs in the background after Cocurdex creates a worktree (for example `pnpm install`), and the session's first turn waits for it; cleanup runs before an unused checkout is removed. Actions are named commands (for example *Dev server* → `npm run dev`) shown in the session's **…** menu, each running in a new terminal tab. **Ask agent** has an agent inspect the repository and propose both scripts for your approval.
+- **Settings → Worktrees**: the root directory for managed worktrees (blank = default location) and whether to fetch remotes before creating a worktree. The inventory lists every checkout Windilo created, which sessions use it, and offers delete / new-session actions.
+- **Settings → Workspaces → Worktree settings**: per-workspace **setup** and **cleanup** scripts plus **actions**. Setup runs in the background after Windilo creates a worktree (for example `pnpm install`), and the session's first turn waits for it; cleanup runs before an unused checkout is removed. Actions are named commands (for example *Dev server* → `npm run dev`) shown in the session's **…** menu, each running in a new terminal tab. **Ask agent** has an agent inspect the repository and propose both scripts for your approval.
 
-The same surface is scriptable via `cocurdex worktree settings` — see [CLI](/docs/cli/#worktrees).
+The same surface is scriptable via `windilo worktree settings` — see [CLI](/docs/cli/#worktrees).
 
 ## Devices
 
@@ -125,7 +125,7 @@ The same surface is scriptable via `cocurdex worktree settings` — see [CLI](/d
 
 The settings screen has an **assistant** dock: a chat session with the `settings` agent tools. Ask it to "switch to dark mode", "review my notifications", or "what can you change?" and it reads and edits the setting catalog for you — including project worktree setup and cleanup scripts. Changes that need your confirmation are proposed first.
 
-Any main agent session can use the same tools; the optional [`/cocurdex-settings`](/docs/skills/) skill teaches agents to use them well.
+Any main agent session can use the same tools; the optional [`/windilo-settings`](/docs/skills/) skill teaches agents to use them well.
 
 ## App updates
 
@@ -135,13 +135,13 @@ After an update downloads, an **Update available** card offers **Update and Rest
 
 ## Diagnostics
 
-**Settings → Diagnostics** (or **Help → Export Diagnostics…**) bundles sanitized app logs and runtime info into a file you can attach to a GitHub issue. Turn on **Verbose diagnostics** to record more detail while you reproduce a problem; logs stay sanitized either way. The same actions are `cocurdex diagnostics export` and `cocurdex diagnostics level debug|info`. `cocurdex daemon health` prints the process, memory, active work, and a `credentials` line (`system keyring` or `owner-only file in the data directory`).
+**Settings → Diagnostics** (or **Help → Export Diagnostics…**) bundles sanitized app logs and runtime info into a file you can attach to a GitHub issue. Turn on **Verbose diagnostics** to record more detail while you reproduce a problem; logs stay sanitized either way. The same actions are `windilo diagnostics export` and `windilo diagnostics level debug|info`. `windilo daemon health` prints the process, memory, active work, and a `credentials` line (`system keyring` or `owner-only file in the data directory`).
 
 ## Daemon
 
-**Settings → General → Daemon** shows the local daemon (socket, protocol version, start time). **Start** brings it up when it is stopped. **Restart** replaces a running daemon — use it if notes, issues, decks, or agents stop responding. With **Keep running in the background** on, the status line reads **Running (…) in the background; it keeps running after Cocurdex quits.**
+**Settings → General → Daemon** shows the local daemon (socket, protocol version, start time). **Start** brings it up when it is stopped. **Restart** replaces a running daemon — use it if notes, issues, decks, or agents stop responding. With **Keep running in the background** on, the status line reads **Running (…) in the background; it keeps running after Windilo quits.**
 
-**Keep running in the background** is off until you turn it on. On, the daemon keeps serving the CLI and paired devices after you quit the desktop app, and it starts when you log in: a LaunchAgent on macOS, a Run key on Windows, or an XDG autostart entry on Linux. Off, quitting the app stops the daemon it owns. From the terminal, `cocurdex daemon background on|off|status [--json]` is the same switch. Those desktop login items are unchanged. A headless install uses the same command and has no Settings screen. On Linux it registers a systemd user unit instead of the XDG entry and tries to enable lingering; macOS and Windows stay on the LaunchAgent and the Run key. Status text and `daemon stop`: [CLI](/docs/cli/#daemon-and-workspaces).
+**Keep running in the background** is off until you turn it on. On, the daemon keeps serving the CLI and paired devices after you quit the desktop app, and it starts when you log in: a LaunchAgent on macOS, a Run key on Windows, or an XDG autostart entry on Linux. Off, quitting the app stops the daemon it owns. From the terminal, `windilo daemon background on|off|status [--json]` is the same switch. Those desktop login items are unchanged. A headless install uses the same command and has no Settings screen. On Linux it registers a systemd user unit instead of the XDG entry and tries to enable lingering; macOS and Windows stay on the LaunchAgent and the Run key. Status text and `daemon stop`: [CLI](/docs/cli/#daemon-and-workspaces).
 
 ## Finding a setting
 
@@ -174,7 +174,7 @@ When that material is showing, the editor **Code MiniMap** stays opaque. It uses
 
 | Section | Covers |
 | --- | --- |
-| **General** | Chat layout, transcript view, HTML preview location, send shortcut, follow-up queue/steer, language, notifications (including a completion sound), **Shell command** (install `cocurdex` on your `PATH`), daemon status, **Keep running in the background**, and restart |
+| **General** | Chat layout, transcript view, HTML preview location, send shortcut, follow-up queue/steer, language, notifications (including a completion sound), **Shell command** (install `windilo` on your `PATH`), daemon status, **Keep running in the background**, and restart |
 | **Appearance** | Theme (**Light** / **Dark** / **System** — parity is a product requirement), color theme presets, UI and code fonts, and a [translucent sidebar](#appearance) when the window supports it |
 | **Editor** | Code MiniMap |
 | **Shortcuts** | Rebindable keyboard shortcuts; `null` override unbinds an action |

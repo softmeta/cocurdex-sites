@@ -1,9 +1,9 @@
 ---
 title: Agents
-description: Built-in agents, ACP Registry agents, permissions, collaboration modes, and how Cocurdex keeps multi-session work legible.
+description: Built-in agents, ACP Registry agents, permissions, collaboration modes, and how Windilo keeps multi-session work legible.
 ---
 
-Cocurdex coordinates **multiple agent sessions** in one workspace. Runtimes and providers evolve during pre-release; this page describes the product model and the agents available today.
+Windilo coordinates **multiple agent sessions** in one workspace. Runtimes and providers evolve during pre-release; this page describes the product model and the agents available today.
 
 ## Mental model
 
@@ -14,7 +14,7 @@ Cocurdex coordinates **multiple agent sessions** in one workspace. Runtimes and 
 
 ## Supported agents
 
-Cocurdex ships four **built-in** agents and can add any coding agent published to the [ACP Registry](#acp-registry-agents).
+Windilo ships four **built-in** agents and can add any coding agent published to the [ACP Registry](#acp-registry-agents).
 
 | Id (`--agent`) | UI label | Runtime | Notes |
 | --- | --- | --- | --- |
@@ -36,9 +36,9 @@ Common registry agents:
 External agents must be installed and authenticated on your machine. **Settings → Agent CLIs** shows each agent's detected version and status (**Ready**, **Not installed**, **Update required**, **Update available**, **Login required**, **Disabled**), a copyable install command, and a docs link. Agents that are not installed are folded under **Not installed (N)**, and agents you disable are folded under **Disabled (N)**. The session's agent menu hides both; an agent already selected for that session stays listed. Built-in **Pi** is pinned at the top of the list and cannot be disabled. Every other installed agent has an **Enabled** switch in its detail dialog. See [Agent CLIs](/docs/providers-and-settings/#agent-clis). An agent below its minimum version stays usable, but some capabilities may not work until you update. **Update to v…** installs a newer registry build. **Log in** and **Log out** are on the same page when the agent supports them.
 
 ```bash
-cocurdex agent updates
-cocurdex agent update acp:cursor
-cocurdex agent login acp:cursor
+windilo agent updates
+windilo agent update acp:cursor
+windilo agent login acp:cursor
 ```
 
 <Callout title="Upgrading from an earlier build">
@@ -47,20 +47,20 @@ Cursor, Devin, and Grok Build used to be built in with the ids `cursor`, `devin`
 
 ### ACP Registry agents
 
-[ACP](https://agentclientprotocol.com) agents speak the Agent Client Protocol. Cocurdex reads their model catalog and session modes from the agent itself, so the choices you see track the installed version.
+[ACP](https://agentclientprotocol.com) agents speak the Agent Client Protocol. Windilo reads their model catalog and session modes from the agent itself, so the choices you see track the installed version.
 
-To add one, open **Settings → Agent CLIs → Add from ACP Registry**, search the official registry, and click **Install**. Before anything runs, Cocurdex shows the install plan:
+To add one, open **Settings → Agent CLIs → Add from ACP Registry**, search the official registry, and click **Install**. Before anything runs, Windilo shows the install plan:
 
 | Distribution | What install does |
 | --- | --- |
 | **Binary** | Downloads the platform archive into the app's data directory and verifies its checksum when the registry provides one |
 | **npx** / **uvx** | Runs the package runner once to cache the pinned package version; later starts reuse the cache |
-| **Local CLI** | Nothing is downloaded — Cocurdex runs the CLI it found on your `PATH` |
+| **Local CLI** | Nothing is downloaded — Windilo runs the CLI it found on your `PATH` |
 
 Registry agents are third-party code: review an agent's source and license before installing it. **Remove** uninstalls it again.
 
-- If `cursor-agent`, `devin`, `grok`, or `agy` is already on your `PATH`, Cocurdex adopts it automatically. `agy` must be 1.5.0 or newer and start ACP with `agy acp` (Google Antigravity, `acp:antigravity-acp`).
-- If a CLI is still missing, Cocurdex refreshes the login-shell `PATH` on macOS and Linux and looks again. CLIs installed with `n`, `nvm`, `fnm`, `volta`, `mise`, `asdf`, or under `~/.local/bin` are found even when the background daemon started at login before that shell environment was ready.
+- If `cursor-agent`, `devin`, `grok`, or `agy` is already on your `PATH`, Windilo adopts it automatically. `agy` must be 1.5.0 or newer and start ACP with `agy acp` (Google Antigravity, `acp:antigravity-acp`).
+- If a CLI is still missing, Windilo refreshes the login-shell `PATH` on macOS and Linux and looks again. CLIs installed with `n`, `nvm`, `fnm`, `volta`, `mise`, `asdf`, or under `~/.local/bin` are found even when the background daemon started at login before that shell environment was ready.
 - **Use my own command** registers an agent the registry does not list (or a custom build): install it yourself, then enter its executable name or absolute path and the arguments that start ACP mode.
 - If an ACP agent process dies, the next turn respawns it and resumes the same provider session.
 
@@ -85,8 +85,8 @@ Registry agents are third-party code: review an agent's source and license befor
 Configure Pi's providers in the desktop UI, then list them from the CLI:
 
 ```bash
-cocurdex provider list
-cocurdex provider models <provider-id>
+windilo provider list
+windilo provider models <provider-id>
 ```
 
 Those agents still sign in on their own. Codex account state stays under `~/.codex`. Do not paste secrets into product notes or the public docs site.
@@ -138,13 +138,13 @@ When the collaboration mode is `plan`, the session uses `claude-plan` (plan only
 
 ### Other ACP Registry agents
 
-Cursor, Devin, Google Antigravity, and other registry agents have no Cocurdex-side permission-mode list. Tool approval follows the agent's own ACP permission requests, which surface as permission cards like any other agent. Many registry agents still advertise **session modes** in the composer (for example Devin's Ask / Plan / Autonomous). Those choices come from the installed agent, not from a Cocurdex table.
+Cursor, Devin, Google Antigravity, and other registry agents have no Windilo-side permission-mode list. Tool approval follows the agent's own ACP permission requests, which surface as permission cards like any other agent. Many registry agents still advertise **session modes** in the composer (for example Devin's Ask / Plan / Autonomous). Those choices come from the installed agent, not from a Windilo table.
 
 ### Built-in Pi (`pi`)
 
 No separate permission-mode list; write mode is **read-only**. Personal assistants always run on Pi. Their routines are documented on [Assistants](/docs/assistants/).
 
-When an agent requests a privileged action, Cocurdex surfaces a permission card (and may show path/action detail). Resolve from the session UI or from `session tui` in the CLI.
+When an agent requests a privileged action, Windilo surfaces a permission card (and may show path/action detail). Resolve from the session UI or from `session tui` in the CLI.
 
 ## Collaboration and write modes
 
@@ -162,12 +162,12 @@ An **agent role** is a saved preset: agent + provider/model + permission mode + 
 Save a role from the composer: open the model menu in a new session and choose **Save as role**. Edit or delete roles under **Settings → Roles**, and list them from the CLI:
 
 ```bash
-cocurdex role list
+windilo role list
 ```
 
 Apply a role when you start a session, or give one to a [teammate](/docs/teams/#agent-teams) or a [script-run subagent](/docs/teams/#script-runs).
 
-## Cocurdex agent tools
+## Windilo agent tools
 
 Every session gets a local MCP tool server from the daemon. Tools are grouped and only offered where they make sense:
 
@@ -182,7 +182,7 @@ Every session gets a local MCP tool server from the daemon. Tools are grouped an
 | `work` | `catalog`, `start`, `list`, `send`, `stop`, and `report` | Personal assistants. Hands repository work to a work session, on this computer or a [paired computer](/docs/assistants/#on-another-computer). `catalog` and `start` take `host`. `start` also takes `issue`, an identifier or id, which links the session to that issue. `report` is only offered inside a session the assistant delegated. A routine can use this group only with **Full access**. See [Delegated work](/docs/assistants/#delegated-work) |
 | `applications` | `list`, `tools`, `read`, `call` | An assistant granted that connection, and a work-mode Pi session when the connection allows it. `tools`, `read`, and `call` take the connection id, or `notion`, `linear`, or `github` when this session is allowed exactly one such connection. `read` calls a tool the provider declares read-only, which is what a **Read and draft** routine uses. `call` is the general call. See [Applications](/docs/assistants/#applications) |
 
-Subagents started by a script run get none of these tools. Sessions that can delegate also receive guidance on when to use the agent's own native subagents (same provider, result only) versus a Cocurdex team or script run (another provider, a saved role, a separate worktree, or task dependencies).
+Subagents started by a script run get none of these tools. Sessions that can delegate also receive guidance on when to use the agent's own native subagents (same provider, result only) versus a Windilo team or script run (another provider, a saved role, a separate worktree, or task dependencies).
 
 See [Teams and orchestration](/docs/teams/) for what they do.
 
@@ -201,7 +201,7 @@ When an agent supports **steering**, you can send follow-up guidance while a run
 Stop a running session from the UI or:
 
 ```bash
-cocurdex session stop <session-id>
+windilo session stop <session-id>
 ```
 
 ## Parallel sessions

@@ -1,9 +1,9 @@
 ---
 title: 演示文稿
-description: Cocurdex 里的应用私有演示文稿——演示文稿面板、Markdown 编写、主题、放映，以及 cocurdex deck CLI。
+description: Windilo 里的应用私有演示文稿——演示文稿面板、Markdown 编写、主题、放映，以及 windilo deck CLI。
 ---
 
-演示文稿和[笔记与 Issue](/zh-cn/docs/notes-and-issues/)一样，是**产品记录**。它们存放在应用私有存储中，有稳定 id，并出现在桌面右侧的**演示文稿**标签里。Agent 通过 `cocurdex deck` 和 `/cocurdex-deck` skill 创建和修改。需要拿到应用外面的副本时，再导出 PowerPoint 或 PDF。
+演示文稿和[笔记与 Issue](/zh-cn/docs/notes-and-issues/)一样，是**产品记录**。它们存放在应用私有存储中，有稳定 id，并出现在桌面右侧的**演示文稿**标签里。Agent 通过 `windilo deck` 和 `/windilo-deck` skill 创建和修改。需要拿到应用外面的副本时，再导出 PowerPoint 或 PDF。
 
 每一页都是 **16:9** 的画布，**1280×720**。文字会缩放到放进它所在的区域。一份演示文稿使用一个主题，主题决定全部版式的颜色、字体、背景，以及页码这类装饰。
 
@@ -47,7 +47,7 @@ description: Cocurdex 里的应用私有演示文稿——演示文稿面板、M
 
 **放映**用黑色的 16:9 舞台把当前页铺满屏幕。单击，或用下面的键，可以翻页。Escape 退出全屏，并回到正在放映的那一页。
 
-**演讲者视图**会打开标题为 **Cocurdex Presentation** 的观众窗口，并用演讲者画面盖住当前窗口：
+**演讲者视图**会打开标题为 **Windilo Presentation** 的观众窗口，并用演讲者画面盖住当前窗口：
 
 | 区域 | 显示 |
 | --- | --- |
@@ -128,7 +128,7 @@ description: Cocurdex 里的应用私有演示文稿——演示文稿面板、M
 - 没有正文的 `##` 标题是仅标题页。
 - 以 `Notes:` 或 `备注：` 开头的段落开始演讲者备注。这一页里它后面的内容都是备注。
 - 粗体、斜体、删除线、行内代码和链接会保留。
-- Markdown 图片会被跳过并报告。用**插入图片**或 [`cocurdex deck image`](#图片) 添加图片。
+- Markdown 图片会被跳过并报告。用**插入图片**或 [`windilo deck image`](#图片) 添加图片。
 
 `deck create` 在没有传 `--title` 时，用第一个标题作为演示文稿标题。
 
@@ -178,17 +178,17 @@ Questions?
 需要 daemon 正在运行。打开桌面应用会启动它。随安装包提供的 CLI 和 headless 安装会在它没在跑时启动它。**后台常驻**让桌面应用的 daemon 在退出后继续运行。完整命令索引见 [CLI](/zh-cn/docs/cli/#演示文稿)。
 
 ```bash
-cocurdex deck list [--json]
-cocurdex deck show <id> [--json]
-cocurdex deck create [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--workspace <id>] [--json]
-cocurdex deck update <id> [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--expected-revision <n>] [--json]
-cocurdex deck edit <id> --ops-file <path|-> [--expected-revision <n>] [--json]
-cocurdex deck image <id> --slide <slideId> --file <path.png|path.jpg> [--alt <text>] [--replace <elementId>] [--expected-revision <n>] [--json]
-cocurdex deck check <id> [--json]
-cocurdex deck export <id> --output <path.pptx|path.pdf> [--format pptx|pdf] [--json]
-cocurdex deck import <file.pptx> [--title <title>] [--workspace <id>] [--json]
-cocurdex deck read <file.pptx> [--json]
-cocurdex deck delete <id> [--json]
+windilo deck list [--json]
+windilo deck show <id> [--json]
+windilo deck create [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--workspace <id>] [--json]
+windilo deck update <id> [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--expected-revision <n>] [--json]
+windilo deck edit <id> --ops-file <path|-> [--expected-revision <n>] [--json]
+windilo deck image <id> --slide <slideId> --file <path.png|path.jpg> [--alt <text>] [--replace <elementId>] [--expected-revision <n>] [--json]
+windilo deck check <id> [--json]
+windilo deck export <id> --output <path.pptx|path.pdf> [--format pptx|pdf] [--json]
+windilo deck import <file.pptx> [--title <title>] [--workspace <id>] [--json]
+windilo deck read <file.pptx> [--json]
+windilo deck delete <id> [--json]
 ```
 
 | Flag | 含义 |
@@ -239,8 +239,8 @@ cocurdex deck delete <id> [--json]
 可以添加 PNG 或 JPEG，最大 20 MB。应用会留下自己的副本，源文件挪走之后演示文稿仍然可用。
 
 ```bash
-cocurdex deck image <deck-id> --slide <slide-id> --file ./chart.png --alt "Q3 latency chart"
-cocurdex deck image <deck-id> --slide <slide-id> --file ./chart-v2.png --replace <element-id>
+windilo deck image <deck-id> --slide <slide-id> --file ./chart.png --alt "Q3 latency chart"
+windilo deck image <deck-id> --slide <slide-id> --file ./chart-v2.png --replace <element-id>
 ```
 
 `--replace` 换掉图片并保留原来的框。用**删除图片**或 `deleteElement` 这个 op 移除。ops 或内容 JSON 里引用的图片，必须先用 `deck image` 导入。
@@ -255,7 +255,7 @@ cocurdex deck image <deck-id> --slide <slide-id> --file ./chart-v2.png --replace
 
 ## 和 Agent 一起用
 
-安装产品 skill 包，然后调用 `/cocurdex-deck`。这个 skill 走同一套 CLI，Agent 不会去打开数据库。见 [Skills](/zh-cn/docs/skills/)。
+安装产品 skill 包，然后调用 `/windilo-deck`。这个 skill 走同一套 CLI，Agent 不会去打开数据库。见 [Skills](/zh-cn/docs/skills/)。
 
 Agent 工作时，人可以在面板里改同一份演示文稿。Agent 应带上最近一次 `deck show` 的 `--expected-revision`；若写入返回 `Deck was modified`，就重新 show 再试。
 

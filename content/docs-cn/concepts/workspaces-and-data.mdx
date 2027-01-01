@@ -1,11 +1,11 @@
 ---
 title: 工作区与数据
-description: Cocurdex 如何在本机存储工作区、笔记、Issue、演示文稿与搜索数据——以及什么保持私有。
+description: Windilo 如何在本机存储工作区、笔记、Issue、演示文稿与搜索数据——以及什么保持私有。
 ---
 
 ## 工作区
 
-**工作区**是 Cocurdex 挂接的项目上下文——通常是磁盘上的一个目录，Agent、终端和编辑器在其中工作。
+**工作区**是 Windilo 挂接的项目上下文——通常是磁盘上的一个目录，Agent、终端和编辑器在其中工作。
 
 | 属性 | 含义 |
 | --- | --- |
@@ -18,9 +18,9 @@ description: Cocurdex 如何在本机存储工作区、笔记、Issue、演示�
 从桌面 UI 打开，或：
 
 ```bash
-cocurdex .
-cocurdex open /path/to/project
-cocurdex workspace list
+windilo .
+windilo open /path/to/project
+windilo workspace list
 ```
 
 会话和许多产品视图围绕当前工作区组织。笔记、Issue 和演示文稿可以可选地关联到某个工作区 id；默认它们不是「项目树里的文件」。演示文稿列表把全部演示文稿放在同一份列表里。
@@ -29,7 +29,7 @@ cocurdex workspace list
 
 ## 应用私有数据
 
-笔记、Issue、演示文稿、视图、标签、链接和搜索索引存放在**应用私有存储**(`cocurdex.sqlite`)中，而不是双写的 Markdown 树。
+笔记、Issue、演示文稿、视图、标签、链接和搜索索引存放在**应用私有存储**(`windilo.sqlite`)中，而不是双写的 Markdown 树。
 
 重要规则：
 
@@ -37,21 +37,21 @@ cocurdex workspace list
 2. **CLI** 是自动化和 Agent 受支持的外部读写边界。
 3. Markdown 导入导出是**显式**的——不是第二个活数据库。
 4. 私有表结构和文件路径**不是**公开 API。
-5. 升级时数据库会**向前迁移**并保留你的数据。迁移前，Cocurdex 会在旁边写一份 `cocurdex.sqlite.pre-migration-<timestamp>` 快照，并保留最近三份。
-6. 由**更新**版本应用写入的数据库会被拒绝打开，绝不降级。只有不是 Cocurdex 数据库的文件才会被替换，并且会先另存为 `.bak-<timestamp>` 文件。
+5. 升级时数据库会**向前迁移**并保留你的数据。迁移前，Windilo 会在旁边写一份 `windilo.sqlite.pre-migration-<timestamp>` 快照，并保留最近三份。
+6. 由**更新**版本应用写入的数据库会被拒绝打开，绝不降级。只有不是 Windilo 数据库的文件才会被替换，并且会先另存为 `.bak-<timestamp>` 文件。
 
 ### 什么存在哪里
 
 | 数据 | 权威方 |
 | --- | --- |
-| 笔记、Issue、演示文稿、视图、标签、链接、FTS 索引 | Daemon + `cocurdex.sqlite` |
-| Agent 角色、团队任务、工作树设置、会话记录 | Daemon + `cocurdex.sqlite` |
-| 助理和例行任务 | Daemon + `cocurdex.sqlite`。删除助理后，它的记忆仍留在 rsrs 存储里 |
+| 笔记、Issue、演示文稿、视图、标签、链接、FTS 索引 | Daemon + `windilo.sqlite` |
+| Agent 角色、团队任务、工作树设置、会话记录 | Daemon + `windilo.sqlite` |
+| 助理和例行任务 | Daemon + `windilo.sqlite`。删除助理后，它的记忆仍留在 rsrs 存储里 |
 | 已安装的 ACP Registry Agent | 记录在应用设置中；下载的二进制位于应用数据目录 |
 | 托管的 git 工作树 | 由 daemon 在配置的工作树根目录下创建 |
 | 项目源文件 | 磁盘上你的工作区目录 |
 | Agent provider 授权（如 Codex） | 该工具自己的配置(例如 `~/.codex` 下) |
-| Cocurdex 保存的 Provider API key | 桌面应用：只用系统钥匙串。Headless Linux：数据目录里仅所有者可读写（`0600`）的 `credentials.json`。Headless macOS 与 Windows：系统钥匙串；钥匙串不可用时用那份文件 |
+| Windilo 保存的 Provider API key | 桌面应用：只用系统钥匙串。Headless Linux：数据目录里仅所有者可读写（`0600`）的 `credentials.json`。Headless macOS 与 Windows：系统钥匙串；钥匙串不可用时用那份文件 |
 | 产品 skill 文件（可选） | 安装后的项目或全局 skills 目录 |
 | 长期记忆 | 打开记忆后，保存在本机的 rsrs 存储 `~/.rsrs`。可选的多设备同步使用 rsrs 账号，在你连接之前保持关闭。见[记忆](/zh-cn/docs/memory/) |
 
@@ -59,15 +59,15 @@ cocurdex workspace list
 
 | 平台 | 默认位置 |
 | --- | --- |
-| macOS | `~/Library/Application Support/Cocurdex` |
-| Windows | `%APPDATA%\Cocurdex` |
-| Linux | `$XDG_CONFIG_HOME/Cocurdex`(默认 `~/.config/Cocurdex`) |
+| macOS | `~/Library/Application Support/Windilo` |
+| Windows | `%APPDATA%\Windilo` |
+| Linux | `$XDG_CONFIG_HOME/Windilo`(默认 `~/.config/Windilo`) |
 
 这个位置在各版本之间保持不变，升级后仍会读取你已有的数据。
 
 ## 为什么这样设计
 
-以路径为身份的文件树让稳定 id、事务、全文搜索和反向链接更难实现。SQLite 提供了这些性质，而不要求每个工具都去解析仓库。Agent 通过 `cocurdex note|issue|deck|search …` 保持互操作，而不是另造平行的 `.scratch` 树。
+以路径为身份的文件树让稳定 id、事务、全文搜索和反向链接更难实现。SQLite 提供了这些性质，而不要求每个工具都去解析仓库。Agent 通过 `windilo note|issue|deck|search …` 保持互操作，而不是另造平行的 `.scratch` 树。
 
 ## Daemon
 
@@ -78,10 +78,10 @@ Daemon 负责：
 - 运行会话、助理例行任务、团队、脚本编排和工作树 setup
 
 ```bash
-cocurdex daemon status
+windilo daemon status
 ```
 
-如果 CLI 数据命令失败，运行 `cocurdex daemon status`。随桌面应用打包的 CLI，以及 headless 安装，能启动 daemon 时会自己启动。开发用的 CLI 如果启动不了，会让你打开桌面应用。开启**后台常驻**后，退出桌面应用时它的 daemon 会继续运行。
+如果 CLI 数据命令失败，运行 `windilo daemon status`。随桌面应用打包的 CLI，以及 headless 安装，能启动 daemon 时会自己启动。开发用的 CLI 如果启动不了，会让你打开桌面应用。开启**后台常驻**后，退出桌面应用时它的 daemon 会继续运行。
 
 ## 云端与团队（以后）
 
@@ -98,7 +98,7 @@ cocurdex daemon status
 
 ## 安全检查清单
 
-- 不要在脚本里打开或迁移 `cocurdex.sqlite`
+- 不要在脚本里打开或迁移 `windilo.sqlite`
 - 不要把私有 schema 当集成面来爬取
 - 优先使用 CLI `--json` 和返回的 UUID
 - 在你显式发布之前，把产品笔记、Issue 和演示文稿当作私有

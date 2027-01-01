@@ -36,7 +36,7 @@ A bot review is not a human approval. Do not put a bot in `CODEOWNERS`.
 ## Owners
 
 `CODEOWNERS` lists `@ladieman217`. That login is on every human commit in this
-repo and on the product repo (`softmeta/cocurdex`).
+repo and on the product repo (`softmeta/windilo`).
 
 ## Convergence
 

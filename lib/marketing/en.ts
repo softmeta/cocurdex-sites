@@ -29,11 +29,11 @@ export const dict = {
     badge: "Early beta · Windows · macOS · Linux · iOS · Android · Web",
     heading: "Any model. Any agent.",
     headingAccent: "Chat, assistants, and work — one product.",
-    lede: "Cocurdex is in early beta. Bring the models and providers you already use — Cocurdex does not resell model access — and run any agent over ACP or a native protocol. Chat, Assistants, and work sessions are one product. Try it, and send feedback.",
+    lede: "Windilo is in early beta. Bring the models and providers you already use — Windilo does not resell model access — and run any agent over ACP or a native protocol. Chat, Assistants, and work sessions are one product. Try it, and send feedback.",
     pitch: [
       {
         title: "Any model",
-        body: "Use the models and providers you already have. Cocurdex does not resell model access.",
+        body: "Use the models and providers you already have. Windilo does not resell model access.",
       },
       {
         title: "Any agent",
@@ -61,22 +61,22 @@ export const dict = {
     shots: {
       note: "Real desktop app, opened by the scenario harness. The threads are seeded demonstration data, not a live agent transcript.",
       work: {
-        alt: "Cocurdex work session in the acme-shop fixture workspace. The seeded thread Add percentage discount codes shows an edit to src/discount.ts.",
+        alt: "Windilo work session in the acme-shop fixture workspace. The seeded thread Add percentage discount codes shows an edit to src/discount.ts.",
         caption: "Work · acme-shop fixture · Add percentage discount codes",
       },
       chat: {
-        alt: "Cocurdex Chat session Debounce vs throttle. The reply is fixture text, and the composer shows the fixture model name E2E Model.",
+        alt: "Windilo Chat session Debounce vs throttle. The reply is fixture text, and the composer shows the fixture model name E2E Model.",
         caption: "Chat · fixture session · Debounce vs throttle",
       },
       assistants: {
-        alt: "Cocurdex Assistants with the Coach persona from the personal-agents scenario. The greeting and reply come from a local stub model, not a live provider.",
+        alt: "Windilo Assistants with the Coach persona from the personal-agents scenario. The greeting and reply come from a local stub model, not a live provider.",
         caption:
           "Assistants · personal-agents scenario · Coach, local stub model",
       },
     },
     statesHeading: "Honest state, across every session",
     statesIntro:
-      "Cocurdex combines runtime and attention into one primary signal, so a glance at the sidebar tells you where you are needed.",
+      "Windilo combines runtime and attention into one primary signal, so a glance at the sidebar tells you where you are needed.",
     states: [
       {
         state: "wait",
@@ -126,7 +126,7 @@ export const dict = {
     ],
     agentsHeading: "Bring the agents you already use",
     agentsIntro:
-      "Cocurdex drives the agent CLIs you have installed and authenticated, and installs more from the ACP Registry. It does not resell model access.",
+      "Windilo drives the agent CLIs you have installed and authenticated, and installs more from the ACP Registry. It does not resell model access.",
     agents: [
       { name: "Claude Agent", cmd: "claude", tags: ["plan", "steer"] },
       { name: "Codex", cmd: "codex", tags: ["plan", "steer"] },
@@ -143,13 +143,13 @@ export const dict = {
     agentsMore: "More agents from the ACP Registry →",
     orchestrationHeading: "Orchestration, owned by the daemon",
     orchestrationIntro:
-      "Past one session, agents need structure. Cocurdex gives them durable primitives that survive restarts and stay under your approval.",
+      "Past one session, agents need structure. Windilo gives them durable primitives that survive restarts and stay under your approval.",
     orchestration: [
       {
         title: "Agent teams",
         body: "A lead session spawns teammates that share a task list with prerequisites and review evidence. Save teams as templates.",
         href: "/docs/teams/",
-        code: "cocurdex team spawn-template \\\n  --lead <session> --template reviewers",
+        code: "windilo team spawn-template \\\n  --lead <session> --template reviewers",
       },
       {
         title: "Script runs",
@@ -161,16 +161,16 @@ export const dict = {
         title: "Managed worktrees",
         body: "Tick Worktree on a new session for an isolated checkout. Setup scripts run in the background; cleanup runs when the checkout is removed.",
         href: "/docs/cli/#worktrees",
-        code: "cocurdex worktree create \\\n  --workspace . --branch feat/cookies",
+        code: "windilo worktree create \\\n  --workspace . --branch feat/cookies",
       },
     ],
     cliHeading: "A real CLI for scripts and agents",
     cliIntro:
-      "Everything app-owned goes through the daemon. Agents and scripts use cocurdex — with --json — instead of touching the database.",
+      "Everything app-owned goes through the daemon. Agents and scripts use windilo — with --json — instead of touching the database.",
     cliMore: "CLI reference →",
     skillsTitle: "Product skills",
     skillsBody:
-      "An optional cocurdex-* skill pack teaches agents the note → issue → ship loop, team leadership, settings, and slide decks against the same data.",
+      "An optional windilo-* skill pack teaches agents the note → issue → ship loop, team leadership, settings, and slide decks against the same data.",
     ctaHeading: "Try the early beta.",
     ctaBody:
       "Windows, macOS, Linux, iOS, Android, and Web. Feedback is welcome.",
@@ -179,9 +179,9 @@ export const dict = {
   download: {
     pageTitle: "Download",
     metaDescription:
-      "Download the Cocurdex early beta for macOS, Windows, Linux, and Android, or install the headless daemon and CLI.",
+      "Download the Windilo early beta for macOS, Windows, Linux, and Android, or install the headless daemon and CLI.",
     eyebrow: "Early beta",
-    heading: "Download Cocurdex",
+    heading: "Download Windilo",
     intro:
       "Early beta builds for macOS, Windows, Linux, and Android, plus a headless daemon and CLI for machines with no desktop app. APIs and behavior may change between versions.",
     desktopHeading: "Desktop",
@@ -226,26 +226,26 @@ export const dict = {
       },
       {
         title: "Add the CLI launcher",
-        body: "Settings → General → Shell command puts cocurdex on your PATH.",
+        body: "Settings → General → Shell command puts windilo on your PATH.",
       },
       {
         title: "Open a project",
-        body: "Run cocurdex . in any repository, then start a session.",
+        body: "Run windilo . in any repository, then start a session.",
       },
     ],
     installNote:
-      "On macOS, open the DMG and drag Cocurdex to Applications. Every public macOS build is signed with Developer ID and notarized by Apple. Windows installers are unsigned. On Android, sideload the APK and allow installation from unknown sources. arm64-v8a is the usual choice.",
+      "On macOS, open the DMG and drag Windilo to Applications. Every public macOS build is signed with Developer ID and notarized by Apple. Windows installers are unsigned. On Android, sideload the APK and allow installation from unknown sources. arm64-v8a is the usual choice.",
     androidNote:
       "Android buttons use the newest published GitHub Release that includes these APKs, including prereleases. Desktop buttons stay on the latest release. If an Android button opens the releases list, choose the newest release that contains the file.",
     devicesNote:
-      "There is no iOS package on this page. Pair an iPhone or Android phone with Cocurdex on your computer.",
+      "There is no iOS package on this page. Pair an iPhone or Android phone with Windilo on your computer.",
     devicesLink: "Devices and web",
     headlessHeading: "Headless daemon and CLI",
     headlessNote: "No desktop app",
     headlessUnixLabel: "macOS or Linux",
     headlessWindowsLabel: "Windows PowerShell",
     headlessBody:
-      "The script installs cocurdex-headless for this machine: macOS (Apple silicon and Intel), Windows x64, Linux x64, and Linux arm64. Linux arm64 is this archive only — the desktop app has no Linux arm64 build. macOS and Linux need curl or wget, and sha256sum or shasum. The script checks the archive checksum and refuses a mismatch. After a fresh install, run cocurdex daemon background on.",
+      "The script installs windilo-headless for this machine: macOS (Apple silicon and Intel), Windows x64, Linux x64, and Linux arm64. Linux arm64 is this archive only — the desktop app has no Linux arm64 build. macOS and Linux need curl or wget, and sha256sum or shasum. The script checks the archive checksum and refuses a mismatch. After a fresh install, run windilo daemon background on.",
     headlessDocs: "Headless install",
     headlessDocsPath: "/docs/getting-started/#headless-install",
     sourceHeading: "Run from source",
@@ -259,7 +259,7 @@ export const dict = {
     jurisdictionLabel: "Organized in",
     jurisdiction: "Wyoming, United States",
     productLabel: "Product",
-    product: "Cocurdex",
+    product: "Windilo",
     websiteLabel: "Website",
     emailLabel: "Email",
     addressLabel: "Address",
@@ -269,18 +269,18 @@ export const dict = {
   privacy: {
     pageTitle: "Privacy Policy",
     metaDescription:
-      "How Cocurdex handles data in the desktop app, CLI, iOS and Android apps, the services they connect to, and on cocurdex.com.",
+      "How Windilo handles data in the desktop app, CLI, iOS and Android apps, the services they connect to, and on windilo.com.",
     updatedLabel: "Last updated",
     updated: "2026-11-05",
     heading: "Privacy Policy",
     intro:
-      "Cocurdex runs on your own computer and is designed to keep your work data, such as projects, sessions, transcripts, notes, settings, and credentials, on your own devices. This policy explains what that means in practice, including the data that does leave your devices. It covers the Cocurdex desktop app, the cocurdex CLI, the Cocurdex apps for iOS and Android, the online services they connect to, and cocurdex.com. Cocurdex is published by softmeta LLC, a Wyoming limited liability company in the United States (“we”).",
+      "Windilo runs on your own computer and is designed to keep your work data, such as projects, sessions, transcripts, notes, settings, and credentials, on your own devices. This policy explains what that means in practice, including the data that does leave your devices. It covers the Windilo desktop app, the windilo CLI, the Windilo apps for iOS and Android, the online services they connect to, and windilo.com. Windilo is published by softmeta LLC, a Wyoming limited liability company in the United States (“we”).",
     sections: [
       {
         heading: "The short version",
         body: [],
         items: [
-          "The apps have no Cocurdex user accounts. You do not sign up or sign in to use them.",
+          "The apps have no Windilo user accounts. You do not sign up or sign in to use them.",
           "We have not added analytics, advertising, or tracking SDKs to the apps, and the apps do not upload crash reports to us.",
           "A phone or browser you pair talks to your own computer. That connection is end-to-end encrypted, including when it passes through a relay.",
           "Prompts and files that agents work with go from your computer to the AI providers you choose, not to us.",
@@ -334,10 +334,10 @@ export const dict = {
       {
         heading: "Push notifications",
         body: [
-          "Phone notifications are off until you set a push gateway on your computer, for example with cocurdex host push set. The gateway can be one we operate or one you run yourself from the open-source cocurdex-push service.",
-          "If you allow notifications, your phone obtains a push token from Apple or Google and gives it to your paired computer. Your computer sends the token to the gateway, which seals it into an encrypted handle and returns it for your computer to keep. The cocurdex-push gateway does not store tokens or handles.",
-          "Each notification is encrypted on your computer with your phone’s key. The gateway, Apple Push Notification service, and Firebase Cloud Messaging see only the encrypted payload and the delivery details they need, such as the token, priority, and expiry. They cannot read what an agent did. The cocurdex-push gateway uses IP addresses and computer identifiers in memory to enforce rate limits and does not write them to its logs.",
-          "To stop notifications, turn them off for Cocurdex in your phone’s settings, revoke the phone on your computer, or run cocurdex host push off.",
+          "Phone notifications are off until you set a push gateway on your computer, for example with windilo host push set. The gateway can be one we operate or one you run yourself from the open-source windilo-push service.",
+          "If you allow notifications, your phone obtains a push token from Apple or Google and gives it to your paired computer. Your computer sends the token to the gateway, which seals it into an encrypted handle and returns it for your computer to keep. The windilo-push gateway does not store tokens or handles.",
+          "Each notification is encrypted on your computer with your phone’s key. The gateway, Apple Push Notification service, and Firebase Cloud Messaging see only the encrypted payload and the delivery details they need, such as the token, priority, and expiry. They cannot read what an agent did. The windilo-push gateway uses IP addresses and computer identifiers in memory to enforce rate limits and does not write them to its logs.",
+          "To stop notifications, turn them off for Windilo in your phone’s settings, revoke the phone on your computer, or run windilo host push off.",
         ],
       },
       {
@@ -351,13 +351,13 @@ export const dict = {
       {
         heading: "App updates",
         body: [
-          "The desktop app checks updates.cocurdex.com for new versions and downloads releases from GitHub. These requests include your IP address and standard request details, such as the app version, platform, and update channel. We use them only to deliver updates.",
+          "The desktop app checks GitHub Releases for new versions and downloads them from GitHub. These requests include your IP address and standard request details, such as the app version, platform, and update channel. We use them only to deliver updates.",
         ],
       },
       {
         heading: "This website",
         body: [
-          "cocurdex.com is a static site hosted on Cloudflare Pages. We do not add analytics scripts or set cookies on it. Cloudflare processes your IP address and request details to deliver and protect the site, and may give us aggregated traffic statistics.",
+          "windilo.com is a static site hosted on Cloudflare Pages. We do not add analytics scripts or set cookies on it. Cloudflare processes your IP address and request details to deliver and protect the site, and may give us aggregated traffic statistics.",
           "The site remembers your theme choice in your browser’s local storage. Docs search runs on this site and is not sent to a third party. Downloads are served from GitHub.",
         ],
       },
@@ -384,7 +384,7 @@ export const dict = {
       {
         heading: "Children",
         body: [
-          "Cocurdex is a developer tool and is not directed to children under 13, or under 16 in the EEA and UK. We do not knowingly collect their personal information.",
+          "Windilo is a developer tool and is not directed to children under 13, or under 16 in the EEA and UK. We do not knowingly collect their personal information.",
         ],
       },
       {
@@ -406,19 +406,19 @@ export const dict = {
   terms: {
     pageTitle: "Terms of Service",
     metaDescription:
-      "Terms for using the Cocurdex desktop app, CLI, iOS and Android apps, their online services, and cocurdex.com.",
+      "Terms for using the Windilo desktop app, CLI, iOS and Android apps, their online services, and windilo.com.",
     updatedLabel: "Last updated",
     updated: "2026-11-05",
     heading: "Terms of Service",
     intro:
-      "These terms apply when you use the Cocurdex desktop app, the cocurdex CLI, the Cocurdex apps for iOS and Android, the online services they connect to, and cocurdex.com. Cocurdex is published by softmeta LLC, a Wyoming limited liability company (“we”). By using Cocurdex, you agree to these terms. If you do not agree, do not use it.",
+      "These terms apply when you use the Windilo desktop app, the windilo CLI, the Windilo apps for iOS and Android, the online services they connect to, and windilo.com. Windilo is published by softmeta LLC, a Wyoming limited liability company (“we”). By using Windilo, you agree to these terms. If you do not agree, do not use it.",
     sections: [
       {
         heading: "The short version",
         body: [],
         items: [
-          "Cocurdex is pre-release software. Features may change or break.",
-          "Your code, prompts, transcripts, notes, and other content stay yours. Cocurdex is designed to keep them on your devices.",
+          "Windilo is pre-release software. Features may change or break.",
+          "Your code, prompts, transcripts, notes, and other content stay yours. Windilo is designed to keep them on your devices.",
           "Agents you run act on your computer with the access you give them, including when you control them from a paired device. Review what they do and keep backups.",
           "The model providers and agent tools you connect are separate services with their own terms and fees.",
           "There is no charge today. If we ever charge for something, we will tell you the price before you pay.",
@@ -428,35 +428,35 @@ export const dict = {
       {
         heading: "Source code license",
         body: [
-          "The Cocurdex source code is available under the Functional Source License, Version 1.1, ALv2 Future License (FSL-1.1-ALv2), published in the Cocurdex repository on GitHub. That license, not these terms, governs your rights to use, copy, modify, and redistribute the source code. Third-party components keep their own licenses.",
+          "The Windilo source code is available under the Functional Source License, Version 1.1, ALv2 Future License (FSL-1.1-ALv2), published in the Windilo repository on GitHub. That license, not these terms, governs your rights to use, copy, modify, and redistribute the source code. Third-party components keep their own licenses.",
           "Subject to these terms, we also give you a personal, non-exclusive license to install and use the apps we distribute on devices you own or control. This license adds to, and does not limit, any rights you have under the source code license. These terms otherwise govern the apps we distribute and the online services we run.",
         ],
       },
       {
         heading: "Pre-release software",
         body: [
-          "Cocurdex is under active development. We may add, change, or remove features, and an update may change how something works. Some builds are labeled beta. We do not promise that any feature, platform, or service will remain available.",
+          "Windilo is under active development. We may add, change, or remove features, and an update may change how something works. Some builds are labeled beta. We do not promise that any feature, platform, or service will remain available.",
         ],
       },
       {
         heading: "Your content and your responsibility",
         body: [
-          "You keep all rights to the code, files, prompts, transcripts, notes, issues, decks, and other content you create or process with Cocurdex. We do not claim ownership of your content. The apps are designed to keep it on your devices and do not upload it to us, except as the Privacy Policy describes.",
-          "Cocurdex starts AI agents that can read and change files, run commands, and use the network on your computer, within the permissions you set. You choose the agents, models, permissions, and workspaces you use. Agents can make mistakes, run the wrong command, or damage files, and output from an AI model can be wrong, insecure, or infringe someone else’s rights. Review what agents do, check their output before you rely on it, and keep backups of anything that matters.",
+          "You keep all rights to the code, files, prompts, transcripts, notes, issues, decks, and other content you create or process with Windilo. We do not claim ownership of your content. The apps are designed to keep it on your devices and do not upload it to us, except as the Privacy Policy describes.",
+          "Windilo starts AI agents that can read and change files, run commands, and use the network on your computer, within the permissions you set. You choose the agents, models, permissions, and workspaces you use. Agents can make mistakes, run the wrong command, or damage files, and output from an AI model can be wrong, insecure, or infringe someone else’s rights. Review what agents do, check their output before you rely on it, and keep backups of anything that matters.",
         ],
       },
       {
         heading: "Remote access and device authorization",
         body: [
-          "Remote access lets a paired phone or browser view and control your computer. Pair only devices you own or are authorized to use, and use Cocurdex only to access computers that you own or are authorized to control.",
-          "A paired device can, depending on the access you grant, start agents that run commands and change files on your computer, approve their requests, and read your files. Keep pairing codes, safety codes, invite credentials, and paired devices secure. You can limit what each device may do and revoke a device at any time under Paired devices, or with cocurdex host revoke.",
+          "Remote access lets a paired phone or browser view and control your computer. Pair only devices you own or are authorized to use, and use Windilo only to access computers that you own or are authorized to control.",
+          "A paired device can, depending on the access you grant, start agents that run commands and change files on your computer, approve their requests, and read your files. Keep pairing codes, safety codes, invite credentials, and paired devices secure. You can limit what each device may do and revoke a device at any time under Paired devices, or with windilo host revoke.",
           "We protect remote connections with end-to-end encryption and device approval, but no security measure is perfect, and we cannot guarantee that unauthorized access will never happen. This does not limit any responsibility we have under applicable law for our own failures.",
         ],
       },
       {
         heading: "Third-party services",
         body: [
-          "Cocurdex works with services we do not run, such as model providers (for example Anthropic, OpenAI, and Google), agent CLIs, GitHub, Tailscale, rsrs, Apple, and Google. Many of them need your own account, API key, or subscription and may charge you separately. They process the content you send them under their own terms and privacy policies, and you are responsible for your accounts, fees, and usage limits with them.",
+          "Windilo works with services we do not run, such as model providers (for example Anthropic, OpenAI, and Google), agent CLIs, GitHub, Tailscale, rsrs, Apple, and Google. Many of them need your own account, API key, or subscription and may charge you separately. They process the content you send them under their own terms and privacy policies, and you are responsible for your accounts, fees, and usage limits with them.",
           "We do not control third-party services and do not guarantee their availability, accuracy, or output. To the extent permitted by applicable law, we are not responsible for them, except where a loss is caused by our own breach of these terms or of applicable law.",
         ],
       },
@@ -468,7 +468,7 @@ export const dict = {
       },
       {
         heading: "Acceptable use",
-        body: ["You may not use Cocurdex or our services to:"],
+        body: ["You may not use Windilo or our services to:"],
         items: [
           "break the law or infringe anyone else’s rights;",
           "access computers, accounts, or data without permission;",
@@ -480,13 +480,13 @@ export const dict = {
       {
         heading: "Fees",
         body: [
-          "Cocurdex and its services are free of charge today. If we introduce a paid plan or paid service, we will show the price, what it includes, and any additional terms, including billing, renewal, cancellation, and refunds, before you are charged. Nothing will be charged without your agreement. Changes to the price or terms of a paid service will be communicated before they apply to you, as the law where you live requires.",
+          "Windilo and its services are free of charge today. If we introduce a paid plan or paid service, we will show the price, what it includes, and any additional terms, including billing, renewal, cancellation, and refunds, before you are charged. Nothing will be charged without your agreement. Changes to the price or terms of a paid service will be communicated before they apply to you, as the law where you live requires.",
         ],
       },
       {
         heading: "Trademarks and feedback",
         body: [
-          "Cocurdex, its logos, and its icons are trademarks of softmeta LLC. The Trademark Policy in the Cocurdex repository explains how you may refer to them. These terms do not give you any right to use them otherwise.",
+          "Windilo, its logos, and its icons are trademarks of softmeta LLC. The Trademark Policy in the Windilo repository explains how you may refer to them. These terms do not give you any right to use them otherwise.",
           "If you send us feedback or suggestions, we may use them without any obligation to you. Code contributions are covered by the contribution terms in the repository.",
         ],
       },
@@ -500,67 +500,66 @@ export const dict = {
       {
         heading: "Disclaimer",
         body: [
-          "To the maximum extent permitted by applicable law, Cocurdex and our services are provided “as is” and “as available”, without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, and non-infringement. To the same extent, we do not warrant that Cocurdex will be error-free or uninterrupted, that it will not lose data, or that any agent or model output will be accurate or safe.",
+          "To the maximum extent permitted by applicable law, Windilo and our services are provided “as is” and “as available”, without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, and non-infringement. To the same extent, we do not warrant that Windilo will be error-free or uninterrupted, that it will not lose data, or that any agent or model output will be accurate or safe.",
         ],
       },
       {
         heading: "Limitation of liability",
         body: [
-          "To the maximum extent permitted by applicable law, softmeta LLC will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for lost data, code, profits, or revenue, arising from or related to Cocurdex or these terms, even if we were told they were possible. To the same extent, our total liability for all claims related to Cocurdex or these terms is limited to the greater of the amount you paid us for Cocurdex in the 12 months before the claim and US$100.",
+          "To the maximum extent permitted by applicable law, softmeta LLC will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for lost data, code, profits, or revenue, arising from or related to Windilo or these terms, even if we were told they were possible. To the same extent, our total liability for all claims related to Windilo or these terms is limited to the greater of the amount you paid us for Windilo in the 12 months before the claim and US$100.",
           "These limits apply only as far as the law where you live allows, and may not apply to you. Nothing in these terms limits or excludes any liability or statutory consumer rights that cannot lawfully be limited or excluded, including liability for death or personal injury caused by negligence, or for fraud.",
         ],
       },
       {
         heading: "Consumers in the EEA, the UK, and elsewhere",
         body: [
-          "If you use Cocurdex as a consumer, you keep every right and remedy that the mandatory consumer protection laws of your country give you. Nothing in these terms, including the disclaimer, the limitation of liability, and the choice of law and courts, takes those rights away.",
+          "If you use Windilo as a consumer, you keep every right and remedy that the mandatory consumer protection laws of your country give you. Nothing in these terms, including the disclaimer, the limitation of liability, and the choice of law and courts, takes those rights away.",
         ],
       },
       {
         heading: "Ending use",
         body: [
-          "You can stop using Cocurdex at any time by uninstalling it and revoking your paired devices. We may end your access to our services if you break these terms. The sections on your content, trademarks and feedback, the disclaimer, limitation of liability, and governing law continue to apply after you stop.",
+          "You can stop using Windilo at any time by uninstalling it and revoking your paired devices. We may end your access to our services if you break these terms. The sections on your content, trademarks and feedback, the disclaimer, limitation of liability, and governing law continue to apply after you stop.",
         ],
       },
       {
         heading: "Export and sanctions",
         body: [
-          "You may not use Cocurdex or our services in violation of United States export control or sanctions laws, or if you are a person those laws prohibit from receiving them.",
+          "You may not use Windilo or our services in violation of United States export control or sanctions laws, or if you are a person those laws prohibit from receiving them.",
         ],
       },
       {
         heading: "Governing law and disputes",
         body: [
-          "These terms are governed by the laws of the State of Wyoming and applicable United States federal law, without regard to conflict of laws rules. To the extent permitted by applicable law, disputes arising from or related to these terms or Cocurdex will be resolved in the state or federal courts located in Wyoming, and you and we consent to their jurisdiction.",
+          "These terms are governed by the laws of the State of Wyoming and applicable United States federal law, without regard to conflict of laws rules. To the extent permitted by applicable law, disputes arising from or related to these terms or Windilo will be resolved in the state or federal courts located in Wyoming, and you and we consent to their jurisdiction.",
           "If you are a consumer, this choice of law does not deprive you of the protection of the mandatory laws of the country where you live, and you may bring a claim in the courts where you live if those laws allow it.",
         ],
       },
       {
         heading: "General",
         body: [
-          "These terms, together with the Privacy Policy and the source code license, are the whole agreement between you and us about Cocurdex. If any part is found unenforceable, the rest stays in effect. If we do not enforce a term right away, we do not give up the right to enforce it later. You may not transfer your rights under these terms without our consent; we may transfer ours as part of a merger, acquisition, or sale of assets, provided this does not reduce your rights as a consumer.",
+          "These terms, together with the Privacy Policy and the source code license, are the whole agreement between you and us about Windilo. If any part is found unenforceable, the rest stays in effect. If we do not enforce a term right away, we do not give up the right to enforce it later. You may not transfer your rights under these terms without our consent; we may transfer ours as part of a merger, acquisition, or sale of assets, provided this does not reduce your rights as a consumer.",
         ],
       },
       {
         heading: "Changes",
         body: [
-          "We may change these terms when we change Cocurdex or our services, for legal, regulatory, or security reasons, or to make them clearer. We will publish the new terms here and change the date above. If a change is material, we will say so on this site a reasonable time before it takes effect.",
-          "Changes take effect on the date stated and do not apply to anything that happened before. If you do not agree to a change, stop using Cocurdex and uninstall it before the change takes effect; continuing to use it afterwards means you accept the updated terms. This does not affect any right you have under consumer protection law to end the agreement or to other remedies.",
+          "We may change these terms when we change Windilo or our services, for legal, regulatory, or security reasons, or to make them clearer. We will publish the new terms here and change the date above. If a change is material, we will say so on this site a reasonable time before it takes effect.",
+          "Changes take effect on the date stated and do not apply to anything that happened before. If you do not agree to a change, stop using Windilo and uninstall it before the change takes effect; continuing to use it afterwards means you accept the updated terms. This does not affect any right you have under consumer protection law to end the agreement or to other remedies.",
         ],
       },
     ],
     contactHeading: "Contact",
     contactBody:
-      "Questions or complaints about these terms or Cocurdex: softmeta LLC,",
+      "Questions or complaints about these terms or Windilo: softmeta LLC,",
   },
   support: {
     pageTitle: "Support",
-    metaDescription:
-      "Get help with Cocurdex on desktop, CLI, iOS, and Android.",
+    metaDescription: "Get help with Windilo on desktop, CLI, iOS, and Android.",
     eyebrow: "Support",
-    heading: "Get help with Cocurdex",
+    heading: "Get help with Windilo",
     intro:
-      "Cocurdex is pre-release and has no support SLA. These channels reach the people who build it.",
+      "Windilo is pre-release and has no support SLA. These channels reach the people who build it.",
     channels: [
       {
         id: "email" as const,
@@ -571,7 +570,7 @@ export const dict = {
       {
         id: "issues" as const,
         title: "Bug reports and feature requests",
-        body: "Include the Cocurdex version, operating system, agent, and steps to reproduce. Do not attach credentials, private code, or transcripts.",
+        body: "Include the Windilo version, operating system, agent, and steps to reproduce. Do not attach credentials, private code, or transcripts.",
         linkLabel: "GitHub Issues",
       },
       {
@@ -604,7 +603,7 @@ export const dict = {
       {
         question: "How do I remove a phone or delete my data?",
         answer:
-          "There is no Cocurdex account to delete. Revoke the phone under Paired devices on your computer, then uninstall the app. Your sessions and settings live on your computer, and you can delete them there.",
+          "There is no Windilo account to delete. Revoke the phone under Paired devices on your computer, then uninstall the app. Your sessions and settings live on your computer, and you can delete them there.",
         docPath: "/docs/concepts/workspaces-and-data/",
       },
     ],

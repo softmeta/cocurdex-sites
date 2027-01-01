@@ -1,9 +1,9 @@
 ---
 title: Teams and orchestration
-description: Agent teams, session-to-session messaging, and script runs — how Cocurdex agents coordinate other agents under your control.
+description: Agent teams, session-to-session messaging, and script runs — how Windilo agents coordinate other agents under your control.
 ---
 
-A single session is one agent in one conversation. When a task is wide enough to split, Cocurdex gives agents three daemon-owned ways to coordinate other agents:
+A single session is one agent in one conversation. When a task is wide enough to split, Windilo gives agents three daemon-owned ways to coordinate other agents:
 
 | Primitive | Shape | Best for |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ A single session is one agent in one conversation. When a task is wide enough to
 | [Peer messaging](#peer-messaging) | Any main session can message another | Hand-offs between sessions you already run |
 | [Script runs](#script-runs) | A sandboxed JavaScript script that fans work out to subagents | Many similar units: per-file, per-module, per-issue |
 
-All of them are exposed to agents as **Cocurdex agent tools** (a local MCP server the daemon attaches to each session) and to you through the desktop UI and the [CLI](/docs/cli/). State is durable: runs, teams, and tasks survive app restarts.
+All of them are exposed to agents as **Windilo agent tools** (a local MCP server the daemon attaches to each session) and to you through the desktop UI and the [CLI](/docs/cli/). State is durable: runs, teams, and tasks survive app restarts.
 
 <Callout title="Tool availability">
 Only **main** sessions can spawn teams or propose script runs. Teammates get the shared task list and messaging tools. Subagents started by a script run get no coordination tools at all.
@@ -44,34 +44,34 @@ Each team has its own task list, separate from your [issues](/docs/notes-and-iss
 Define reusable teams under **Settings → Teams**: name each teammate, pick a saved role, and give it a standing prompt. A lead agent can spawn the whole template at once, or you can do it from the CLI.
 
 ```bash
-cocurdex team templates
-cocurdex team spawn-template --lead <session-id> --template <template-id> [--prompt "<task for the team>"]
+windilo team templates
+windilo team spawn-template --lead <session-id> --template <template-id> [--prompt "<task for the team>"]
 ```
 
 ### From the CLI
 
 ```bash
-cocurdex team get --lead <session-id>
-cocurdex team create --lead <session-id> --template <template-id>
-cocurdex team spawn --lead <session-id> --name reviewer --prompt "Review the auth changes" \
+windilo team get --lead <session-id>
+windilo team create --lead <session-id> --template <template-id>
+windilo team spawn --lead <session-id> --name reviewer --prompt "Review the auth changes" \
   [--role <role-id>] [--agent codex] [--worktree]
-cocurdex team roles
-cocurdex team stop-member --team <team-id> --session <session-id>
-cocurdex team stop --team <team-id>
+windilo team roles
+windilo team stop-member --team <team-id> --session <session-id>
+windilo team stop --team <team-id>
 ```
 
 Teammate names are lowercase slugs (`a-z`, `0-9`, `-`). The desktop shows the team in the lead session with each member's status (Starting, Running, Idle, Error, Stopped), a reply box when a teammate needs input, and **Stop all**.
 
-The optional [`/cocurdex-team`](/docs/skills/) skill teaches a lead agent when a team actually helps, how to brief teammates, and how to merge their reports.
+The optional [`/windilo-team`](/docs/skills/) skill teaches a lead agent when a team actually helps, how to brief teammates, and how to merge their reports.
 
 ## Peer messaging
 
 Main sessions can message each other by session id. A message is delivered as a new turn when the receiver is idle, or queued after its current turn.
 
 ```bash
-cocurdex session peers <session-id>
-cocurdex session send-peer <from-session-id> <to-session-id> "API contract is merged; rebase and continue"
-cocurdex session peer-inbound <session-id> deliver|refuse
+windilo session peers <session-id>
+windilo session send-peer <from-session-id> <to-session-id> "API contract is merged; rebase and continue"
+windilo session peer-inbound <session-id> deliver|refuse
 ```
 
 | Guard | Behavior |
@@ -121,11 +121,11 @@ return reports;
 Run status moves through `draft` (awaiting approval) → `running` → `completed`, `failed`, `cancelled`, or `interrupted`. The desktop shows a **Script runs** panel with each subagent's state and a Cancel action.
 
 ```bash
-cocurdex script-run list [--session <session-id>] [--workspace <workspace-id>]
-cocurdex script-run get --run <run-id>
-cocurdex script-run create --session <session-id> --name <kebab-name> --file script.js
-cocurdex script-run start --run <run-id> [--max-agents <n>]
-cocurdex script-run cancel --run <run-id>
+windilo script-run list [--session <session-id>] [--workspace <workspace-id>]
+windilo script-run get --run <run-id>
+windilo script-run create --session <session-id> --name <kebab-name> --file script.js
+windilo script-run start --run <run-id> [--max-agents <n>]
+windilo script-run cancel --run <run-id>
 ```
 
 ## Choosing a primitive

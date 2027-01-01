@@ -1,40 +1,40 @@
 ---
 title: CLI
-description: cocurdex CLI reference — headless daemon install, open the desktop app, manage notes, issues, memory, assistants, delegated work, applications, routines, and slide decks, sessions, teams, script runs, devices, providers, MCP, and skills.
+description: windilo CLI reference — headless daemon install, open the desktop app, manage notes, issues, memory, assistants, delegated work, applications, routines, and slide decks, sessions, teams, script runs, devices, providers, MCP, and skills.
 ---
 
-The **`cocurdex` CLI** is the supported command-line boundary for app-owned product data and daemon operations. External tools and agents should use the CLI rather than reading private database files.
+The **`windilo` CLI** is the supported command-line boundary for app-owned product data and daemon operations. External tools and agents should use the CLI rather than reading private database files.
 
-Most data and session commands need the **daemon**. Opening the desktop app starts it. The CLI packaged with the desktop app, and the CLI from a [headless install](#headless-install), start the daemon when nothing is listening, so commands keep working with the desktop window closed or with no desktop app at all. A development CLI that is not a headless install, and cannot start a daemon, still tells you to open the desktop app: `Cocurdex is not running. Open the Cocurdex desktop app, then retry.`
+Most data and session commands need the **daemon**. Opening the desktop app starts it. The CLI packaged with the desktop app, and the CLI from a [headless install](#headless-install), start the daemon when nothing is listening, so commands keep working with the desktop window closed or with no desktop app at all. A development CLI that is not a headless install, and cannot start a daemon, still tells you to open the desktop app: `Windilo is not running. Open the Windilo desktop app, then retry.`
 
 **Keep running in the background** (**Settings → General → Daemon**) is off until you turn it on. On the desktop app, the daemon then keeps serving the CLI and paired devices after you quit, and it starts when you log in. Off, quitting the desktop app stops the daemon it owns. A headless install uses the same command. What it registers, and the status text, are under [Daemon and workspaces](#daemon-and-workspaces).
 
 ## Install
 
-When the CLI is packaged with the desktop app, install the launcher from **Settings → General → Shell command** so `cocurdex` is on your `PATH`.
+When the CLI is packaged with the desktop app, install the launcher from **Settings → General → Shell command** so `windilo` is on your `PATH`.
 
 ```bash
-cocurdex --version
-cocurdex --help
+windilo --version
+windilo --help
 ```
 
 In monorepo development, use the workspace CLI package (`apps/cli`).
 
 ### Headless install
 
-A headless install is the CLI and the daemon on a Node runtime bundled in the archive, with no desktop app. On Windows the background daemon opens no console window. The archive also includes the local web client, so `cocurdex web` works once the daemon is up. Install steps, directories, and environment variables are in [Getting started](/docs/getting-started/#headless-install). The commands are:
+A headless install is the CLI and the daemon on a Node runtime bundled in the archive, with no desktop app. On Windows the background daemon opens no console window. The archive also includes the local web client, so `windilo web` works once the daemon is up. Install steps, directories, and environment variables are in [Getting started](/docs/getting-started/#headless-install). The commands are:
 
 ```bash
 # macOS or Linux
-curl -fsSL https://github.com/softmeta/cocurdex/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/softmeta/windilo/releases/latest/download/install.sh | sh
 ```
 
 ```powershell
 # Windows PowerShell
-irm https://github.com/softmeta/cocurdex/releases/latest/download/install.ps1 | iex
+irm https://github.com/softmeta/windilo/releases/latest/download/install.ps1 | iex
 ```
 
-Archives are `darwin-arm64`, `darwin-x64`, `linux-x64`, `linux-arm64`, and `win32-x64`. Linux arm64 is this archive only; the desktop app has no Linux arm64 build. After a fresh install, run `cocurdex daemon background on`. The macOS and Linux script says that keeps the daemon running across reboots. The Windows script says it starts the daemon when you sign in.
+Archives are `darwin-arm64`, `darwin-x64`, `linux-x64`, `linux-arm64`, and `win32-x64`. Linux arm64 is this archive only; the desktop app has no Linux arm64 build. After a fresh install, run `windilo daemon background on`. The macOS and Linux script says that keeps the daemon running across reboots. The Windows script says it starts the daemon when you sign in.
 
 The CLI from this install starts the daemon when nothing is listening, the same way the CLI packaged with the desktop app does.
 
@@ -44,23 +44,23 @@ Provider credentials:
 - A headless Linux install stores them in an owner-only (`0600`) `credentials.json` in the [data directory](/docs/concepts/workspaces-and-data/#data-directory). A server often has no usable system keyring.
 - Headless macOS and Windows use the system keyring, and that file only when the keyring is unavailable.
 
-`cocurdex daemon health` reports which store is in use. See [Diagnostics](#diagnostics).
+`windilo daemon health` reports which store is in use. See [Diagnostics](#diagnostics).
 
 ### Finding the desktop binary
 
-Open flows need the Cocurdex / Electron binary. Resolution order includes:
+Open flows need the Windilo / Electron binary. Resolution order includes:
 
-1. `COCURDEX_ELECTRON` environment variable  
+1. `WINDILO_ELECTRON` environment variable  
 2. Running under Electron / packaged app  
 3. Development `node_modules/electron` under the monorepo  
-4. Common macOS install paths (`/Applications/Cocurdex.app/...`)
+4. Common macOS install paths (`/Applications/Windilo.app/...`)
 
-If resolution fails, open the desktop app once and install the CLI launcher, or set `COCURDEX_ELECTRON`.
+If resolution fails, open the desktop app once and install the CLI launcher, or set `WINDILO_ELECTRON`.
 
 Platform notes:
 
 - **Linux AppImage** — the launcher runs a stable copy of the CLI bundle, so it keeps working after the AppImage mount goes away.
-- **Windows** — the launcher is a shim on your user `PATH`; uninstalling Cocurdex removes the shim and its `PATH` entry.
+- **Windows** — the launcher is a shim on your user `PATH`; uninstalling Windilo removes the shim and its `PATH` entry.
 
 ## Global flags
 
@@ -72,20 +72,20 @@ Platform notes:
 
 ## Help
 
-`cocurdex --help`, `cocurdex -h`, and `cocurdex help` with no command print a categorized overview. It starts with the CLI version, then these usage lines:
+`windilo --help`, `windilo -h`, and `windilo help` with no command print a categorized overview. It starts with the CLI version, then these usage lines:
 
 | Usage | Meaning |
 | --- | --- |
-| `cocurdex [path]` | Open a folder in the desktop app (like `code .`) |
-| `cocurdex <command> <action>` | Run a command |
-| `cocurdex <command> --help` | Show a command's actions and flags |
-| `cocurdex help --all` | Show every command's usage |
+| `windilo [path]` | Open a folder in the desktop app (like `code .`) |
+| `windilo <command> <action>` | Run a command |
+| `windilo <command> --help` | Show a command's actions and flags |
+| `windilo help --all` | Show every command's usage |
 
 Commands are grouped under **Knowledge**, **Sessions and agents**, **Setup**, and **App and host**. Each command has a one-line summary. The overview also lists `--json`, `-h, --help`, and `-v, --version`.
 
-`cocurdex <command> --help` and `cocurdex help <command>` print that command's actions and flags, wrapped to the terminal width. The page opens with `Usage: cocurdex <command> <action> [options]`.
+`windilo <command> --help` and `windilo help <command>` print that command's actions and flags, wrapped to the terminal width. The page opens with `Usage: windilo <command> <action> [options]`.
 
-`cocurdex help --all` prints the full reference: each command's page, in the same order as the overview.
+`windilo help --all` prints the full reference: each command's page, in the same order as the overview.
 
 An unknown command name prints `Unknown command: <name>` and then the overview.
 
@@ -94,23 +94,23 @@ An unknown command name prints `Unknown command: <name>` and then the overview.
 VS Code-style folder open:
 
 ```bash
-cocurdex                 # open app
-cocurdex .               # open current directory as workspace
-cocurdex open            # open app
-cocurdex open /path/to/project
+windilo                 # open app
+windilo .               # open current directory as workspace
+windilo open            # open app
+windilo open /path/to/project
 ```
 
 ## Notes
 
 ```bash
-cocurdex note list [--json]
-cocurdex note show <id> [--json]
-cocurdex note create --title <title> [--body <markdown>] [--parent <id>] [--workspace <id>] [--folder] [--json]
-cocurdex note update <id> [--title <title>] [--body <markdown>] [--json]
-cocurdex note move <id> --parent <note-id> | --root [--json]
-cocurdex note delete <id> [--json]
-cocurdex note backlinks <id> [--json]
-cocurdex note tags [note-id] [--json]
+windilo note list [--json]
+windilo note show <id> [--json]
+windilo note create --title <title> [--body <markdown>] [--parent <id>] [--workspace <id>] [--folder] [--json]
+windilo note update <id> [--title <title>] [--body <markdown>] [--json]
+windilo note move <id> --parent <note-id> | --root [--json]
+windilo note delete <id> [--json]
+windilo note backlinks <id> [--json]
+windilo note tags [note-id] [--json]
 ```
 
 | Flag | Meaning |
@@ -129,19 +129,19 @@ Updates use optimistic concurrency (revision) under the hood — always prefer C
 Default view id is `project` unless you pass `--view`.
 
 ```bash
-cocurdex issue list [--status <column>] [--label <name>] [--parent <id>] [--open] [--view <id>] [--json]
-cocurdex issue show <id> [--detail] [--view <id>] [--json]
-cocurdex issue create --title <title> [--status <column>] [--priority <id>] [--body <markdown>|--body-file <path>] [--workspace <id>] [--parent <id>] [--labels <ids>] [--view <id>] [--json]
-cocurdex issue update <id> [--title <title>] [--body <markdown>|--body-file <path>] [--status <column>] [--priority <id>] [--workspace <id>|none] [--parent <id>|none] [--labels <ids>] [--view <id>] [--json]
-cocurdex issue move <id> <column> [--view <id>] [--json]
-cocurdex issue comment <id> --body <markdown>|--body-file <path> [--json]
-cocurdex issue relate <id> blocks|related|duplicate <id> [--json]
-cocurdex issue unrelate <id> blocks|related|duplicate <id> [--json]
-cocurdex issue labels [--json]
-cocurdex issue label create --name <name> [--color <color>] [--json]
-cocurdex issue label delete <id|name> [--json]
-cocurdex issue delete <id> [--view <id>] [--json]
-cocurdex issue views [--json]
+windilo issue list [--status <column>] [--label <name>] [--parent <id>] [--open] [--view <id>] [--json]
+windilo issue show <id> [--detail] [--view <id>] [--json]
+windilo issue create --title <title> [--status <column>] [--priority <id>] [--body <markdown>|--body-file <path>] [--workspace <id>] [--parent <id>] [--labels <ids>] [--view <id>] [--json]
+windilo issue update <id> [--title <title>] [--body <markdown>|--body-file <path>] [--status <column>] [--priority <id>] [--workspace <id>|none] [--parent <id>|none] [--labels <ids>] [--view <id>] [--json]
+windilo issue move <id> <column> [--view <id>] [--json]
+windilo issue comment <id> --body <markdown>|--body-file <path> [--json]
+windilo issue relate <id> blocks|related|duplicate <id> [--json]
+windilo issue unrelate <id> blocks|related|duplicate <id> [--json]
+windilo issue labels [--json]
+windilo issue label create --name <name> [--color <color>] [--json]
+windilo issue label delete <id|name> [--json]
+windilo issue delete <id> [--view <id>] [--json]
+windilo issue views [--json]
 ```
 
 Default **status** values: `backlog` (Backlog), `todo` (Todo), `doing` (In Progress), `review` (In Review), `done` (Done), `canceled` (Canceled). Each status has a category: `backlog`, `unstarted`, `started`, `completed`, or `canceled`.  
@@ -150,14 +150,14 @@ Default **priority** columns: `urgent`, `high`, `medium`, `low`, `none`.
 Statuses, labels, and saved views:
 
 ```bash
-cocurdex issue statuses [--json]
-cocurdex issue status create --name <name> --category backlog|unstarted|started|completed|canceled [--color <color>]
-cocurdex issue status update <id|name> [--name <name>] [--category <category>] [--color <color>]
-cocurdex issue status move <id|name> --position <n>
-cocurdex issue status delete <id|name>
-cocurdex issue label update <id|name> [--name <name>] [--color <color>]
-cocurdex issue view update <id> [--title <title>] [--group-by status|priority|label|workspace|parent] [--layout board|list] [--show-empty true|false] [--properties <a,b>]
-cocurdex issue move <id> <column> [--from <column>]
+windilo issue statuses [--json]
+windilo issue status create --name <name> --category backlog|unstarted|started|completed|canceled [--color <color>]
+windilo issue status update <id|name> [--name <name>] [--category <category>] [--color <color>]
+windilo issue status move <id|name> --position <n>
+windilo issue status delete <id|name>
+windilo issue label update <id|name> [--name <name>] [--color <color>]
+windilo issue view update <id> [--title <title>] [--group-by status|priority|label|workspace|parent] [--layout board|list] [--show-empty true|false] [--properties <a,b>]
+windilo issue move <id> <column> [--from <column>]
 ```
 
 `create`, `update`, and `comment` take the body the same way notes do: `--body -` reads stdin, and `--body-file <path>` reads a file. An unknown flag is rejected and the issue is left unchanged. The error is `Unknown flag --<name> for "issue <action>". Accepted flags: ...`.
@@ -167,27 +167,27 @@ cocurdex issue move <id> <column> [--from <column>]
 Examples:
 
 ```bash
-cocurdex issue create --title "Fix download page" --status backlog --priority high
-cocurdex issue move <id> doing
-cocurdex issue list --status doing
+windilo issue create --title "Fix download page" --status backlog --priority high
+windilo issue move <id> doing
+windilo issue list --status doing
 ```
 
 ## Decks
 
-Slide decks are app-owned records: Markdown in, a 16:9 deck out, with a checker for overflow, empty slides, and unknown slots. Layouts, themes, presenting, and the `/cocurdex-deck` skill: [Slide decks](/docs/decks/).
+Slide decks are app-owned records: Markdown in, a 16:9 deck out, with a checker for overflow, empty slides, and unknown slots. Layouts, themes, presenting, and the `/windilo-deck` skill: [Slide decks](/docs/decks/).
 
 ```bash
-cocurdex deck list [--json]
-cocurdex deck show <id> [--json]
-cocurdex deck create [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--workspace <id>] [--json]
-cocurdex deck update <id> [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--expected-revision <n>] [--json]
-cocurdex deck edit <id> --ops-file <path|-> [--expected-revision <n>] [--json]
-cocurdex deck image <id> --slide <slideId> --file <path.png|path.jpg> [--alt <text>] [--replace <elementId>] [--expected-revision <n>] [--json]
-cocurdex deck check <id> [--json]
-cocurdex deck export <id> --output <path.pptx|path.pdf> [--format pptx|pdf] [--json]
-cocurdex deck import <file.pptx> [--title <title>] [--workspace <id>] [--json]
-cocurdex deck read <file.pptx> [--json]
-cocurdex deck delete <id> [--json]
+windilo deck list [--json]
+windilo deck show <id> [--json]
+windilo deck create [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--workspace <id>] [--json]
+windilo deck update <id> [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--expected-revision <n>] [--json]
+windilo deck edit <id> --ops-file <path|-> [--expected-revision <n>] [--json]
+windilo deck image <id> --slide <slideId> --file <path.png|path.jpg> [--alt <text>] [--replace <elementId>] [--expected-revision <n>] [--json]
+windilo deck check <id> [--json]
+windilo deck export <id> --output <path.pptx|path.pdf> [--format pptx|pdf] [--json]
+windilo deck import <file.pptx> [--title <title>] [--workspace <id>] [--json]
+windilo deck read <file.pptx> [--json]
+windilo deck delete <id> [--json]
 ```
 
 | Flag | Meaning |
@@ -204,39 +204,39 @@ cocurdex deck delete <id> [--json]
 ## Links and images
 
 ```bash
-cocurdex link list <ref> [--json]
-cocurdex link add <ref> <ref> [--json]
-cocurdex link remove <ref> <ref> [--json]
-cocurdex image import <path.png|jpg|gif|webp> [--name <alt text>] [--json]
-cocurdex image locate <cocurdex://image/...> [--json]
+windilo link list <ref> [--json]
+windilo link add <ref> <ref> [--json]
+windilo link remove <ref> <ref> [--json]
+windilo image import <path.png|jpg|gif|webp> [--name <alt text>] [--json]
+windilo image locate <windilo://image/...> [--json]
 ```
 
-A ref is `<kind>:<id>` or `cocurdex://<kind>/<id>`, with kind `session`, `note`, `issue`, or `deck`. An issue also accepts its identifier (`issue:ACME-12`). `image import` prints Markdown for a note or issue body. See [Notes and issues](/docs/notes-and-issues/).
+A ref is `<kind>:<id>` or `windilo://<kind>/<id>`, with kind `session`, `note`, `issue`, or `deck`. An issue also accepts its identifier (`issue:ACME-12`). `image import` prints Markdown for a note or issue body. See [Notes and issues](/docs/notes-and-issues/).
 
 ## Memory
 
 Long-term memory, recall, and optional rsrs sync. Full model: [Memory](/docs/memory/).
 
 ```bash
-cocurdex memory status [--refresh] [--json]
-cocurdex memory on | off [--json]
-cocurdex memory install [--force] [--json]
-cocurdex memory doctor [--remote] [--check-update] [--json]
-cocurdex memory recall <query> [--limit <n>] [--project <name>] [--json]
-cocurdex memory show <id> [--json]
-cocurdex memory remember --title <title> [--content <text> | --file <path> | <text>] [--importance important|trivial] [--parent <id>] [--tags a,b] [--force] [--json]
-cocurdex memory list [--partition me|agent:<persona-id>] [--since <date>] [--limit <n>] [--json]
-cocurdex memory update <id> [--title <title>] [--content <text> | --file <path>] [--tags a,b] [--importance important|trivial] [--json]
-cocurdex memory forget <id> [--json]
-cocurdex memory restore <full-id> [--json]
-cocurdex memory history [<id>] [--limit <n>] [--json]
-cocurdex memory export <file> [--json]
-cocurdex memory import <file> [--json]
-cocurdex memory save-session <session-id> [--force] [--importance important|trivial] [--json]
-cocurdex memory sync on | off [--json]
-cocurdex memory cloud register|signin --user <name> [--json]
-cocurdex memory cloud signout | keys [--json]
-cocurdex memory policy
+windilo memory status [--refresh] [--json]
+windilo memory on | off [--json]
+windilo memory install [--force] [--json]
+windilo memory doctor [--remote] [--check-update] [--json]
+windilo memory recall <query> [--limit <n>] [--project <name>] [--json]
+windilo memory show <id> [--json]
+windilo memory remember --title <title> [--content <text> | --file <path> | <text>] [--importance important|trivial] [--parent <id>] [--tags a,b] [--force] [--json]
+windilo memory list [--partition me|agent:<persona-id>] [--since <date>] [--limit <n>] [--json]
+windilo memory update <id> [--title <title>] [--content <text> | --file <path>] [--tags a,b] [--importance important|trivial] [--json]
+windilo memory forget <id> [--json]
+windilo memory restore <full-id> [--json]
+windilo memory history [<id>] [--limit <n>] [--json]
+windilo memory export <file> [--json]
+windilo memory import <file> [--json]
+windilo memory save-session <session-id> [--force] [--importance important|trivial] [--json]
+windilo memory sync on | off [--json]
+windilo memory cloud register|signin --user <name> [--json]
+windilo memory cloud signout | keys [--json]
+windilo memory policy
 ```
 
 Account secrets are read from a hidden prompt, or from piped stdin when the process is not a terminal. Sign-in reads the password, then the recovery key.
@@ -248,31 +248,31 @@ Account secrets are read from a hidden prompt, or from piped stdin when the proc
 Personal assistants, delegated work, applications, routines, and the inbox. Full model: [Assistants](/docs/assistants/). A `<persona>` or `<routine>` is the id, a unique id prefix, or the name.
 
 ```bash
-cocurdex persona list [--json]
-cocurdex persona show <persona> [--json]
-cocurdex persona create --name <name> [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>] [--json]
-cocurdex persona update <persona> [--name <name>] [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>] [--pin|--unpin] [--mute|--unmute] [--json]
-cocurdex persona duplicate <persona> --name <name> [--json]
-cocurdex persona delete <persona>
-cocurdex persona send <persona> <message> [--wait] [--timeout <seconds>] [--json]
-cocurdex persona thread <persona> [--limit <n>] [--json]
-cocurdex persona work catalog [--host <paired computer>] [--json]
-cocurdex persona work list <persona> [--json]
-cocurdex persona work start <persona> --workspace <id|name> --prompt <text>|--prompt-file <path> [--title <title>] [--role <role>|--team <template>] [--worktree] [--host <paired computer>] [--issue <COC-12|id>] [--json]
-cocurdex persona work send <persona> <session-id> <message> [--json]
-cocurdex persona work stop <persona> <session-id> [--json]
-cocurdex routine list [--persona <persona>] [--json]
-cocurdex routine show <routine> [--json]
-cocurdex routine create --persona <persona> --name <name> (--prompt <text>|--prompt-file <path>) (--every <minutes>|--at <HH:MM> [--days <mon,wed|weekdays|weekends>]) [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent] [--json]
-cocurdex routine update <routine> [--name <name>] [--prompt <text>|--prompt-file <path>] [--every <minutes>|--at <HH:MM> [--days <days>]] [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent] [--json]
-cocurdex routine pause|resume <routine> [--json]
-cocurdex routine run <routine> [--wait] [--timeout <seconds>] [--json]
-cocurdex routine runs [<routine>] [--limit <n>] [--json]
-cocurdex routine delete <routine>
-cocurdex inbox [list] [--json]
-cocurdex inbox read <item-id> [--json]
-cocurdex inbox brief [--tz <zone>] [--json]
-cocurdex inbox brief post [--tz <zone>] [--locale en-US|zh-CN] [--json]
+windilo persona list [--json]
+windilo persona show <persona> [--json]
+windilo persona create --name <name> [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>] [--json]
+windilo persona update <persona> [--name <name>] [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>] [--pin|--unpin] [--mute|--unmute] [--json]
+windilo persona duplicate <persona> --name <name> [--json]
+windilo persona delete <persona>
+windilo persona send <persona> <message> [--wait] [--timeout <seconds>] [--json]
+windilo persona thread <persona> [--limit <n>] [--json]
+windilo persona work catalog [--host <paired computer>] [--json]
+windilo persona work list <persona> [--json]
+windilo persona work start <persona> --workspace <id|name> --prompt <text>|--prompt-file <path> [--title <title>] [--role <role>|--team <template>] [--worktree] [--host <paired computer>] [--issue <COC-12|id>] [--json]
+windilo persona work send <persona> <session-id> <message> [--json]
+windilo persona work stop <persona> <session-id> [--json]
+windilo routine list [--persona <persona>] [--json]
+windilo routine show <routine> [--json]
+windilo routine create --persona <persona> --name <name> (--prompt <text>|--prompt-file <path>) (--every <minutes>|--at <HH:MM> [--days <mon,wed|weekdays|weekends>]) [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent] [--json]
+windilo routine update <routine> [--name <name>] [--prompt <text>|--prompt-file <path>] [--every <minutes>|--at <HH:MM> [--days <days>]] [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent] [--json]
+windilo routine pause|resume <routine> [--json]
+windilo routine run <routine> [--wait] [--timeout <seconds>] [--json]
+windilo routine runs [<routine>] [--limit <n>] [--json]
+windilo routine delete <routine>
+windilo inbox [list] [--json]
+windilo inbox read <item-id> [--json]
+windilo inbox brief [--tz <zone>] [--json]
+windilo inbox brief post [--tz <zone>] [--locale en-US|zh-CN] [--json]
 ```
 
 Personal assistants always run on Pi. There is no `--agent` flag on `persona create` or `persona update`. `--provider` and `--model` go together. Omit both on `persona create`, and the assistant uses the default assistant's model when that model is still available, otherwise the first compatible model. `persona send --wait` prints the reply (default timeout 600 seconds). `persona delete` removes that assistant, including the default: the next one in the list becomes the default, and an empty list stays empty. `routine create` needs `--prompt` or `--prompt-file`, and either `--every` (at least 5) or `--at`. `--access` is `read-and-draft` (default) or `full`. `--deliver` is `inbox` (default; **On failure** in the app), `push`, or `silent`. `inbox` lists what needs you, and also finished assistant threads and routine results. Finished work an assistant delegated is left out; the assistant's answer is the unread item. A failed delegated session still appears as a failure, and its approvals, questions, and plans still appear. Work and chat sessions you started yourself are left out. `inbox read` marks the item's thread visited. `inbox brief` prints `Nothing to brief today.` when there is nothing to report. `inbox brief post` writes today's brief into the default assistant's home thread. `--locale` is `en-US` or `zh-CN`; omit it to reuse the last locale used for a post. Nothing new to post prints `Nothing new to post.`
@@ -282,29 +282,29 @@ Personal assistants always run on Pi. There is no `--agent` flag on `persona cre
 ## Search
 
 ```bash
-cocurdex search <query> [--kind note|issue] [--workspace <id>] [--json]
+windilo search <query> [--kind note|issue] [--workspace <id>] [--json]
 ```
 
 ## Skills
 
-Product skills are namespaced `cocurdex-*`. Install is **manual** (not automatic).
+Product skills are namespaced `windilo-*`. Install is **manual** (not automatic).
 
 ```bash
-cocurdex skills list [--json]
-cocurdex skills status --scope project|global [--root <path>] [--json]
-cocurdex skills install --scope project|global [--root <path>] [--json]
-cocurdex skills remove --scope project|global [--root <path>] [--json]
+windilo skills list [--json]
+windilo skills status --scope project|global [--root <path>] [--json]
+windilo skills install --scope project|global [--root <path>] [--json]
+windilo skills remove --scope project|global [--root <path>] [--json]
 ```
 
-`--root` defaults to the current working directory for project scope. `cocurdex skill` is accepted as an alias. See [Skills](/docs/skills/).
+`--root` defaults to the current working directory for project scope. `windilo skill` is accepted as an alias. See [Skills](/docs/skills/).
 
 ## Daemon and workspaces
 
 ```bash
-cocurdex daemon status
-cocurdex daemon stop [--json]
-cocurdex daemon background on|off|status [--json]
-cocurdex workspace list
+windilo daemon status
+windilo daemon stop [--json]
+windilo daemon background on|off|status [--json]
+windilo workspace list
 ```
 
 `daemon stop` stops an idle daemon. It prints `Stopped daemon <pid>`. With `--json` it prints `{ "status": "stopped", "pid": <pid> }`. If nothing is running, it prints `Daemon is not running`, or `{ "status": "notRunning" }` with `--json`. If work is still running, the command fails. The message names the agent turns, queued inputs, searches, and active requests, and tells you to retry when the daemon is idle:
@@ -317,14 +317,14 @@ If the process does not exit, the command fails with `Timed out waiting for daem
 
 `daemon background` is **Settings → General → Daemon → Keep running in the background** on the desktop app. The desktop app's login item is unchanged: a LaunchAgent on macOS, a Run key on Windows, or an XDG autostart entry on Linux. A headless Linux install registers a systemd user unit instead, and tries to enable lingering so the user services can start at boot. Headless macOS and Windows keep the LaunchAgent and the Run key.
 
-- `on` keeps the daemon running after you quit Cocurdex, and registers that login item.
+- `on` keeps the daemon running after you quit Windilo, and registers that login item.
 - `off` removes it. Quitting the desktop app then stops the daemon it owns.
 - `status` prints one line. After a successful change, `on` and `off` print that line too:
-  - Background mode is off: the daemon stops when Cocurdex quits
-  - Background mode is on: the daemon keeps running after Cocurdex quits and starts when this computer boots
-  - Background mode is on: the daemon keeps running after Cocurdex quits and starts when you sign in. To have it running after a restart without signing in, turn on automatic login for this account
-  - Background mode is on: the daemon keeps running after Cocurdex quits and starts when you sign in. To have it running after a restart without signing in, run `sudo loginctl enable-linger <username>`
-  - Background mode is on, but the login item is missing; run `cocurdex daemon background on` to restore it
+  - Background mode is off: the daemon stops when Windilo quits
+  - Background mode is on: the daemon keeps running after Windilo quits and starts when this computer boots
+  - Background mode is on: the daemon keeps running after Windilo quits and starts when you sign in. To have it running after a restart without signing in, turn on automatic login for this account
+  - Background mode is on: the daemon keeps running after Windilo quits and starts when you sign in. To have it running after a restart without signing in, run `sudo loginctl enable-linger <username>`
+  - Background mode is on, but the login item is missing; run `windilo daemon background on` to restore it
   - Background mode is not available for this daemon (source build). **Settings → General → Daemon** then hides the switch, and `on` or `off` fails with `Background mode is not available for this daemon`
 
 The boot line is printed when `startsAt` is `boot`. That is a headless Linux install with lingering on. Everywhere else the status says the daemon starts when you sign in. On macOS and Windows the next step is automatic login for that account. On Linux the next step is the `loginctl` command, with your username filled in. The desktop app on Linux still uses the XDG autostart entry, so its `startsAt` stays `login` and that `loginctl` line is what you see. If a headless Linux install could not enable lingering, you see that same line.
@@ -338,31 +338,31 @@ Only this computer can change the setting. A paired device is refused with `Only
 Print the local web client URL. The daemon must be running. The CLI packaged with the desktop app, and a headless install, start it when it is down. **Keep running in the background** keeps the desktop app's daemon up after you quit:
 
 ```bash
-cocurdex web [--json]
+windilo web [--json]
 ```
 
 Pair another device with the host daemon. Full model: [Devices and local web](/docs/devices-and-web/).
 
 ```bash
-cocurdex host status [--json]
-cocurdex host remote enable [--port <port>] [--keep-awake on|off] | disable [--json]
-cocurdex host pair --label <name> [--scopes read,interact,approvals] [--ttl <minutes>] [--json]
-cocurdex host pairings [--json]
-cocurdex host pairing cancel <pairing-id>
-cocurdex host devices [--json]
-cocurdex host approve <device-id> --code <safety code>
-cocurdex host revoke <device-id>
-cocurdex host scopes <device-id> --scopes <list>
-cocurdex host traffic [--reset] [--json]
-cocurdex host relay set [official|<url>] [--relay-only on|off] [--credential <file>]
-cocurdex host relay off
-cocurdex host push set <url> | off
-cocurdex host push status [--json]
-cocurdex host audit [--limit <n>] [--json]
-cocurdex host remotes list [--json]
-cocurdex host remotes pair <pairing link> [--label <name for this computer>] [--json]
-cocurdex host remotes workspaces <computer> [--json]
-cocurdex host remotes remove <computer>
+windilo host status [--json]
+windilo host remote enable [--port <port>] [--keep-awake on|off] | disable [--json]
+windilo host pair --label <name> [--scopes read,interact,approvals] [--ttl <minutes>] [--json]
+windilo host pairings [--json]
+windilo host pairing cancel <pairing-id>
+windilo host devices [--json]
+windilo host approve <device-id> --code <safety code>
+windilo host revoke <device-id>
+windilo host scopes <device-id> --scopes <list>
+windilo host traffic [--reset] [--json]
+windilo host relay set [official|<url>] [--relay-only on|off] [--credential <file>]
+windilo host relay off
+windilo host push set <url> | off
+windilo host push status [--json]
+windilo host audit [--limit <n>] [--json]
+windilo host remotes list [--json]
+windilo host remotes pair <pairing link> [--label <name for this computer>] [--json]
+windilo host remotes workspaces <computer> [--json]
+windilo host remotes remove <computer>
 ```
 
 `--scopes` is a comma-separated list of `read`, `interact`, `execute`, `files.read`, `files.write`, `git.destructive`, `approvals`, `credentials`, and `devices`. Default pairing scopes are `read,interact,approvals`. `host.admin` cannot be granted. `host approve` types the safety code shown on the device that is waiting.
@@ -374,32 +374,32 @@ cocurdex host remotes remove <computer>
 Managed git worktrees give sessions an isolated checkout of a workspace repository.
 
 ```bash
-cocurdex worktree list [--json]
-cocurdex worktree settings [--root <path>] [--fetch|--no-fetch] [--json]
-cocurdex worktree create --workspace <id|path> --branch <name> [--start-point <rev>] [--json]
-cocurdex worktree remove --workspace <id|path> --path <worktree-path> [--json]
+windilo worktree list [--json]
+windilo worktree settings [--root <path>] [--fetch|--no-fetch] [--json]
+windilo worktree create --workspace <id|path> --branch <name> [--start-point <rev>] [--json]
+windilo worktree remove --workspace <id|path> --path <worktree-path> [--json]
 ```
 
-`worktree settings` with no flags prints the current settings; pass `--root` and/or `--fetch`/`--no-fetch` to update them. `--root` sets the directory where Cocurdex creates managed worktrees (empty clears it back to the default location); `--fetch` controls whether the repository is fetched before creating a worktree.
+`worktree settings` with no flags prints the current settings; pass `--root` and/or `--fetch`/`--no-fetch` to update them. `--root` sets the directory where Windilo creates managed worktrees (empty clears it back to the default location); `--fetch` controls whether the repository is fetched before creating a worktree.
 
 ## Sessions
 
 ```bash
-cocurdex session list
-cocurdex session create --workspace <id|path> [--agent <agent>] [--provider <provider> --model <model>] [--permission <mode>] [--role <role-id>] [--title <title>]
-cocurdex session runtime <session-id> [--json]
-cocurdex session configure <session-id> [--provider <id> --model <id>] [--effort <level|default>] [--thinking <level|off|default>] [--fast on|off|default] [--service-tier <tier|default>] [--opencode-agent <name|default>] [--opencode-variant <name|default>] [--json]
-cocurdex session tui [session-id]
-cocurdex session tui --workspace <id|path> [--agent <agent>] [--provider <provider> --model <model>] [--permission <mode>] [--title <title>]
-cocurdex session send <session-id> <prompt>
-cocurdex session tree <session-id> [--depth <n>] [--json]
-cocurdex session fork <session-id> [--through <message-id>] [--title <title>] [--json]
-cocurdex session switch-agent <session-id> <agent> [--json]
-cocurdex session handoffs <session-id> [--json]
-cocurdex session peers <session-id>
-cocurdex session send-peer <from-session-id> <to-session-id> <message>
-cocurdex session peer-inbound <session-id> deliver|refuse
-cocurdex session stop <session-id>
+windilo session list
+windilo session create --workspace <id|path> [--agent <agent>] [--provider <provider> --model <model>] [--permission <mode>] [--role <role-id>] [--title <title>]
+windilo session runtime <session-id> [--json]
+windilo session configure <session-id> [--provider <id> --model <id>] [--effort <level|default>] [--thinking <level|off|default>] [--fast on|off|default] [--service-tier <tier|default>] [--opencode-agent <name|default>] [--opencode-variant <name|default>] [--json]
+windilo session tui [session-id]
+windilo session tui --workspace <id|path> [--agent <agent>] [--provider <provider> --model <model>] [--permission <mode>] [--title <title>]
+windilo session send <session-id> <prompt>
+windilo session tree <session-id> [--depth <n>] [--json]
+windilo session fork <session-id> [--through <message-id>] [--title <title>] [--json]
+windilo session switch-agent <session-id> <agent> [--json]
+windilo session handoffs <session-id> [--json]
+windilo session peers <session-id>
+windilo session send-peer <from-session-id> <to-session-id> <message>
+windilo session peer-inbound <session-id> deliver|refuse
+windilo session stop <session-id>
 ```
 
 | Flag | Required for | Meaning |
@@ -431,14 +431,14 @@ Agent ids and permissions: [Agents](/docs/agents/).
 A lead session and its teammates. Full model: [Agent teams](/docs/teams/#agent-teams).
 
 ```bash
-cocurdex team get --lead <session-id> [--json]
-cocurdex team create --lead <session-id> --template <template-id>
-cocurdex team spawn --lead <session-id> --name <name> [--title <title>] --prompt <prompt> [--role <role-id>] [--agent <agent>] [--worktree]
-cocurdex team stop --team <team-id>
-cocurdex team stop-member --team <team-id> --session <session-id>
-cocurdex team roles [--json]
-cocurdex team templates [--json]
-cocurdex team spawn-template --lead <session-id> --template <template-id> [--prompt <prompt>]
+windilo team get --lead <session-id> [--json]
+windilo team create --lead <session-id> --template <template-id>
+windilo team spawn --lead <session-id> --name <name> [--title <title>] --prompt <prompt> [--role <role-id>] [--agent <agent>] [--worktree]
+windilo team stop --team <team-id>
+windilo team stop-member --team <team-id> --session <session-id>
+windilo team roles [--json]
+windilo team templates [--json]
+windilo team spawn-template --lead <session-id> --template <template-id> [--prompt <prompt>]
 ```
 
 | Flag | Meaning |
@@ -455,11 +455,11 @@ cocurdex team spawn-template --lead <session-id> --template <template-id> [--pro
 Approved JavaScript fan-outs to subagents. Full model: [Script runs](/docs/teams/#script-runs).
 
 ```bash
-cocurdex script-run list [--session <requester-session-id>] [--workspace <workspace-id>] [--json]
-cocurdex script-run get --run <run-id> [--json]
-cocurdex script-run create --session <requester-session-id> --name <name> --file <script.js>
-cocurdex script-run start --run <run-id> [--max-agents <n>]
-cocurdex script-run cancel --run <run-id>
+windilo script-run list [--session <requester-session-id>] [--workspace <workspace-id>] [--json]
+windilo script-run get --run <run-id> [--json]
+windilo script-run create --session <requester-session-id> --name <name> --file <script.js>
+windilo script-run start --run <run-id> [--max-agents <n>]
+windilo script-run cancel --run <run-id>
 ```
 
 `create` makes a `draft` run owned by the requester session; `start` approves and runs it with an agent limit (a positive integer). The result is delivered back to the requester session.
@@ -469,22 +469,22 @@ cocurdex script-run cancel --run <run-id>
 Provider configs are the model catalog for the built-in Pi agent. Claude Agent, Codex, OpenCode, and ACP Registry agents use their own catalogs. See [Providers and settings](/docs/providers-and-settings/#providers-and-models).
 
 ```bash
-cocurdex provider list [--json]
-cocurdex provider templates [--json]
-cocurdex provider add <id> [--template <template-id>] [--name <name>] [--base-url <url>]
-cocurdex provider update <id> [--name <name>] [--base-url <url>] [--enable|--disable]
-cocurdex provider remove <id>
-cocurdex provider status <id> [--json]
-cocurdex provider login <id> [--method oauth|api_key] [--no-tui]
-cocurdex provider logout <id>
-cocurdex provider key set <id>        # reads the key from stdin (or a hidden prompt)
-cocurdex provider key clear <id>
-cocurdex provider models <id> [--refresh] [--json]
-cocurdex provider model add <id> <model-id> --api <api> [--name <name>]
-cocurdex provider model remove <id> <model-id>
-cocurdex provider default [--agent <agent>] [--provider <id> --model <model-id>] [--json]
-cocurdex provider import <file|->     # pi models.json format
-cocurdex provider export [--output <file>]
+windilo provider list [--json]
+windilo provider templates [--json]
+windilo provider add <id> [--template <template-id>] [--name <name>] [--base-url <url>]
+windilo provider update <id> [--name <name>] [--base-url <url>] [--enable|--disable]
+windilo provider remove <id>
+windilo provider status <id> [--json]
+windilo provider login <id> [--method oauth|api_key] [--no-tui]
+windilo provider logout <id>
+windilo provider key set <id>        # reads the key from stdin (or a hidden prompt)
+windilo provider key clear <id>
+windilo provider models <id> [--refresh] [--json]
+windilo provider model add <id> <model-id> --api <api> [--name <name>]
+windilo provider model remove <id> <model-id>
+windilo provider default [--agent <agent>] [--provider <id> --model <model-id>] [--json]
+windilo provider import <file|->     # pi models.json format
+windilo provider export [--output <file>]
 ```
 
 | Command | Notes |
@@ -498,8 +498,8 @@ cocurdex provider export [--output <file>]
 | `model reset` | Drops those edits and restores the catalog values. The model row in Settings shows **Edited** until you reset it |
 
 ```bash
-cocurdex provider model set <id> <model-id> [--enable|--disable] [--api <api>] [--context <tokens>|none] [--output <tokens>|none] [--capabilities <a,b>] [--reasoning on|off]
-cocurdex provider model reset <id> <model-id>
+windilo provider model set <id> <model-id> [--enable|--disable] [--api <api>] [--context <tokens>|none] [--output <tokens>|none] [--capabilities <a,b>] [--reasoning on|off]
+windilo provider model reset <id> <model-id>
 ```
 
 ## Agents
@@ -507,50 +507,50 @@ cocurdex provider model reset <id> <model-id>
 Sign-in and updates for ACP Registry agents. The desktop screen is [Agent CLIs](/docs/providers-and-settings/#agent-clis).
 
 ```bash
-cocurdex agent auth <agent> [--json]
-cocurdex agent login <agent> [--method <method-id>]
-cocurdex agent login cancel <agent>
-cocurdex agent logout <agent>
-cocurdex agent updates [--refresh] [--json]
-cocurdex agent update <agent> [--json]
+windilo agent auth <agent> [--json]
+windilo agent login <agent> [--method <method-id>]
+windilo agent login cancel <agent>
+windilo agent logout <agent>
+windilo agent updates [--refresh] [--json]
+windilo agent update <agent> [--json]
 ```
 
 `agent auth` lists login methods. A star marks the one in use. `agent updates` lists installed registry agents that have a newer version. `agent update` installs that version.
 
 ## MCP servers
 
-Servers Cocurdex gives to agents. The desktop screen is [MCP servers](/docs/providers-and-settings/#mcp-servers), under **Settings → Connections**.
+Servers Windilo gives to agents. The desktop screen is [MCP servers](/docs/providers-and-settings/#mcp-servers), under **Settings → Connections**.
 
 ```bash
-cocurdex mcp list [--workspace <id|path>] [--json]
-cocurdex mcp show [<name>]
-cocurdex mcp add <name> [--env KEY=VALUE]... [--cwd <dir>] [--description <text>] [--disabled] [--agent <id>]... -- <command> [args...]
-cocurdex mcp add <name> --url <url> [--header KEY=VALUE]... [--bearer-token-env-var <NAME>] [--description <text>] [--disabled] [--agent <id>]...
-cocurdex mcp remove <name>
-cocurdex mcp enable|disable <name>
-cocurdex mcp agents <name> [<agent>...|--none] [--json]
-cocurdex mcp test <name> [--workspace <id|path>] [--json]
-cocurdex mcp login <name> [--workspace <id|path>]
-cocurdex mcp logout <name> [--workspace <id|path>]
-cocurdex mcp import <file|-> [--overwrite]
-cocurdex mcp import --from claude|claude-project|codex|codex-project|cursor|opencode|opencode-project|antigravity [--name <name>]... [--overwrite] [--workspace <id|path>]
+windilo mcp list [--workspace <id|path>] [--json]
+windilo mcp show [<name>]
+windilo mcp add <name> [--env KEY=VALUE]... [--cwd <dir>] [--description <text>] [--disabled] [--agent <id>]... -- <command> [args...]
+windilo mcp add <name> --url <url> [--header KEY=VALUE]... [--bearer-token-env-var <NAME>] [--description <text>] [--disabled] [--agent <id>]...
+windilo mcp remove <name>
+windilo mcp enable|disable <name>
+windilo mcp agents <name> [<agent>...|--none] [--json]
+windilo mcp test <name> [--workspace <id|path>] [--json]
+windilo mcp login <name> [--workspace <id|path>]
+windilo mcp logout <name> [--workspace <id|path>]
+windilo mcp import <file|-> [--overwrite]
+windilo mcp import --from claude|claude-project|codex|codex-project|cursor|opencode|opencode-project|antigravity [--name <name>]... [--overwrite] [--workspace <id|path>]
 ```
 
-`--agent` may be repeated. `agents <name> --none` clears the agent list. `import --from` reads servers that agent already has on this computer; repeat `--name` to import only those servers. A Notion, Linear, or GitHub connection managed in **Applications** is not assigned to agents here. `mcp agents` on it fails with `Manage assistant access with cocurdex apps update.`
+`--agent` may be repeated. `agents <name> --none` clears the agent list. `import --from` reads servers that agent already has on this computer; repeat `--name` to import only those servers. A Notion, Linear, or GitHub connection managed in **Applications** is not assigned to agents here. `mcp agents` on it fails with `Manage assistant access with windilo apps update.`
 
 ## Applications
 
 Notion, Linear, and GitHub accounts for assistants. The desktop screen is [Applications](/docs/assistants/#applications). These commands print JSON. `login-cancel` only stops that authorization and prints nothing.
 
 ```bash
-cocurdex apps catalog|list [--json]
-cocurdex apps add <notion|linear|github> --name <name> [--assistants <id,id>|--all-assistants true|false] [--delegated true|false] [--work-sessions true|false] [--json]
-cocurdex apps update --stdin [--json]
-cocurdex apps check|tools|logout|remove <connection-id> [--json]
-cocurdex apps login <connection-id> [--json]
-cocurdex apps login-wait|login-cancel <connection-id> --login <id> [--json]
-cocurdex apps login-return <connection-id> --login <id> --stdin [--json]
-cocurdex apps read|call <connection-id> --tool <name> --stdin [--json]
+windilo apps catalog|list [--json]
+windilo apps add <notion|linear|github> --name <name> [--assistants <id,id>|--all-assistants true|false] [--delegated true|false] [--work-sessions true|false] [--json]
+windilo apps update --stdin [--json]
+windilo apps check|tools|logout|remove <connection-id> [--json]
+windilo apps login <connection-id> [--json]
+windilo apps login-wait|login-cancel <connection-id> --login <id> [--json]
+windilo apps login-return <connection-id> --login <id> --stdin [--json]
+windilo apps read|call <connection-id> --tool <name> --stdin [--json]
 ```
 
 | Command | Does |
@@ -567,12 +567,12 @@ cocurdex apps read|call <connection-id> --tool <name> --stdin [--json]
 ## Diagnostics
 
 ```bash
-cocurdex daemon status [--json]
-cocurdex daemon stop [--json]
-cocurdex daemon health [--json]
-cocurdex daemon background on|off|status [--json]
-cocurdex diagnostics export [--json]
-cocurdex diagnostics level debug|info [--json]
+windilo daemon status [--json]
+windilo daemon stop [--json]
+windilo daemon health [--json]
+windilo daemon background on|off|status [--json]
+windilo diagnostics export [--json]
+windilo diagnostics level debug|info [--json]
 ```
 
 `daemon health` prints the process, memory, active work, where logs are, and a `credentials` line: `system keyring` or `owner-only file in the data directory`. With `--json`, `credentialStore` is `keyring` or `file`. `daemon stop` stops an idle daemon. `daemon background` turns **Keep running in the background** on or off, or prints its status. See [Daemon and workspaces](#daemon-and-workspaces). `diagnostics export` writes the same sanitized bundle as **Settings → Diagnostics**. `diagnostics level` is **Verbose diagnostics**: `debug` records more, `info` is the normal level. See [Diagnostics](/docs/providers-and-settings/#diagnostics).
@@ -582,7 +582,7 @@ cocurdex diagnostics level debug|info [--json]
 Saved agent presets (agent + provider/model + permission + reasoning axes, avatar, description) that sessions, teammates, and script-run subagents can use. Manage them in the desktop UI; list them from the CLI:
 
 ```bash
-cocurdex role list [--json]
+windilo role list [--json]
 ```
 
 ## What the CLI is not
@@ -590,11 +590,11 @@ cocurdex role list [--json]
 - A second source of truth — the daemon still owns the local database  
 - A full replacement for the multi-pane desktop workspace  
 - A cloud team admin tool (that will be a separate console + API)  
-- A license to open `cocurdex.sqlite` or private schema paths  
+- A license to open `windilo.sqlite` or private schema paths  
 
 ## Safety
 
-Do not point scripts at `cocurdex.sqlite` or private schema paths. Those are implementation details and can change without a compatibility promise during pre-release. Prefer `--json` output and stable ids returned by the CLI.
+Do not point scripts at `windilo.sqlite` or private schema paths. Those are implementation details and can change without a compatibility promise during pre-release. Prefer `--json` output and stable ids returned by the CLI.
 
 ## Related
 

@@ -21,7 +21,7 @@ export function baseOptions(locale: SiteLocale): BaseLayoutProps {
       title: (
         <>
           {/* biome-ignore lint/performance/noImgElement: static export, small svg logo */}
-          <img src="/cocurdex-mark.svg" alt="" width={22} height={19} />
+          <img src="/windilo-mark.svg" alt="" width={22} height={19} />
           {site.name}
         </>
       ),

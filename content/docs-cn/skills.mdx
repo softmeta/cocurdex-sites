@@ -1,24 +1,24 @@
 ---
 title: Skills
-description: 安装并使用 Cocurdex 产品 Skills(cocurdex-*)，处理笔记、Issue、演示文稿、团队、助理、设置和交付工作。
+description: 安装并使用 Windilo 产品 Skills(windilo-*)，处理笔记、Issue、演示文稿、团队、助理、设置和交付工作。
 ---
 
-**产品 Skills** 教会 Agent 如何使用 Cocurdex 的笔记、Issue、演示文稿和产品知识流。Skill 名称以 `cocurdex-` 前缀做**命名空间隔离**，避免与其他全局 skills 冲突。
+**产品 Skills** 教会 Agent 如何使用 Windilo 的笔记、Issue、演示文稿和产品知识流。Skill 名称以 `windilo-` 前缀做**命名空间隔离**，避免与其他全局 skills 冲突。
 
 Skills **不会自动安装**。从**设置 → 连接**里的 **Skills** 页安装，或使用 CLI。
 
-**设置 → 连接**里的 **Skills** 页也管理产品包以外的 skill。**发现**会搜索 skills.sh。也可以读取一个 GitHub 仓库（`owner/repo` 或 URL）或这台电脑上的文件夹，再选择要安装的 skill。已安装的 skill 可以打开为**预览**或**源码**；预览被截短时，页面会提示打开文件查看其余内容。**检查更新**和**查看更新**会先列出变更的文件，再由你决定是否应用。**移除**会从每个能看见它的 Agent 上删除这个 skill，并在 `skill-backups` 下保留 14 天的备份。**恢复**把你本地改过的 Cocurdex skill 还原成内置副本。
+**设置 → 连接**里的 **Skills** 页也管理产品包以外的 skill。**发现**会搜索 skills.sh。也可以读取一个 GitHub 仓库（`owner/repo` 或 URL）或这台电脑上的文件夹，再选择要安装的 skill。已安装的 skill 可以打开为**预览**或**源码**；预览被截短时，页面会提示打开文件查看其余内容。**检查更新**和**查看更新**会先列出变更的文件，再由你决定是否应用。**移除**会从每个能看见它的 Agent 上删除这个 skill，并在 `skill-backups` 下保留 14 天的备份。**恢复**把你本地改过的 Windilo skill 还原成内置副本。
 
 窗格较宽时，已安装列表和**发现**都是列表与详情并排。窗格较窄时只显示列表。选中一行后，详情占满窗格。**返回列表**回到列表。
 
 ## 安装
 
 ```bash
-cocurdex skills list
-cocurdex skills status --scope project
-cocurdex skills install --scope project
+windilo skills list
+windilo skills status --scope project
+windilo skills install --scope project
 # 或安装到 ~/.agents/skills
-cocurdex skills install --scope global
+windilo skills install --scope global
 ```
 
 | 范围 | 含义 |
@@ -26,10 +26,10 @@ cocurdex skills install --scope global
 | `project` | 安装到工作区的 `.agents/skills`（`--root` 默认为 `cwd`） |
 | `global` | 安装到 `~/.agents/skills` |
 
-托管安装会写一个标记文件，以便 Cocurdex 更新或移除自己的 skill 包。更新托管安装时，已从包中移除的 skill 也会被删除，旧名字不会残留。如果同名 skills 已存在但**没有**该标记，安装会报告冲突——重命名或移除冲突目录后重试。
+托管安装会写一个标记文件，以便 Windilo 更新或移除自己的 skill 包。更新托管安装时，已从包中移除的 skill 也会被删除，旧名字不会残留。如果同名 skills 已存在但**没有**该标记，安装会报告冲突——重命名或移除冲突目录后重试。
 
 ```bash
-cocurdex skills remove --scope project
+windilo skills remove --scope project
 ```
 
 ## Agent 从哪里找到 skills
@@ -56,44 +56,44 @@ OpenCode 读取共享、Claude 和 OpenCode 这三列，包括工作区里的 `.
 
 | Skill | 用途 |
 | --- | --- |
-| `cocurdex-note` | 通过 CLI 创建、更新、关联笔记——包括 PRD 和技术 spec |
-| `cocurdex-issue` | 创建、列出、移动和细化 Issue;「todo」「ticket」「backlog」也会触发它 |
-| `cocurdex-deck` | 创建和修改[演示文稿](/zh-cn/docs/decks/)，检查并导出 PPTX 或 PDF。以 `/cocurdex-deck` 调用 |
-| `cocurdex-ship` | 实现一个 Issue 或 spec 笔记，运行项目检查，并推进 Issue 的状态列。需要你显式调用，Agent 不会自行启动 |
-| `cocurdex-team` | 领导 [Agent 团队](/zh-cn/docs/teams/)：判断何时需要团队、给队友下达简报、合并报告 |
-| `cocurdex-settings` | 通过 `settings_*` Agent 工具查看与修改应用和项目设置 |
-| `cocurdex-persona` | 通过 CLI 创建并与[助理](/zh-cn/docs/assistants/)对话，管理它们的例行任务，并把仓库工作交给一个工作会话。以 `/cocurdex-persona` 调用 |
+| `windilo-note` | 通过 CLI 创建、更新、关联笔记——包括 PRD 和技术 spec |
+| `windilo-issue` | 创建、列出、移动和细化 Issue;「todo」「ticket」「backlog」也会触发它 |
+| `windilo-deck` | 创建和修改[演示文稿](/zh-cn/docs/decks/)，检查并导出 PPTX 或 PDF。以 `/windilo-deck` 调用 |
+| `windilo-ship` | 实现一个 Issue 或 spec 笔记，运行项目检查，并推进 Issue 的状态列。需要你显式调用，Agent 不会自行启动 |
+| `windilo-team` | 领导 [Agent 团队](/zh-cn/docs/teams/)：判断何时需要团队、给队友下达简报、合并报告 |
+| `windilo-settings` | 通过 `settings_*` Agent 工具查看与修改应用和项目设置 |
+| `windilo-persona` | 通过 CLI 创建并与[助理](/zh-cn/docs/assistants/)对话，管理它们的例行任务，并把仓库工作交给一个工作会话。以 `/windilo-persona` 调用 |
 
 todo、ticket、backlog item 都指 **Issue**——同一个池子，不是独立的追踪器。
 
 <Callout title="已下线的 skill">
-早期的 skill 包还包含 `cocurdex-ask`、`cocurdex-grill`、`cocurdex-prd`、`cocurdex-spec`、`cocurdex-todo`、`cocurdex-ticket`、`cocurdex-link` 和 `cocurdex-layout`。它们有用的部分已并入 `cocurdex-note` 和 `cocurdex-issue`;重新安装或更新 skill 包会移除这些旧目录。
+早期的 skill 包还包含 `windilo-ask`、`windilo-grill`、`windilo-prd`、`windilo-spec`、`windilo-todo`、`windilo-ticket`、`windilo-link` 和 `windilo-layout`。它们有用的部分已并入 `windilo-note` 和 `windilo-issue`;重新安装或更新 skill 包会移除这些旧目录。
 </Callout>
 
 ## 推荐的产品流程
 
 ```text
-/cocurdex-note   (把 PRD 或 spec 写成笔记)
-  → /cocurdex-issue  (拆分成 Issue)
-  → /cocurdex-ship   (实现一个 Issue)
+/windilo-note   (把 PRD 或 spec 写成笔记)
+  → /windilo-issue  (拆分成 Issue)
+  → /windilo-ship   (实现一个 Issue)
 ```
 
 | 步骤 | Skill | 写入 |
 | --- | --- | --- |
-| 需求与设计 | `/cocurdex-note` | 私有笔记（PRD、spec、自由记录） |
-| 看板工作 | `/cocurdex-issue` | 经 `cocurdex issue …` 写 Issue |
-| 实现 | `/cocurdex-ship` | 代码 + Issue 状态更新 |
+| 需求与设计 | `/windilo-note` | 私有笔记（PRD、spec、自由记录） |
+| 看板工作 | `/windilo-issue` | 经 `windilo issue …` 写 Issue |
+| 实现 | `/windilo-ship` | 代码 + Issue 状态更新 |
 
-演示文稿在这条循环旁边。`/cocurdex-deck` 通过 `cocurdex deck` 写入。
+演示文稿在这条循环旁边。`/windilo-deck` 通过 `windilo deck` 写入。
 
 ## 隐私默认值
 
-PRD、spec、笔记、Issue 和演示文稿都是**私有的应用数据**。打开项目文件夹**不等于**授权把产品文档写进 `.cocurdex/` 或 Markdown 树；把笔记发布到仓库需要明确的导出操作。
+PRD、spec、笔记、Issue 和演示文稿都是**私有的应用数据**。打开项目文件夹**不等于**授权把产品文档写进 `.windilo/` 或 Markdown 树；把笔记发布到仓库需要明确的导出操作。
 
 Issue 结构操作（列表 / 创建 / 移动 / 校验）始终经由：
 
 ```bash
-cocurdex issue …
+windilo issue …
 ```
 
 Skills 不得编造 issue id,也不得通过手工编辑文件改写状态。
@@ -104,10 +104,10 @@ Skills 不得编造 issue id,也不得通过手工编辑文件改写状态。
 
 1. 安装 skill 包（project 或 global）。
 2. 启动一个 Agent 会话。Claude Agent、Codex、OpenCode 和 ACP Registry Agent 从[Agent 从哪里找到 skills](#agent-从哪里找到-skills)里的目录加载 skills。
-3. 用你的 Agent 支持的 slash 形式调用(例如 `/cocurdex-issue`)，在**工作**或**助理**的输入框里输入 `/`，或从该输入框的 **+ → Skill** 菜单中选择。
+3. 用你的 Agent 支持的 slash 形式调用(例如 `/windilo-issue`)，在**工作**或**助理**的输入框里输入 `/`，或从该输入框的 **+ → Skill** 菜单中选择。
 4. 通过 **+ → Issue** / **+ → 笔记** 附加 Issue 或笔记：Agent 会在提示词中直接拿到完整内容，skill 无需再次读取。
 
-你的环境中可能还有其他非产品 skills(`tdd`、code review 等)；产品知识工作应留在 `cocurdex-*` 这一组里，以保证数据边界正确。
+你的环境中可能还有其他非产品 skills(`tdd`、code review 等)；产品知识工作应留在 `windilo-*` 这一组里，以保证数据边界正确。
 
 ## 相关
 

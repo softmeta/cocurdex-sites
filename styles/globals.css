@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Brand tokens. Cool neutrals + Cocurdex teal (from the app icon). */
+/* Brand tokens. Cool neutrals + Windilo teal (from the app icon). */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;

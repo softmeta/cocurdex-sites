@@ -1,9 +1,9 @@
 ---
 title: Desktop workspace
-description: How the Cocurdex desktop shell organizes sessions, chat, Git review, worktrees, terminal, editor, browser preview, PDF reader, slide decks, session fork, and keyboard shortcuts.
+description: How the Windilo desktop shell organizes sessions, chat, Git review, worktrees, terminal, editor, browser preview, PDF reader, slide decks, session fork, and keyboard shortcuts.
 ---
 
-Cocurdex ships as a **native desktop app** (Electron). The goal is a single workspace for multi-agent coding — not a thin browser wrapper around one chat thread.
+Windilo ships as a **native desktop app** (Electron). The goal is a single workspace for multi-agent coding — not a thin browser wrapper around one chat thread.
 
 ## Surfaces
 
@@ -87,7 +87,7 @@ Chat rows do not show a time.
 
 **Fork session** in the sidebar starts a new session from the current one. On a user message, **Fork from here** starts the fork through that prompt — useful to try a different path without losing the original. The new title gets a `(fork)` suffix.
 
-While a session is not running, pick a different agent in the composer's agent menu. Each option shows that agent's brand icon beside its name, the same way the agent menu on a new session does. Cocurdex hands conversation context to the new runtime. Claude Agent and Codex can fork onto the provider's own thread; a marker in the transcript can **Show** / **Hide handed-off context**. Pi sidebar **Chat** conversations cannot be forked or switched this way.
+While a session is not running, pick a different agent in the composer's agent menu. Each option shows that agent's brand icon beside its name, the same way the agent menu on a new session does. Windilo hands conversation context to the new runtime. Claude Agent and Codex can fork onto the provider's own thread; a marker in the transcript can **Show** / **Hide handed-off context**. Pi sidebar **Chat** conversations cannot be forked or switched this way.
 
 ## Composer
 
@@ -105,7 +105,7 @@ The composer starts every session and every follow-up:
 
 Chat's **+** menu is **Attach**, **Issue**, **Note**, and **Memory**. On **Chat**, **Reasoning effort** is shown only when the model offers more than one level.
 
-With no folder open, the work-session placeholder is **Open a folder, then describe the task**. Sending still works: Cocurdex opens the folder picker and keeps what you typed if you cancel.
+With no folder open, the work-session placeholder is **Open a folder, then describe the task**. Sending still works: Windilo opens the folder picker and keeps what you typed if you cancel.
 
 Follow-ups sent while a turn runs are steered into it when the agent supports steering, or queued until the turn finishes (**Settings → General → Follow-up behavior**). A chat turn that has not started replying reads **Thinking**. When it settles, the duration always reads **Thought for 1s**, including when the turn had interim replies. A work-mode turn reads **Thought for** when it only reasoned and **Worked for** when it used tools. Tool calls fold behind that label; expand it to review every step. While a work-mode turn is still running, the thread shows the elapsed time and the activity: **Thinking**, **Using tools**, **Working**, or **Replying**. Every composer has more space below it. On an assistant thread the composer is a single row, without those agent and model controls, and the live label does not include that elapsed time. See [Assistants](/docs/assistants/#home-thread).
 
@@ -117,7 +117,7 @@ Markdown links in replies that point at files open in the editor, including GitH
 
 ## Worktrees
 
-Tick **Worktree** on the new-session composer and Cocurdex creates an isolated checkout when you send: it names the branch `cocurdex/<id>` and places the checkout under the [worktree root](/docs/providers-and-settings/#worktree-environments). Alternatively, pick an existing worktree from the picker (disabled while the checkbox is on).
+Tick **Worktree** on the new-session composer and Windilo creates an isolated checkout when you send: it names the branch `windilo/<id>` and places the checkout under the [worktree root](/docs/providers-and-settings/#worktree-environments). Alternatively, pick an existing worktree from the picker (disabled while the checkbox is on).
 
 - The workspace's **setup script** runs in the background. The composer does not block; the first turn waits for setup so its changes are not attributed to the agent, and progress shows as a **Prepare worktree** row. Stop abandons the wait without killing the script; a failed setup is reported once and the next send continues without it.
 - Workspace **actions** (for example *Dev server*) appear in the session's **…** menu and run in a new terminal tab.

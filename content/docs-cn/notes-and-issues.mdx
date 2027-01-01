@@ -1,9 +1,9 @@
 ---
 title: 笔记与 Issue
-description: Cocurdex 中应用私有的笔记、表格、Issue、看板视图、搜索与反向链接。
+description: Windilo 中应用私有的笔记、表格、Issue、看板视图、搜索与反向链接。
 ---
 
-笔记和 Issue 是 Cocurdex 中的一等**产品记录**。它们存放在应用私有存储(`cocurdex.sqlite`)中，而不是在仓库里隐式双写一棵 Markdown 树。
+笔记和 Issue 是 Windilo 中的一等**产品记录**。它们存放在应用私有存储(`windilo.sqlite`)中，而不是在仓库里隐式双写一棵 Markdown 树。
 
 ## 为什么应用私有
 
@@ -54,16 +54,16 @@ Markdown 之后仍可用于**显式**导入导出。在此之前，请把 CLI �
 笔记和事项页上的**关联内容**列出与这条记录相连的会话、笔记、事项和演示文稿。**关联条目**可以搜索这四类。在同一列表里可以移除关联。CLI 使用同一套链接：
 
 ```bash
-cocurdex link list <ref>
-cocurdex link add <ref> <ref>
-cocurdex link remove <ref> <ref>
+windilo link list <ref>
+windilo link add <ref> <ref>
+windilo link remove <ref> <ref>
 ```
 
-ref 是 `<kind>:<id>` 或 `cocurdex://<kind>/<id>`，kind 为 `session`、`note`、`issue` 或 `deck`。事项也可以用标识符，例如 `issue:ACME-12`。
+ref 是 `<kind>:<id>` 或 `windilo://<kind>/<id>`，kind 为 `session`、`note`、`issue` 或 `deck`。事项也可以用标识符，例如 `issue:ACME-12`。
 
 ```bash
-cocurdex image import <path.png|jpg|gif|webp> [--name <alt text>]
-cocurdex image locate <cocurdex://image/...>
+windilo image import <path.png|jpg|gif|webp> [--name <alt text>]
+windilo image locate <windilo://image/...>
 ```
 
 `image import` 打印可放进笔记或事项的 Markdown。`image locate` 打印已嵌入图片的本地文件路径。
@@ -73,15 +73,15 @@ cocurdex image locate <cocurdex://image/...>
 ### CLI
 
 ```bash
-cocurdex note list
-cocurdex note create --title "Architecture notes" --body "## Context\n..."
-cocurdex note show <id>
-cocurdex note update <id> --body "..."
-cocurdex note move <id> --parent <note-id>
-cocurdex note move <id> --root
-cocurdex note backlinks <id>
-cocurdex note tags
-cocurdex note delete <id>
+windilo note list
+windilo note create --title "Architecture notes" --body "## Context\n..."
+windilo note show <id>
+windilo note update <id> --body "..."
+windilo note move <id> --parent <note-id>
+windilo note move <id> --root
+windilo note backlinks <id>
+windilo note tags
+windilo note delete <id>
 ```
 
 `--body -` 从 stdin 读 Markdown；`--body-file <path>` 从文件读。
@@ -89,7 +89,7 @@ cocurdex note delete <id>
 创建文件夹：
 
 ```bash
-cocurdex note create --title "PRDs" --folder
+windilo note create --title "PRDs" --folder
 ```
 
 ## Issue
@@ -167,28 +167,28 @@ Issue 是产品中的 **todo / ticket / 看板卡片**模型。叫法不同，�
 列表视图以及创建/移动操作都经由 daemon（桌面 UI 或 CLI）——不要手工编造 issue id。
 
 ```bash
-cocurdex issue views
-cocurdex issue view update <id> [--title <title>] [--group-by status|priority|label|workspace|parent] [--layout board|list] [--show-empty true|false] [--properties identifier,status,priority]
-cocurdex issue list
-cocurdex issue list --status doing [--label <name>] [--parent <id>] [--open]
-cocurdex issue create --title "Wire download artifacts" --status backlog --priority high [--body <markdown>|--body-file <path>] [--labels <ids>] [--parent <id>]
-cocurdex issue update <id> [--title <title>] [--body <markdown>|--body-file <path>] [--status <column>] [--priority <id>]
-cocurdex issue move <id> doing
-cocurdex issue move <id> <label> --from <label>
-cocurdex issue show <id> [--detail]
-cocurdex issue comment <id> --body "Shipped on main"
-cocurdex issue relate <id> blocks|related|duplicate <id>
-cocurdex issue unrelate <id> blocks|related|duplicate <id>
-cocurdex issue labels
-cocurdex issue label create --name "release" [--color <color>]
-cocurdex issue label update <id|name> [--name <name>] [--color <color>]
-cocurdex issue label delete <id|name>
-cocurdex issue statuses
-cocurdex issue status create --name "Waiting" --category unstarted [--color <color>]
-cocurdex issue status update <id|name> [--name <name>] [--category <category>] [--color <color>]
-cocurdex issue status move <id|name> --position <n>
-cocurdex issue status delete <id|name>
-cocurdex issue delete <id>
+windilo issue views
+windilo issue view update <id> [--title <title>] [--group-by status|priority|label|workspace|parent] [--layout board|list] [--show-empty true|false] [--properties identifier,status,priority]
+windilo issue list
+windilo issue list --status doing [--label <name>] [--parent <id>] [--open]
+windilo issue create --title "Wire download artifacts" --status backlog --priority high [--body <markdown>|--body-file <path>] [--labels <ids>] [--parent <id>]
+windilo issue update <id> [--title <title>] [--body <markdown>|--body-file <path>] [--status <column>] [--priority <id>]
+windilo issue move <id> doing
+windilo issue move <id> <label> --from <label>
+windilo issue show <id> [--detail]
+windilo issue comment <id> --body "Shipped on main"
+windilo issue relate <id> blocks|related|duplicate <id>
+windilo issue unrelate <id> blocks|related|duplicate <id>
+windilo issue labels
+windilo issue label create --name "release" [--color <color>]
+windilo issue label update <id|name> [--name <name>] [--color <color>]
+windilo issue label delete <id|name>
+windilo issue statuses
+windilo issue status create --name "Waiting" --category unstarted [--color <color>]
+windilo issue status update <id|name> [--name <name>] [--category <category>] [--color <color>]
+windilo issue status move <id|name> --position <n>
+windilo issue status delete <id|name>
+windilo issue delete <id>
 ```
 
 `create`、`update` 和 `comment` 的正文与笔记相同：`--body -` 从 stdin 读取，`--body-file <path>` 从文件读取。未知参数会被拒绝，事项保持不变。
@@ -198,23 +198,23 @@ cocurdex issue delete <id>
 ## 搜索
 
 ```bash
-cocurdex search "download"
-cocurdex search "auth" --kind note
-cocurdex search "release" --kind issue --workspace <workspace-id>
+windilo search "download"
+windilo search "auth" --kind note
+windilo search "release" --kind issue --workspace <workspace-id>
 ```
 
 ## 与 Agent 协作
 
 直接在输入框里把 Issue 或笔记交给 Agent:**+ → Issue** 或 **+ → 笔记** 会把它作为标签附加上去，Agent 在提示词里就能拿到完整的标题和正文。在对话记录里点击该标签即可打开对应记录。
 
-助理也可以把委派工作系到一条事项上。`cocurdex persona work start --issue` 会把会话列在 **Agent 会话**里，把状态类别还不是**进行中**、**已完成**或**已取消**的事项改到**进行中**这一类里排在最前的状态，并把除无可汇报的一轮之外的每份汇报加为评论。见[委派工作](/zh-cn/docs/assistants/#委派工作)。
+助理也可以把委派工作系到一条事项上。`windilo persona work start --issue` 会把会话列在 **Agent 会话**里，把状态类别还不是**进行中**、**已完成**或**已取消**的事项改到**进行中**这一类里排在最前的状态，并把除无可汇报的一轮之外的每份汇报加为评论。见[委派工作](/zh-cn/docs/assistants/#委派工作)。
 
-产品 Skills(`/cocurdex-note`、`/cocurdex-issue` 等)调用同一套 CLI,因此 Agent 不需要打开 SQLite。见 [Skills](/zh-cn/docs/skills/)。
+产品 Skills(`/windilo-note`、`/windilo-issue` 等)调用同一套 CLI,因此 Agent 不需要打开 SQLite。见 [Skills](/zh-cn/docs/skills/)。
 
 产品工作的推荐循环：
 
 ```text
-/cocurdex-note(PRD 或 spec)  →  /cocurdex-issue  →  /cocurdex-ship
+/windilo-note(PRD 或 spec)  →  /windilo-issue  →  /windilo-ship
 ```
 
 PRD 和 spec 就是普通笔记，默认存为**私有笔记**。要发布到仓库中需要明确的用户请求——绝不要认为「打开工作区」就等于「把产品文档写进仓库」。
@@ -252,7 +252,7 @@ iOS 与 Android 应用可以阅读工具栏里那台电脑上的笔记和事项�
 ## 不要做的事
 
 - 不要把项目下的路径当作 Issue 身份
-- 不要手工编辑 `cocurdex.sqlite`
+- 不要手工编辑 `windilo.sqlite`
 - 不要在脚本里编造 issue 或 note id——通过 CLI 创建并保存返回的 id
 - 除非你自己负责一条显式的导出流程，否则不要「保险起见」双写 Markdown 副本
 

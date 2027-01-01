@@ -1,9 +1,9 @@
 ---
 title: Slide decks
-description: App-owned slide decks in Cocurdex — the Decks panel, Markdown authoring, themes, presenting, and the cocurdex deck CLI.
+description: App-owned slide decks in Windilo — the Decks panel, Markdown authoring, themes, presenting, and the windilo deck CLI.
 ---
 
-Slide decks are **product records**, like [notes and issues](/docs/notes-and-issues/). They live in app-owned storage, with stable ids, and show up in the desktop **Decks** tab. Agents create and revise them through `cocurdex deck` and the `/cocurdex-deck` skill. Export a PowerPoint or PDF file when you want a copy outside the app.
+Slide decks are **product records**, like [notes and issues](/docs/notes-and-issues/). They live in app-owned storage, with stable ids, and show up in the desktop **Decks** tab. Agents create and revise them through `windilo deck` and the `/windilo-deck` skill. Export a PowerPoint or PDF file when you want a copy outside the app.
 
 Each slide is a **16:9** canvas, **1280×720**. Text is sized to fit its region. A deck has one theme, which sets colors, type, backgrounds, and decorations such as page numbers for every layout.
 
@@ -47,7 +47,7 @@ If a save loses a race with another edit, the panel reports **Could not save the
 
 **Present** fills the screen with the current slide on a black 16:9 stage. Click, or use the keys below, to move. Escape leaves fullscreen and returns you to the slide you were showing.
 
-**Presenter view** opens a second window titled **Cocurdex Presentation** for the audience, and covers this window with the presenter screen:
+**Presenter view** opens a second window titled **Windilo Presentation** for the audience, and covers this window with the presenter screen:
 
 | Region | Shows |
 | --- | --- |
@@ -128,7 +128,7 @@ Markdown is the fastest way to write a whole deck. The app compiles it into slid
 - A `##` heading with no body is a title-only slide.
 - A paragraph that starts with `Notes:` or `备注：` starts the speaker notes. Everything after it on that slide is notes.
 - Bold, italic, strikethrough, inline code, and links are kept.
-- A Markdown image is skipped and reported. Add the picture with **Insert image** or [`cocurdex deck image`](#images).
+- A Markdown image is skipped and reported. Add the picture with **Insert image** or [`windilo deck image`](#images).
 
 On `deck create`, the first heading becomes the deck title when you do not pass `--title`.
 
@@ -178,17 +178,17 @@ Fix the issues before treating the deck as finished.
 The daemon must be running. Opening the desktop app starts it. The CLI packaged with the app, and a headless install, start it when it is down. **Keep running in the background** keeps the desktop app's daemon up after you quit. Full command index: [CLI](/docs/cli/#decks).
 
 ```bash
-cocurdex deck list [--json]
-cocurdex deck show <id> [--json]
-cocurdex deck create [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--workspace <id>] [--json]
-cocurdex deck update <id> [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--expected-revision <n>] [--json]
-cocurdex deck edit <id> --ops-file <path|-> [--expected-revision <n>] [--json]
-cocurdex deck image <id> --slide <slideId> --file <path.png|path.jpg> [--alt <text>] [--replace <elementId>] [--expected-revision <n>] [--json]
-cocurdex deck check <id> [--json]
-cocurdex deck export <id> --output <path.pptx|path.pdf> [--format pptx|pdf] [--json]
-cocurdex deck import <file.pptx> [--title <title>] [--workspace <id>] [--json]
-cocurdex deck read <file.pptx> [--json]
-cocurdex deck delete <id> [--json]
+windilo deck list [--json]
+windilo deck show <id> [--json]
+windilo deck create [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--workspace <id>] [--json]
+windilo deck update <id> [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--expected-revision <n>] [--json]
+windilo deck edit <id> --ops-file <path|-> [--expected-revision <n>] [--json]
+windilo deck image <id> --slide <slideId> --file <path.png|path.jpg> [--alt <text>] [--replace <elementId>] [--expected-revision <n>] [--json]
+windilo deck check <id> [--json]
+windilo deck export <id> --output <path.pptx|path.pdf> [--format pptx|pdf] [--json]
+windilo deck import <file.pptx> [--title <title>] [--workspace <id>] [--json]
+windilo deck read <file.pptx> [--json]
+windilo deck delete <id> [--json]
 ```
 
 | Flag | Meaning |
@@ -239,8 +239,8 @@ On this computer, `deck export` writes `--output` wherever the daemon can write.
 Add a PNG or JPEG, up to 20 MB. The app keeps its own copy, so the deck still works after the source file moves.
 
 ```bash
-cocurdex deck image <deck-id> --slide <slide-id> --file ./chart.png --alt "Q3 latency chart"
-cocurdex deck image <deck-id> --slide <slide-id> --file ./chart-v2.png --replace <element-id>
+windilo deck image <deck-id> --slide <slide-id> --file ./chart.png --alt "Q3 latency chart"
+windilo deck image <deck-id> --slide <slide-id> --file ./chart-v2.png --replace <element-id>
 ```
 
 `--replace` swaps the picture and keeps its frame. Remove one with **Delete image** or the `deleteElement` op. A picture referenced from ops or content JSON has to be imported with `deck image` first.
@@ -255,7 +255,7 @@ cocurdex deck image <deck-id> --slide <slide-id> --file ./chart-v2.png --replace
 
 ## Working with agents
 
-Install the product skill pack, then invoke `/cocurdex-deck`. The skill uses the same CLI, so the agent does not open the database. See [Skills](/docs/skills/).
+Install the product skill pack, then invoke `/windilo-deck`. The skill uses the same CLI, so the agent does not open the database. See [Skills](/docs/skills/).
 
 People can edit the same deck in the panel while an agent works. The agent should pass `--expected-revision` from its last `deck show`, and retry from a fresh show when the write reports `Deck was modified`.
 

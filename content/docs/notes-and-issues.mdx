@@ -1,9 +1,9 @@
 ---
 title: Notes and issues
-description: App-owned notes, tables, issues, kanban views, search, and backlinks in Cocurdex.
+description: App-owned notes, tables, issues, kanban views, search, and backlinks in Windilo.
 ---
 
-Notes and issues are first-class **product records** in Cocurdex. They live in app-owned storage (`cocurdex.sqlite`), not as an implicit dual-write Markdown tree in your repository.
+Notes and issues are first-class **product records** in Windilo. They live in app-owned storage (`windilo.sqlite`), not as an implicit dual-write Markdown tree in your repository.
 
 ## Why app-owned
 
@@ -54,16 +54,16 @@ Once a note has at least three headings with text (levels 1–4), a **Table of c
 **Linked** on a note (and on an issue) lists sessions, notes, issues, and decks tied to that record. **Link an item** searches those four kinds. Remove a link from the same list. The CLI uses the same links:
 
 ```bash
-cocurdex link list <ref>
-cocurdex link add <ref> <ref>
-cocurdex link remove <ref> <ref>
+windilo link list <ref>
+windilo link add <ref> <ref>
+windilo link remove <ref> <ref>
 ```
 
-A ref is `<kind>:<id>` or `cocurdex://<kind>/<id>`, with kind `session`, `note`, `issue`, or `deck`. An issue also accepts its identifier, such as `issue:ACME-12`.
+A ref is `<kind>:<id>` or `windilo://<kind>/<id>`, with kind `session`, `note`, `issue`, or `deck`. An issue also accepts its identifier, such as `issue:ACME-12`.
 
 ```bash
-cocurdex image import <path.png|jpg|gif|webp> [--name <alt text>]
-cocurdex image locate <cocurdex://image/...>
+windilo image import <path.png|jpg|gif|webp> [--name <alt text>]
+windilo image locate <windilo://image/...>
 ```
 
 `image import` prints Markdown you can put in a note or issue. `image locate` prints the local file for an embedded image.
@@ -73,15 +73,15 @@ Reading a PDF in the [PDF reader](/docs/desktop/#pdf-reader)? Select text and ch
 ### CLI
 
 ```bash
-cocurdex note list
-cocurdex note create --title "Architecture notes" --body "## Context\n..."
-cocurdex note show <id>
-cocurdex note update <id> --body "..."
-cocurdex note move <id> --parent <note-id>
-cocurdex note move <id> --root
-cocurdex note backlinks <id>
-cocurdex note tags
-cocurdex note delete <id>
+windilo note list
+windilo note create --title "Architecture notes" --body "## Context\n..."
+windilo note show <id>
+windilo note update <id> --body "..."
+windilo note move <id> --parent <note-id>
+windilo note move <id> --root
+windilo note backlinks <id>
+windilo note tags
+windilo note delete <id>
 ```
 
 `--body -` reads Markdown from stdin; `--body-file <path>` reads it from a file.
@@ -89,7 +89,7 @@ cocurdex note delete <id>
 Create a folder:
 
 ```bash
-cocurdex note create --title "PRDs" --folder
+windilo note create --title "PRDs" --folder
 ```
 
 ## Issues
@@ -167,28 +167,28 @@ The page also has **labels**, **parent** / **sub-issues**, **Issue relations** (
 List views and create/move operations go through the daemon (desktop UI or CLI) — do not invent issue ids by hand.
 
 ```bash
-cocurdex issue views
-cocurdex issue view update <id> [--title <title>] [--group-by status|priority|label|workspace|parent] [--layout board|list] [--show-empty true|false] [--properties identifier,status,priority]
-cocurdex issue list
-cocurdex issue list --status doing [--label <name>] [--parent <id>] [--open]
-cocurdex issue create --title "Wire download artifacts" --status backlog --priority high [--body <markdown>|--body-file <path>] [--labels <ids>] [--parent <id>]
-cocurdex issue update <id> [--title <title>] [--body <markdown>|--body-file <path>] [--status <column>] [--priority <id>]
-cocurdex issue move <id> doing
-cocurdex issue move <id> <label> --from <label>
-cocurdex issue show <id> [--detail]
-cocurdex issue comment <id> --body "Shipped on main"
-cocurdex issue relate <id> blocks|related|duplicate <id>
-cocurdex issue unrelate <id> blocks|related|duplicate <id>
-cocurdex issue labels
-cocurdex issue label create --name "release" [--color <color>]
-cocurdex issue label update <id|name> [--name <name>] [--color <color>]
-cocurdex issue label delete <id|name>
-cocurdex issue statuses
-cocurdex issue status create --name "Waiting" --category unstarted [--color <color>]
-cocurdex issue status update <id|name> [--name <name>] [--category <category>] [--color <color>]
-cocurdex issue status move <id|name> --position <n>
-cocurdex issue status delete <id|name>
-cocurdex issue delete <id>
+windilo issue views
+windilo issue view update <id> [--title <title>] [--group-by status|priority|label|workspace|parent] [--layout board|list] [--show-empty true|false] [--properties identifier,status,priority]
+windilo issue list
+windilo issue list --status doing [--label <name>] [--parent <id>] [--open]
+windilo issue create --title "Wire download artifacts" --status backlog --priority high [--body <markdown>|--body-file <path>] [--labels <ids>] [--parent <id>]
+windilo issue update <id> [--title <title>] [--body <markdown>|--body-file <path>] [--status <column>] [--priority <id>]
+windilo issue move <id> doing
+windilo issue move <id> <label> --from <label>
+windilo issue show <id> [--detail]
+windilo issue comment <id> --body "Shipped on main"
+windilo issue relate <id> blocks|related|duplicate <id>
+windilo issue unrelate <id> blocks|related|duplicate <id>
+windilo issue labels
+windilo issue label create --name "release" [--color <color>]
+windilo issue label update <id|name> [--name <name>] [--color <color>]
+windilo issue label delete <id|name>
+windilo issue statuses
+windilo issue status create --name "Waiting" --category unstarted [--color <color>]
+windilo issue status update <id|name> [--name <name>] [--category <category>] [--color <color>]
+windilo issue status move <id|name> --position <n>
+windilo issue status delete <id|name>
+windilo issue delete <id>
 ```
 
 `create`, `update`, and `comment` take the body the same way notes do: `--body -` reads stdin, and `--body-file <path>` reads a file. An unknown flag is rejected and the issue is left unchanged.
@@ -198,23 +198,23 @@ cocurdex issue delete <id>
 ## Search
 
 ```bash
-cocurdex search "download" 
-cocurdex search "auth" --kind note
-cocurdex search "release" --kind issue --workspace <workspace-id>
+windilo search "download" 
+windilo search "auth" --kind note
+windilo search "release" --kind issue --workspace <workspace-id>
 ```
 
 ## Working with agents
 
 Give an agent an issue or note directly from the composer: **+ → Issue** or **+ → Note** attaches it as a pill, and the agent receives the full title and body in its prompt. Clicking the pill in the transcript opens the record.
 
-An assistant can also tie delegated work to an issue. `cocurdex persona work start --issue` links the session under **Agent sessions**, moves an issue that is not already started, completed, or canceled to the first status in the started category, and adds each report except a turn with nothing to report as a comment. See [Delegated work](/docs/assistants/#delegated-work).
+An assistant can also tie delegated work to an issue. `windilo persona work start --issue` links the session under **Agent sessions**, moves an issue that is not already started, completed, or canceled to the first status in the started category, and adds each report except a turn with nothing to report as a comment. See [Delegated work](/docs/assistants/#delegated-work).
 
-Product skills (`/cocurdex-note`, `/cocurdex-issue`, …) call the same CLI surface so agents do not open SQLite. See [Skills](/docs/skills/).
+Product skills (`/windilo-note`, `/windilo-issue`, …) call the same CLI surface so agents do not open SQLite. See [Skills](/docs/skills/).
 
 Recommended loop for product work:
 
 ```text
-/cocurdex-note (PRD or spec)  →  /cocurdex-issue  →  /cocurdex-ship
+/windilo-note (PRD or spec)  →  /windilo-issue  →  /windilo-ship
 ```
 
 PRDs and specs are ordinary notes, stored as **private notes by default**. Publishing into a repository requires an explicit user request — never assume “open workspace” means “write product docs into the repo.”
@@ -252,7 +252,7 @@ A note with at least three headings with text (levels 1–4) adds a **Table of c
 ## What not to do
 
 - Do not treat paths under the project as issue identity  
-- Do not hand-edit `cocurdex.sqlite`  
+- Do not hand-edit `windilo.sqlite`  
 - Do not invent issue or note ids in scripts — create via CLI and keep returned ids  
 - Do not dual-write Markdown copies “for safety” unless you own an explicit export workflow  
 

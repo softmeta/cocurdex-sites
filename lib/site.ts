@@ -1,12 +1,12 @@
 /** 公开营销站与文档站常量（静态导出）。 */
 export const site = {
-  name: "Cocurdex",
-  url: "https://cocurdex.com",
-  github: "https://github.com/softmeta/cocurdex",
+  name: "Windilo",
+  url: "https://windilo.com",
+  github: "https://github.com/softmeta/windilo",
   discord: "https://discord.gg/JuRyyv5bv",
-  issues: "https://github.com/softmeta/cocurdex/issues",
+  issues: "https://github.com/softmeta/windilo/issues",
   securityAdvisory:
-    "https://github.com/softmeta/cocurdex/security/advisories/new",
+    "https://github.com/softmeta/windilo/security/advisories/new",
   contactEmail: "optimus@softmeta.si",
   company: "softmeta LLC",
   // TODO(legal): set the verified geographic business address shown in
@@ -16,37 +16,36 @@ export const site = {
 } as const;
 
 const githubLatestDownload = (fileName: string) =>
-  `https://github.com/softmeta/cocurdex/releases/latest/download/${fileName}`;
+  `https://github.com/softmeta/windilo/releases/latest/download/${fileName}`;
 
 /** 全部 Release 的索引页。Android 直链解析失败时回退到这里。 */
-export const githubReleasesUrl =
-  "https://github.com/softmeta/cocurdex/releases";
+export const githubReleasesUrl = "https://github.com/softmeta/windilo/releases";
 
 /** 公开 Releases API，只读，用来找真正带上 APK 的版本。 */
 export const githubReleasesApiUrl =
-  "https://api.github.com/repos/softmeta/cocurdex/releases";
+  "https://api.github.com/repos/softmeta/windilo/releases";
 
 /** 桌面安装包 id 与地址；文案在 lib/marketing。桌面端继续用 /releases/latest。 */
 export const desktopDownloads = [
   {
     id: "mac-arm64",
-    href: githubLatestDownload("Cocurdex-mac-arm64.dmg"),
+    href: githubLatestDownload("Windilo-mac-arm64.dmg"),
   },
   {
     id: "mac-x64",
-    href: githubLatestDownload("Cocurdex-mac-x64.dmg"),
+    href: githubLatestDownload("Windilo-mac-x64.dmg"),
   },
   {
     id: "win-x64",
-    href: githubLatestDownload("Cocurdex-win-x64.exe"),
+    href: githubLatestDownload("Windilo-win-x64.exe"),
   },
   {
     id: "linux-x64",
-    href: githubLatestDownload("Cocurdex-linux-x64.AppImage"),
+    href: githubLatestDownload("Windilo-linux-x64.AppImage"),
   },
   {
     id: "linux-x64-deb",
-    href: githubLatestDownload("Cocurdex-linux-x64.deb"),
+    href: githubLatestDownload("Windilo-linux-x64.deb"),
   },
 ] as const;
 
@@ -58,11 +57,11 @@ export const desktopDownloads = [
 export const androidApkAssets = [
   {
     id: "android-arm64",
-    fileName: "Cocurdex-android-arm64-v8a.apk",
+    fileName: "Windilo-android-arm64-v8a.apk",
   },
   {
     id: "android-armv7",
-    fileName: "Cocurdex-android-armeabi-v7a.apk",
+    fileName: "Windilo-android-armeabi-v7a.apk",
   },
 ] as const;
 
@@ -99,4 +98,4 @@ export const downloadBuilds: readonly DownloadBuild[] = [
 ];
 
 export const githubLatestReleaseUrl =
-  "https://github.com/softmeta/cocurdex/releases/latest";
+  "https://github.com/softmeta/windilo/releases/latest";

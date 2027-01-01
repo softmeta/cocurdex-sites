@@ -11,7 +11,7 @@ export interface GithubRelease {
 }
 
 const DOWNLOAD_PREFIX =
-  "https://github.com/softmeta/cocurdex/releases/download/";
+  "https://github.com/softmeta/windilo/releases/download/";
 
 /** 只接受带具体 tag 的资源直链，拒绝 /releases/latest。 */
 export function isDirectReleaseAssetUrl(
