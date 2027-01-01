@@ -107,7 +107,7 @@ export function SiteShell({ locale, path, children }: SiteShellProps) {
             className="inline-flex items-center gap-2.5 font-semibold text-fd-foreground tracking-tight no-underline"
           >
             {/* biome-ignore lint/performance/noImgElement: static export, small svg logo */}
-            <img src="/windilo-mark.svg" alt="" width={24} height={21} />
+            <img src="/windilo-mark.svg" alt="" width={24} height={18} />
             <span>{site.name}</span>
           </Link>
           <nav
@@ -147,7 +147,7 @@ export function SiteShell({ locale, path, children }: SiteShellProps) {
               className="inline-flex items-center gap-2 font-semibold text-fd-foreground no-underline"
             >
               {/* biome-ignore lint/performance/noImgElement: static export, small svg logo */}
-              <img src="/windilo-mark.svg" alt="" width={21} height={18} />
+              <img src="/windilo-mark.svg" alt="" width={21} height={16} />
               {site.name}
             </Link>
             <p className="m-0 max-w-xs text-fd-muted-foreground text-sm">
