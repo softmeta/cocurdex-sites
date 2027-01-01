@@ -1,13 +1,13 @@
 ---
 title: 设备与本地网页
-description: 在本机浏览器中打开 Cocurdex，把另一台设备按权限配对，把工作交给另一台电脑，或在同一 daemon 上使用 iOS 与 Android 应用。
+description: 在本机浏览器中打开 Windilo，把另一台设备按权限配对，把工作交给另一台电脑，或在同一 daemon 上使用 iOS 与 Android 应用。
 ---
 
 这台电脑上的 daemon 是主机。桌面应用会启动它，没有桌面应用的 [headless 安装](/zh-cn/docs/getting-started/#headless-安装)也会启动它。**设置 → 设备** 让你从浏览器使用这台主机——本机，或你配对的另一台设备——也可以从 iOS 与 Android 应用使用。同一页上的**其他电脑**是另一个方向：这台电脑可以打开并派活的电脑。
 
-这里不会替换 daemon。浏览器和手机应用连的都是已经在这台机器上运行的 Cocurdex 实例，不会另开一个工作区，也不需要云账号。
+这里不会替换 daemon。浏览器和手机应用连的都是已经在这台机器上运行的 Windilo 实例，不会另开一个工作区，也不需要云账号。
 
-打开桌面应用会启动这个 daemon。随安装包提供的 CLI，以及 headless 安装里的 CLI，会在没有进程监听时启动它。**设置 → 常规 → Daemon** 里的**后台常驻**让桌面应用的 daemon 在你退出后继续运行，并在登录时启动，因此桌面窗口关掉后，浏览器和已配对设备仍然可用。Headless 安装用 `cocurdex daemon background on` 做同一件事。见 [Daemon](/zh-cn/docs/providers-and-settings/#daemon)和 [Headless 安装](/zh-cn/docs/cli/#headless-安装)。
+打开桌面应用会启动这个 daemon。随安装包提供的 CLI，以及 headless 安装里的 CLI，会在没有进程监听时启动它。**设置 → 常规 → Daemon** 里的**后台常驻**让桌面应用的 daemon 在你退出后继续运行，并在登录时启动，因此桌面窗口关掉后，浏览器和已配对设备仍然可用。Headless 安装用 `windilo daemon background on` 做同一件事。见 [Daemon](/zh-cn/docs/providers-and-settings/#daemon)和 [Headless 安装](/zh-cn/docs/cli/#headless-安装)。
 
 ## 在浏览器中打开（本机）
 
@@ -16,7 +16,7 @@ description: 在本机浏览器中打开 Cocurdex，把另一台设备按权限�
 CLI 会打印该 URL：
 
 ```bash
-cocurdex web
+windilo web
 ```
 
 daemon 必须在运行，才能提供该客户端。Headless 安装提供的是同一个客户端。URL 带有本机 token，请把它当作对本机的访问权限来对待。
@@ -34,44 +34,44 @@ daemon 必须在运行，才能提供该客户端。Headless 安装提供的是�
 从 CLI：
 
 ```bash
-cocurdex host status
-cocurdex host remote enable [--port <port>] [--keep-awake on|off]
-cocurdex host remote disable
+windilo host status
+windilo host remote enable [--port <port>] [--keep-awake on|off]
+windilo host remote disable
 ```
 
 ### 中继
 
-**中继** 通过 `cocurdex-relay` 服务让你在任何地方连接这台电脑。中继只转发端到端加密的流量，无法读取内容。只在远程访问开启时生效。
+**中继** 通过 `windilo-relay` 服务让你在任何地方连接这台电脑。中继只转发端到端加密的流量，无法读取内容。只在远程访问开启时生效。
 
 | 设置 | 含义 |
 | --- | --- |
-| **中继地址** | 官方 Cocurdex 中继（**使用官方**），或自托管的 `cocurdex-relay` 地址。留空即关闭中继 |
+| **中继地址** | 官方 Windilo 中继（**使用官方**），或自托管的 `windilo-relay` 地址。留空即关闭中继 |
 | **邀请凭证** | 中继运营方提供的凭证，粘贴后会自动填好中继地址。官方中继只接受受邀请的电脑；无需邀请的自托管中继不用填写 |
 | **仅中继** | 只接受通过中继的连接，不再监听本地网络端口 |
 
 **状态** 显示 **在线**（知道往返时间时写作 **在线 · N ms**）、**连接中**、**离线**、**关闭**，或 **开启远程访问后连接**。不开 **仅中继** 时，局域网和 Tailscale 监听保持开启；已配对设备优先使用能连通的直连地址，连不上时回退到中继。
 
 ```bash
-cocurdex host relay set [official|<url>] [--relay-only on|off] [--credential <file>]
-cocurdex host relay off
-cocurdex host traffic [--reset]
+windilo host relay set [official|<url>] [--relay-only on|off] [--credential <file>]
+windilo host relay off
+windilo host traffic [--reset]
 ```
 
 `host traffic` 打印这台电脑自计数开始以来收发了多少远程流量。`--reset` 把计数清零。
 
 ### 手机通知
 
-推送网关（`cocurdex-push` 服务）让这台电脑在 Agent 请求审批、提出问题、给出待审计划，以及一轮对话完成或失败时通知已配对的手机。允许通知的手机会自行注册。每条通知都用手机的密钥加密，网关、Apple 和 Google 只能看到密文。
+推送网关（`windilo-push` 服务）让这台电脑在 Agent 请求审批、提出问题、给出待审计划，以及一轮对话完成或失败时通知已配对的手机。允许通知的手机会自行注册。每条通知都用手机的密钥加密，网关、Apple 和 Google 只能看到密文。
 
 ```bash
-cocurdex host push set <url>
-cocurdex host push status
-cocurdex host push off
+windilo host push set <url>
+windilo host push status
+windilo host push off
 ```
 
 ## 配对设备
 
-**配对设备 → 生成配对码** 会生成一次性配对码、二维码和配对链接。链接按可达性排序：中继在线时排最前，其次是 Tailscale，最后是局域网。Headless 安装没有设置界面。`cocurdex host pair` 生成同样的配对码，`cocurdex host approve` 用来输入安全码。
+**配对设备 → 生成配对码** 会生成一次性配对码、二维码和配对链接。链接按可达性排序：中继在线时排最前，其次是 Tailscale，最后是局域网。Headless 安装没有设置界面。`windilo host pair` 生成同样的配对码，`windilo host approve` 用来输入安全码。
 
 - **iOS 或 Android 应用：** 选择**配对电脑**，然后点**扫码配对**扫描二维码，或点**粘贴配对链接**再点**配对**。应用会加入这台电脑、选中它，并打开**在电脑上批准**。这一屏显示要在电脑上输入的六位**安全码**。电脑允许这台手机并且连接已经建立后，状态是**已配对**，画面随后关闭。然后回到**助理**。已配对的手机会记住电脑上报的所有地址，自动切换到能连通的那个。
 - **另一台设备上的浏览器：** 打开配对链接，或在**配对**界面粘贴链接。其他设备上的浏览器只能通过[中继](#中继)连接，请先开启中继。
@@ -88,14 +88,14 @@ cocurdex host push off
 
 用掉配对码还不会连上。设备会停在等待批准，并显示六位**安全码**。电脑上弹出**允许 &#123;名称&#125; 使用这台电脑？**，需要你输入这个安全码。**允许**后才会连上。**拒绝**会吊销它。关掉对话框后请求仍在等待；**已配对设备**里能看到它在等待，但不显示安全码，所以必须从设备上读。安全码连续错五次会吊销该设备。请求在 10 分钟后失效。
 
-正在等待的浏览器显示**等待批准**和同一个安全码，电脑允许后才会打开工作区。手机上，扫码或粘贴配对链接后，**在电脑上批准**会立刻显示**安全码**。电脑列表里这台电脑显示**等待电脑批准**，直到批准完成，手机会持续检查，所以点**允许**后**会话**很快就会出现。**安全码**下面有一条实时状态。等待时，**等待电脑批准**旁边有一个转圈。手机没有网络连接时，状态是**无法连接**。电脑允许这台设备并且连接已经建立后，状态是**已配对**。画面随后关闭，手机连上。请求过期或被撤销时，状态是**配对已过期或已被撤销。请在电脑上重新发起配对。** 已吊销的手机在电脑列表里显示**访问已撤销**。可以在对话框、**已配对设备**或下面的 `cocurdex host approve` 里批准。
+正在等待的浏览器显示**等待批准**和同一个安全码，电脑允许后才会打开工作区。手机上，扫码或粘贴配对链接后，**在电脑上批准**会立刻显示**安全码**。电脑列表里这台电脑显示**等待电脑批准**，直到批准完成，手机会持续检查，所以点**允许**后**会话**很快就会出现。**安全码**下面有一条实时状态。等待时，**等待电脑批准**旁边有一个转圈。手机没有网络连接时，状态是**无法连接**。电脑允许这台设备并且连接已经建立后，状态是**已配对**。画面随后关闭，手机连上。请求过期或被撤销时，状态是**配对已过期或已被撤销。请在电脑上重新发起配对。** 已吊销的手机在电脑列表里显示**访问已撤销**。可以在对话框、**已配对设备**或下面的 `windilo host approve` 里批准。
 
 带有**管理设备**权限的已配对设备可以批准或吊销其他设备。**主机管理**（修改应用设置）只属于这台电脑，不能授出。
 
 ```bash
-cocurdex host pair --label "My phone" [--scopes read,interact,approvals] [--ttl <minutes>]
-cocurdex host pairings
-cocurdex host pairing cancel <pairing-id>
+windilo host pair --label "My phone" [--scopes read,interact,approvals] [--ttl <minutes>]
+windilo host pairings
+windilo host pairing cancel <pairing-id>
 ```
 
 CLI 默认权限是 `read`、`interact` 和 `approvals`。
@@ -123,11 +123,11 @@ CLI 默认权限是 `read`、`interact` 和 `approvals`。
 **修改权限** 会修改在线设备的权限并让它重新连接。随时可在**已配对设备**中**吊销**。设备会立即断开，必须重新配对才能再连。
 
 ```bash
-cocurdex host devices
-cocurdex host approve <device-id> --code <safety code>
-cocurdex host revoke <device-id>
-cocurdex host scopes <device-id> --scopes <list>
-cocurdex host audit [--limit <n>]
+windilo host devices
+windilo host approve <device-id> --code <safety code>
+windilo host revoke <device-id>
+windilo host scopes <device-id> --scopes <list>
+windilo host audit [--limit <n>]
 ```
 
 **访问记录**记录本机上的配对、吊销、中继和远程访问变更。
@@ -141,7 +141,7 @@ cocurdex host audit [--limit <n>]
 在另一台电脑上打开**设置 → 设备**，创建一条允许**启动任务**（`execute`）的配对，同时带上**读取**和**交互**。复制它的配对链接。在那台电脑的 CLI 上：
 
 ```bash
-cocurdex host pair --label "<this computer>" --scopes read,interact,execute
+windilo host pair --label "<this computer>" --scopes read,interact,execute
 ```
 
 还要别的权限时，写在同一份 `--scopes` 里。这台电脑要把工作交过去，需要 `execute`。默认权限 `read,interact,approvals` 不含它。要让另一台电脑给出这台电脑能打开的链接，请先在那边开启远程访问。见[配对设备](#配对设备)。
@@ -151,18 +151,18 @@ cocurdex host pair --label "<this computer>" --scopes read,interact,execute
 在这台电脑上，CLI 是同一步：
 
 ```bash
-cocurdex host remotes pair <pairing link> [--label <name for this computer>]
+windilo host remotes pair <pairing link> [--label <name for this computer>]
 ```
 
-`--label` 是另一台电脑上显示的这台电脑的名称。省略时，名称是这台电脑的主机名。命令打印 `Paired with <name> (<host id>)` 和 `Safety code: <code>`。配对还在等待时，还会打印 `On <name>, approve this computer: cocurdex host approve <device-id> --code <code>`。
+`--label` 是另一台电脑上显示的这台电脑的名称。省略时，名称是这台电脑的主机名。命令打印 `Paired with <name> (<host id>)` 和 `Safety code: <code>`。配对还在等待时，还会打印 `On <name>, approve this computer: windilo host approve <device-id> --code <code>`。
 
-这一行是**等待批准**时，在另一台电脑上核对安全码一致后再批准。对话框写着**在 &#123;名称&#125; 上打开 设置 > 设备，确认安全码一致后批准这台电脑。** 可以在那个对话框里批准，也可以在另一台电脑的**已配对设备**里批准，或用 `cocurdex host approve <device-id> --code <code>`。
+这一行是**等待批准**时，在另一台电脑上核对安全码一致后再批准。对话框写着**在 &#123;名称&#125; 上打开 设置 > 设备，确认安全码一致后批准这台电脑。** 可以在那个对话框里批准，也可以在另一台电脑的**已配对设备**里批准，或用 `windilo host approve <device-id> --code <code>`。
 
-缺少**读取**、**交互**或**启动任务**时，对话框写着**要把工作交给 &#123;名称&#125;，它还需要允许：&#123;权限&#125;。** 这里的权限名是权限标题，例如**读取**、**交互**和**启动任务**。CLI 打印 `To delegate work there, <name> must also grant: <scopes> (cocurdex host scopes <device-id> --scopes ...)`，其中 `<scopes>` 是缺少的权限 id，例如 `read, interact, execute`。
+缺少**读取**、**交互**或**启动任务**时，对话框写着**要把工作交给 &#123;名称&#125;，它还需要允许：&#123;权限&#125;。** 这里的权限名是权限标题，例如**读取**、**交互**和**启动任务**。CLI 打印 `To delegate work there, <name> must also grant: <scopes> (windilo host scopes <device-id> --scopes ...)`，其中 `<scopes>` 是缺少的权限 id，例如 `read, interact, execute`。
 
 每一行显示状态和安全码，格式是 **&#123;状态&#125; · 安全码 &#123;安全码&#125;**：
 
-| 状态 | 在 `cocurdex host remotes list` 里 |
+| 状态 | 在 `windilo host remotes list` 里 |
 | --- | --- |
 | **检查中** | `unknown` |
 | **已连接** | `connected` |
@@ -177,10 +177,10 @@ cocurdex host remotes pair <pairing link> [--label <name for this computer>]
 **移除**会在另一台机器上吊销这台电脑，并停止跟踪派到那里的工作。确认标题是**移除 &#123;名称&#125;？**，说明是**这台电脑将失去对它的访问，派到那里的工作也不再在这里跟踪。** CLI 打印 `Removed <name>`。
 
 ```bash
-cocurdex host remotes list [--json]
-cocurdex host remotes pair <pairing link> [--label <name for this computer>] [--json]
-cocurdex host remotes workspaces <computer> [--json]
-cocurdex host remotes remove <computer>
+windilo host remotes list [--json]
+windilo host remotes pair <pairing link> [--label <name for this computer>] [--json]
+windilo host remotes workspaces <computer> [--json]
+windilo host remotes remove <computer>
 ```
 
 `<computer>` 是 host id 或完全一致的名称。多台电脑同名时，传 id。这时 CLI 提示 `Several paired computers are named "<name>"; pass its id`。没有匹配时提示 `No paired computer matches "<name>"`。`workspaces` 打印那台电脑上工作区的 `id` 和 `name`。
@@ -210,7 +210,7 @@ iOS 与 Android 应用有四个标签：**会话**、**事项**、**笔记**和*
 
 每个助理一行显示最新回复；主线程正在运行时显示**工作中**。还没有回复时，这一行是简介。助理还没回复的汇报不会换掉这一行。行上还有最近一条消息的时间、状态点，以及免打扰时的静音铃铛，读作**免打扰**。免打扰的一行会藏起未读标记。免打扰的助理不会通知手机；需要你处理的事项仍出现在**概览**的**需要你处理**里。
 
-标题栏的**新建助理**打开**新建助理**。这需要**交互**权限。有可用模型时，表单打开时已经填好：一个这台电脑上还没有助理用过的名字，默认助理的模型（这个模型仍然可用时，否则是第一个兼容的模型），以及一个头像。再次打开会重新取一个名字和头像。字段是**名称**、**简介**、**头像**、**模型**、**指令**和**人设**（最多 20,000 个字符）。**头像**里有**形状**、**表情**（**平静**、**开心**、**眨眼**、**困倦**、**好奇**）、**颜色**和**自定义表情**。**模型**显示已经填上的模型。列表里仍有**默认**；选它之后，**创建**会按同样的方式选一个模型。**创建**会打开新的主线程，并请助理问候你。保存失败时显示**保存失败，请重试。** 没有可用模型时，表单不会打开，画面写着**请先在电脑上配置模型，再新建助理**。草稿准备不了时，写着**无法准备新助理**，并提供**重试**。电脑上的 Cocurdex 版本过旧时，标题下面写着**电脑上的 Cocurdex 版本过旧，更新后再试。**
+标题栏的**新建助理**打开**新建助理**。这需要**交互**权限。有可用模型时，表单打开时已经填好：一个这台电脑上还没有助理用过的名字，默认助理的模型（这个模型仍然可用时，否则是第一个兼容的模型），以及一个头像。再次打开会重新取一个名字和头像。字段是**名称**、**简介**、**头像**、**模型**、**指令**和**人设**（最多 20,000 个字符）。**头像**里有**形状**、**表情**（**平静**、**开心**、**眨眼**、**困倦**、**好奇**）、**颜色**和**自定义表情**。**模型**显示已经填上的模型。列表里仍有**默认**；选它之后，**创建**会按同样的方式选一个模型。**创建**会打开新的主线程，并请助理问候你。保存失败时显示**保存失败，请重试。** 没有可用模型时，表单不会打开，画面写着**请先在电脑上配置模型，再新建助理**。草稿准备不了时，写着**无法准备新助理**，并提供**重试**。电脑上的 Windilo 版本过旧时，标题下面写着**电脑上的 Windilo 版本过旧，更新后再试。**
 
 长按一行（需要**交互**）可以**编辑**、**置顶** / **取消置顶**（默认助理没有这项）、**免打扰** / **取消免打扰**、**复制**和**删除**。**编辑**打开**编辑助理**，字段相同，**保存**后回到列表。**复制**会在名称后加上**副本**，并打开副本的线程。**删除**的确认标题是删除「助理名」？，引号里是这个助理的名称，说明是**将删除这个助理和它的对话。记忆仍保留在记忆库中。** 操作失败时显示**操作失败，请重试。**
 
@@ -277,7 +277,7 @@ iOS 与 Android 应用有四个标签：**会话**、**事项**、**笔记**和*
 
 助理的输入框保持一行，没有模型、推理强度或模式选项。助理线程还是空的、并且没有在运行时，会显示**建议**：**今天有什么需要我关注的？**、**每天早上 8 点给我一份简报**、**你记得关于我的哪些事？** 点一条就会发出去。新助理正在写问候时，这份列表换成头像和一行闪光的**工作中**。占位是**给**助理的名字**发消息**。
 
-已有的聊天里，手机配对时带有**启动任务**时，输入框可以当场切换模型和**推理强度**。**新建聊天**也有同样的控件。**推理强度**只在模型提供不止一个档位时显示。新建聊天会沿用最近一次聊天的档位（这个模型仍然提供时），否则从**中**开始。占位是**给模型发消息**。聊天模型加载不了时，**新建聊天**写着**无法加载聊天模型**，并提供**重试**。电脑上的 Cocurdex 版本过旧时，标题下面写着**电脑上的 Cocurdex 版本过旧，更新后再试。** 电脑上还没有聊天模型时，写着**请先在电脑上配置聊天模型**。
+已有的聊天里，手机配对时带有**启动任务**时，输入框可以当场切换模型和**推理强度**。**新建聊天**也有同样的控件。**推理强度**只在模型提供不止一个档位时显示。新建聊天会沿用最近一次聊天的档位（这个模型仍然提供时），否则从**中**开始。占位是**给模型发消息**。聊天模型加载不了时，**新建聊天**写着**无法加载聊天模型**，并提供**重试**。电脑上的 Windilo 版本过旧时，标题下面写着**电脑上的 Windilo 版本过旧，更新后再试。** 电脑上还没有聊天模型时，写着**请先在电脑上配置聊天模型**。
 
 助手的消息按 Markdown 显示。表格会渲染。代码块会显示语言名、复制按钮和语法高亮。语言为 `mermaid` 的代码块会画成图，主题与桌面应用同一套。绘制失败时，或手机离线、无法绘制时，源代码按普通代码块显示。数学公式会渲染，包括行内公式、独立公式和表格中的公式。
 

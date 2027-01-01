@@ -17,14 +17,14 @@ Right-click a row:
 | --- | --- |
 | **Edit** | Opens **Edit assistant** for the name, **Model**, **Instructions**, **Persona**, description, and avatar. There is no engine picker |
 | **Pin** / **Unpin** | Keeps the assistant above the unpinned ones. Not offered on the default |
-| **Mute** / **Unmute** | Hides the unread mark on that row. A muted row shows **Muted**. A muted assistant never notifies the desktop or the phone; what needs you from its threads still shows in the assistant overview and via `cocurdex inbox` |
+| **Mute** / **Unmute** | Hides the unread mark on that row. A muted row shows **Muted**. A muted assistant never notifies the desktop or the phone; what needs you from its threads still shows in the assistant overview and via `windilo inbox` |
 | **Mark as unread** | Marks the home thread's latest result unread. Offered when this assistant is not the one open, and that result has already been read |
 | **Duplicate** | Copies the assistant, adds **copy** to the name, and opens the copy |
 | **Delete** | Deletes the assistant, its home thread, and its routines (including every routine run thread). Memories stay. Offered on every assistant, including the default. The confirmation says **This deletes the assistant and its conversation. Memories stay in the memory store.** |
 
 **New assistant** is the same action on the switcher's row and on the empty pane. When a model is available, it opens **Edit assistant** even when the sidebar is collapsed. The draft name is a random one no assistant already uses. The model is the default assistant's model when that model is still available, and otherwise the first compatible model. The assistant is created only when you save the dialog. Closing it without saving creates nothing. With no compatible model, a toast says **Set up a model first, then create your assistant.** and **Settings → Providers** opens. Nothing is created.
 
-The assistant's role and home thread cannot be deleted or archived on their own. Deleting the role from **Settings → Roles** fails with `Delete the personal agent instead of its role`. Deleting or archiving the home thread fails with `A personal agent's home thread cannot be removed`. Deleting the default assistant makes the next one in the list the default, and clears its pin. When none remain, the list stays empty until you create another. `cocurdex persona delete` does the same, including for the default.
+The assistant's role and home thread cannot be deleted or archived on their own. Deleting the role from **Settings → Roles** fails with `Delete the personal agent instead of its role`. Deleting or archiving the home thread fails with `A personal agent's home thread cannot be removed`. Deleting the default assistant makes the next one in the list the default, and clears its pin. When none remain, the list stays empty until you create another. `windilo persona delete` does the same, including for the default.
 
 Assistants run only on Pi. Creating, updating, or saving the role on another agent fails with `Personal agents run on pi, not <agent>`. Assistants that already used another agent, together with their home threads and routine threads, move to Pi. The model stays when Pi already offers it; otherwise it becomes Pi's default model.
 
@@ -83,7 +83,7 @@ The task arrives marked as coming from this assistant. The home thread shows the
 
 Until the assistant answers, the report is one muted line, never a bubble: the session title, **·**, the outcome, and **· waiting for the assistant**. The outcome reads **Done** (for `ready`, or a finished turn with no report), **Needs you**, **Blocked**, **Failed**, **Cancelled**, or **Interrupted**. The assistant list does not show that text. After the assistant answers, the line is folded away. The reply shows **Based on** and the session title; choose the title to open the session. One reply can list more than one session. Open the same session from the [overview](#overview). Approvals, questions, and plans for work on this computer still show under **Needs you** there, and still notify you. A finished delegated turn adds no unread inbox item of its own and sends no notification of its own; the assistant's answer does. A failed delegated turn sends no notification of its own either, and it still shows in the inbox as a failure. The assistant can list, message, and stop only the sessions it delegated.
 
-Ask the assistant to do this. The tools are `work_catalog`, `work_start`, `work_list`, `work_send`, and `work_stop`. `work_catalog` lists workspaces (not chat, and not the assistant's own workspace), saved agent roles, and team templates. When this computer has paired computers, it also returns `hosts`: each computer's id, name, and status. Pass a role or a team template, not both. With neither, the session uses the workspace's most recent agent and model. A team template makes the session lead that template, with the template's first member as its own role. A later message enters the current turn when that agent supports it, and otherwise waits until the turn ends. A routine can delegate only with **Full access**. `work_catalog` and `work_start` also take `host` for a paired computer. `work_start` takes `issue`, an identifier such as `COC-12` or an id. The session is linked on that issue under **Agent sessions**. An issue whose status is not already started, completed, or canceled moves to the first status in the started category. On a new database, **Backlog** and **Todo** move to **In Progress**. Each report except `dropped` is added as a comment: the summary, and the question when there is one. A turn with no report comments with the reply, shortened after 6,000 characters. `issue` together with `host` is refused. `work_report` is only offered inside a session this assistant delegated. The same actions are `cocurdex persona work`. See [On another computer](#on-another-computer), [Issues](/docs/notes-and-issues/#issue-page), and [CLI](#cli).
+Ask the assistant to do this. The tools are `work_catalog`, `work_start`, `work_list`, `work_send`, and `work_stop`. `work_catalog` lists workspaces (not chat, and not the assistant's own workspace), saved agent roles, and team templates. When this computer has paired computers, it also returns `hosts`: each computer's id, name, and status. Pass a role or a team template, not both. With neither, the session uses the workspace's most recent agent and model. A team template makes the session lead that template, with the template's first member as its own role. A later message enters the current turn when that agent supports it, and otherwise waits until the turn ends. A routine can delegate only with **Full access**. `work_catalog` and `work_start` also take `host` for a paired computer. `work_start` takes `issue`, an identifier such as `COC-12` or an id. The session is linked on that issue under **Agent sessions**. An issue whose status is not already started, completed, or canceled moves to the first status in the started category. On a new database, **Backlog** and **Todo** move to **In Progress**. Each report except `dropped` is added as a comment: the summary, and the question when there is one. A turn with no report comments with the reply, shortened after 6,000 characters. `issue` together with `host` is refused. `work_report` is only offered inside a session this assistant delegated. The same actions are `windilo persona work`. See [On another computer](#on-another-computer), [Issues](/docs/notes-and-issues/#issue-page), and [CLI](#cli).
 
 ### On another computer
 
@@ -93,7 +93,7 @@ A persona can hand work to a computer under [Other computers](/docs/devices-and-
 
 On the other computer, the task is marked **From &#123;sender&#125; on &#123;host&#125;**: this assistant's name, and this computer's name (the `--label` from pairing, or this computer's hostname). In the home thread, the result is the same report as work on this computer. Choosing the overview row opens that computer's window on the session.
 
-Approvals, questions, and plans are answered on the other computer. The overview row names that computer together with the workspace. While it is waiting and the computer answers, the status is **Waiting for you on &#123;host&#125;**. Work on this computer that is waiting says **Waiting for you**. When the computer does not answer, the status is **&#123;host&#125; is offline**. Choosing a remote row opens that computer's window. On the local web client, or inside a window that is already showing another computer, the app says **Open Cocurdex on this computer's desktop app to see work on &#123;host&#125;.** A row for work on this computer still opens the local session.
+Approvals, questions, and plans are answered on the other computer. The overview row names that computer together with the workspace. While it is waiting and the computer answers, the status is **Waiting for you on &#123;host&#125;**. Work on this computer that is waiting says **Waiting for you**. When the computer does not answer, the status is **&#123;host&#125; is offline**. Choosing a remote row opens that computer's window. On the local web client, or inside a window that is already showing another computer, the app says **Open Windilo on this computer's desktop app to see work on &#123;host&#125;.** A row for work on this computer still opens the local session.
 
 This computer checks those sessions about every 15 seconds. A report is posted into the home thread the same way as work on this computer, and the assistant takes another turn. A `dropped` turn is not posted. The report arrives only while that computer has not restarted since the work started. After a restart, the assistant gets the session's reply instead, and that computer notifies you about a finished or failed turn the way an ordinary session does. `work_send` and `work_stop` reach the remote session the same way, by the session id. When the computer is offline, start, send, and stop fail with `<name> is not reachable right now:` followed by the reason. `work_list` keeps the last known state. In `--json`, `host.reachable` is `false`.
 
@@ -147,7 +147,7 @@ A **Read and draft** routine may call only tools the provider declares read-only
 
 Without authorization, the assistant asks you to open **Applications**. It does not ask you to paste credentials into the chat. The tools are `applications_list`, `applications_tools`, `applications_read`, and `applications_call`. `applications_read` is the read-only call. `applications_call` is the general call. `applications_tools`, `applications_read`, and `applications_call` take the connection `id` from `applications_list`. They also accept `notion`, `linear`, or `github` when this session is allowed exactly one connection for that application. Several matches fail with `Several <app> connections are available. Pass one of these connection ids: …`, where `<app>` is that catalog id. None fail with `Application connection not found. Pass the id field from applications_list.`
 
-A Notion, Linear, or GitHub connection on the **MCP** tab says **This connection is managed in Applications. Choose assistant access there; engine-level MCP assignment does not apply.** `cocurdex mcp agents` on it fails with `Manage assistant access with cocurdex apps update.` The same actions are `cocurdex apps`. See [CLI](#cli).
+A Notion, Linear, or GitHub connection on the **MCP** tab says **This connection is managed in Applications. Choose assistant access there; engine-level MCP assignment does not apply.** `windilo mcp agents` on it fails with `Manage assistant access with windilo apps update.` The same actions are `windilo apps`. See [CLI](#cli).
 
 ## Routines
 
@@ -200,7 +200,7 @@ You can ask the assistant to manage its own routines. It cannot grant **Full acc
 
 Finished sessions and routine results that do not need you stay out of **Needs you**. They go to the home thread and the daily brief.
 
-`cocurdex inbox` lists what needs you from the CLI, and also finished sessions and routine results. See [CLI](#cli).
+`windilo inbox` lists what needs you from the CLI, and also finished sessions and routine results. See [CLI](#cli).
 
 The daily brief is no longer a dialog. The app writes it in your locale. **Today's brief** on the switcher's row posts the latest brief into the default assistant's home thread when you are back, and opens that thread. The message is an ordinary reply marked **Today's brief**, with **Needs you**, **Routine results**, and **Failures**. Posting again skips a brief that has not changed. The button is hidden when there is nothing to report, and when there is no assistant. Silent routine results are left out of **Routine results**. A run that needs you still appears under **Needs you**.
 
@@ -209,61 +209,61 @@ The daily brief is no longer a dialog. The app writes it in your locale. **Today
 A `<persona>` or `<routine>` argument is the id, a unique id prefix, or the name (case-insensitive). Personal assistants always run on Pi. Full reference: [CLI](/docs/cli/#assistants).
 
 ```bash
-cocurdex persona list
-cocurdex persona show <persona>
-cocurdex persona create --name <name> [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>]
-cocurdex persona update <persona> [--name <name>] [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>] [--pin|--unpin] [--mute|--unmute]
-cocurdex persona duplicate <persona> --name <name>
-cocurdex persona delete <persona>
-cocurdex persona send <persona> <message> [--wait] [--timeout <seconds>]
-cocurdex persona thread <persona> [--limit <n>]
-cocurdex persona work catalog [--host <paired computer>] [--json]
-cocurdex persona work list <persona> [--json]
-cocurdex persona work start <persona> --workspace <id|name> --prompt <text>|--prompt-file <path> [--title <title>] [--role <role>|--team <template>] [--worktree] [--host <paired computer>] [--issue <COC-12|id>] [--json]
-cocurdex persona work send <persona> <session-id> <message> [--json]
-cocurdex persona work stop <persona> <session-id> [--json]
+windilo persona list
+windilo persona show <persona>
+windilo persona create --name <name> [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>]
+windilo persona update <persona> [--name <name>] [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>] [--pin|--unpin] [--mute|--unmute]
+windilo persona duplicate <persona> --name <name>
+windilo persona delete <persona>
+windilo persona send <persona> <message> [--wait] [--timeout <seconds>]
+windilo persona thread <persona> [--limit <n>]
+windilo persona work catalog [--host <paired computer>] [--json]
+windilo persona work list <persona> [--json]
+windilo persona work start <persona> --workspace <id|name> --prompt <text>|--prompt-file <path> [--title <title>] [--role <role>|--team <template>] [--worktree] [--host <paired computer>] [--issue <COC-12|id>] [--json]
+windilo persona work send <persona> <session-id> <message> [--json]
+windilo persona work stop <persona> <session-id> [--json]
 ```
 
-`--provider` and `--model` are passed together. Omit both, and create uses the default assistant's model when that model is still available, otherwise the first compatible model. There is no `--agent` flag. `persona send` posts to the home thread. `--wait` prints the reply when the turn settles (the default wait is 600 seconds). `persona thread` prints the latest messages (default 20). `--mute` stops desktop and phone notifications for that assistant. What needs you from its threads still shows in the assistant overview and via `cocurdex inbox`. `persona delete` deletes that assistant, including the default: the next one becomes the default, and an empty list stays empty.
+`--provider` and `--model` are passed together. Omit both, and create uses the default assistant's model when that model is still available, otherwise the first compatible model. There is no `--agent` flag. `persona send` posts to the home thread. `--wait` prints the reply when the turn settles (the default wait is 600 seconds). `persona thread` prints the latest messages (default 20). `--mute` stops desktop and phone notifications for that assistant. What needs you from its threads still shows in the assistant overview and via `windilo inbox`. `persona delete` deletes that assistant, including the default: the next one becomes the default, and an empty list stays empty.
 
 `persona work catalog` lists workspaces, saved agent roles, and team templates. With paired computers it also lists `hosts`. `--host` lists that computer's workspaces and agent roles instead; team templates there are empty. `list` prints `sessionId`, `title`, `host`, `workspaceName`, `agentType`, `state`, and `waitingFor`. `host` is the paired computer's name, empty for work on this computer. `waitingFor` is `permission`, `question`, `plan`, or empty. `--json` includes `host.reachable`. `--workspace` is an id or a name on the computer you named with `--host`. More than one workspace with that name fails with `Several workspaces are named "<name>"; pass its id.` No match fails with `No workspace matches "<name>". List the workspaces first.` `--role` and `--team` are alternatives; both fail with `Pass either an agent role or a team template, not both.` `--team` with `--host` fails with `Team templates run only on this computer; pick an agent role for a paired computer.` An unknown computer fails with `No paired computer matches "<name>". List them with work_catalog.` Several computers with that name fail with `Several paired computers are named "<name>"; pass its id.` An empty task fails with `Describe the task to delegate.` `--issue` is an identifier such as `COC-12`, or an id. It links the session to the issue, moves an issue that is not already started, completed, or canceled to the first status in the started category, and adds each report except a turn with nothing to report as a comment. With `--host` it fails with `Issues track work on this computer only; leave out the issue for a paired computer.` No match fails with `No issue matches "<ref>".` When that computer is offline, `start`, `send`, and `stop` fail with `<name> is not reachable right now:`. `send` and `stop` accept only a session this assistant delegated. Anything else fails with `No work session you delegated has this id.`
 
 ```bash
-cocurdex routine list [--persona <persona>]
-cocurdex routine show <routine>
-cocurdex routine create --persona <persona> --name <name> (--prompt <text>|--prompt-file <path>) (--every <minutes>|--at <HH:MM> [--days <mon,wed|weekdays|weekends>]) [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent]
-cocurdex routine update <routine> [--name <name>] [--prompt <text>|--prompt-file <path>] [--every <minutes>|--at <HH:MM> [--days <days>]] [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent]
-cocurdex routine pause|resume <routine>
-cocurdex routine run <routine> [--wait] [--timeout <seconds>]
-cocurdex routine runs [<routine>] [--limit <n>]
-cocurdex routine delete <routine>
+windilo routine list [--persona <persona>]
+windilo routine show <routine>
+windilo routine create --persona <persona> --name <name> (--prompt <text>|--prompt-file <path>) (--every <minutes>|--at <HH:MM> [--days <mon,wed|weekdays|weekends>]) [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent]
+windilo routine update <routine> [--name <name>] [--prompt <text>|--prompt-file <path>] [--every <minutes>|--at <HH:MM> [--days <days>]] [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent]
+windilo routine pause|resume <routine>
+windilo routine run <routine> [--wait] [--timeout <seconds>]
+windilo routine runs [<routine>] [--limit <n>]
+windilo routine delete <routine>
 ```
 
 `--every` and `--at` are alternatives. `--days` needs `--at`. `--access` is `read-and-draft` (default) or `full`. `--deliver` is `inbox` (default; **On failure** in the app), `push`, or `silent`. `routine runs` lists each run's status, start time, and summary. `--json` also includes `outcome` and `question`.
 
 ```bash
-cocurdex inbox
-cocurdex inbox read <item-id>
-cocurdex inbox brief [--tz <zone>]
-cocurdex inbox brief post [--tz <zone>] [--locale en-US|zh-CN]
+windilo inbox
+windilo inbox read <item-id>
+windilo inbox brief [--tz <zone>]
+windilo inbox brief post [--tz <zone>] [--locale en-US|zh-CN]
 ```
 
 `inbox` lists what needs you, and also finished assistant threads and routine results. Finished work an assistant delegated is left out; the assistant's answer is the unread item. A failed delegated session still appears as a failure, and its approvals, questions, and plans still appear. Work and chat sessions you started yourself are left out. `inbox read` marks that item's thread visited, which clears it. `inbox brief` prints today's brief, or `Nothing to brief today.` `inbox brief post` posts that brief into the default assistant's home thread, in the locale you pass. `--locale` is `en-US` or `zh-CN`; omit it to reuse the last locale used for a post. Nothing new to post prints `Nothing new to post.`
 
 ```bash
-cocurdex apps catalog|list [--json]
-cocurdex apps add <notion|linear|github> --name <name> [--assistants <id,id>|--all-assistants true|false] [--delegated true|false] [--work-sessions true|false] [--json]
-cocurdex apps update --stdin [--json]
-cocurdex apps check|tools|logout|remove <connection-id> [--json]
-cocurdex apps login <connection-id> [--json]
-cocurdex apps login-wait|login-cancel <connection-id> --login <id> [--json]
-cocurdex apps login-return <connection-id> --login <id> --stdin [--json]
-cocurdex apps read|call <connection-id> --tool <name> --stdin [--json]
+windilo apps catalog|list [--json]
+windilo apps add <notion|linear|github> --name <name> [--assistants <id,id>|--all-assistants true|false] [--delegated true|false] [--work-sessions true|false] [--json]
+windilo apps update --stdin [--json]
+windilo apps check|tools|logout|remove <connection-id> [--json]
+windilo apps login <connection-id> [--json]
+windilo apps login-wait|login-cancel <connection-id> --login <id> [--json]
+windilo apps login-return <connection-id> --login <id> --stdin [--json]
+windilo apps read|call <connection-id> --tool <name> --stdin [--json]
 ```
 
 `catalog` prints Notion, Linear, and GitHub. `add --name` is the connection name. Omit `--all-assistants` and `--assistants`, and **All assistants** stays on. `--assistants` without `--all-assistants` turns it off and grants those ids, comma-separated. `--all-assistants`, `--delegated`, and `--work-sessions` take `true` or `false`. A flag with no value means `true`. Any other value fails with `--<flag> takes true or false`. Omit `--delegated` or `--work-sessions` and that switch stays on. An unknown application fails with `Choose notion, linear, or github`. `update`, `login-return`, and `read` / `call` read JSON from stdin. Putting the update in command arguments fails with `Pass the update JSON through --stdin; never put credentials in command arguments.` `login` starts authorization. `login-wait` waits on the login id that start returned. `login-return` reads the complete return URL from stdin. `read` calls a tool the provider declares read-only. `call` is the general call. Both read the tool arguments as JSON from stdin and take the connection id. `remove` prints `{ "removed": true }`. The `update` object includes `id`, `revision`, `displayName`, `allPersonas`, `personaIds`, `allowDelegatedWork`, `allowWorkSessions`, and `enabled`. Omit `allPersonas` or `allowWorkSessions` and the connection keeps that setting.
 
-The product skill is [`cocurdex-persona`](/docs/skills/). Memory for these assistants is documented on [Memory](/docs/memory/).
+The product skill is [`windilo-persona`](/docs/skills/). Memory for these assistants is documented on [Memory](/docs/memory/).
 
 ## Related
 

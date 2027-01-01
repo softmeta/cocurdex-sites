@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Brand tokens. Cool neutrals + Cocurdex teal (from the app icon). */
+/* Brand tokens. Cool neutrals + Windilo sky blue (from the app icon). */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
@@ -17,12 +17,12 @@
   --color-fd-card: hsl(0, 0%, 100%);
   --color-fd-card-foreground: hsl(220, 20%, 8%);
   --color-fd-border: hsla(218, 14%, 50%, 0.18);
-  --color-fd-primary: hsl(174, 80%, 26%);
+  --color-fd-primary: hsl(217, 78%, 46%);
   --color-fd-primary-foreground: hsl(0, 0%, 100%);
   --color-fd-secondary: hsl(210, 16%, 95%);
-  --color-fd-accent: hsl(172, 40%, 93%);
-  --color-fd-accent-foreground: hsl(174, 80%, 20%);
-  --color-fd-ring: hsl(174, 70%, 36%);
+  --color-fd-accent: hsl(211, 70%, 94%);
+  --color-fd-accent-foreground: hsl(217, 79%, 30%);
+  --color-fd-ring: hsl(217, 78%, 55%);
 
   --color-signal-busy: hsl(38, 90%, 42%);
   --color-signal-wait: hsl(354, 70%, 48%);
@@ -37,12 +37,12 @@
   --color-fd-card: hsl(220, 14%, 6%);
   --color-fd-card-foreground: hsl(210, 20%, 96%);
   --color-fd-border: hsla(218, 14%, 60%, 0.16);
-  --color-fd-primary: hsl(172, 62%, 52%);
+  --color-fd-primary: hsl(215, 100%, 75%);
   --color-fd-primary-foreground: hsl(220, 16%, 4%);
   --color-fd-secondary: hsl(220, 12%, 11%);
-  --color-fd-accent: hsl(174, 40%, 12%);
-  --color-fd-accent-foreground: hsl(172, 62%, 70%);
-  --color-fd-ring: hsl(172, 50%, 40%);
+  --color-fd-accent: hsl(217, 45%, 15%);
+  --color-fd-accent-foreground: hsl(213, 100%, 84%);
+  --color-fd-ring: hsl(215, 70%, 52%);
 
   --color-signal-busy: hsl(40, 90%, 60%);
   --color-signal-wait: hsl(356, 85%, 68%);

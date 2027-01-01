@@ -1,9 +1,9 @@
 ---
 title: Memory
-description: Long-term memory in Cocurdex — recall before a turn, save a conversation, and optional encrypted sync across your devices.
+description: Long-term memory in Windilo — recall before a turn, save a conversation, and optional encrypted sync across your devices.
 ---
 
-**Memory** lets Cocurdex recall things you have saved and write finished chat into that store. It is off until you turn it on. Entries live in the local [rsrs](https://rsrs.rs) store (`~/.rsrs`), not in `cocurdex.sqlite`. Nothing is uploaded until you turn on multi-device sync.
+**Memory** lets Windilo recall things you have saved and write finished chat into that store. It is off until you turn it on. Entries live in the local [rsrs](https://rsrs.rs) store (`~/.rsrs`), not in `windilo.sqlite`. Nothing is uploaded until you turn on multi-device sync.
 
 Intel Macs have no rsrs build, so memory stays off on those machines. The status line says so.
 
@@ -29,14 +29,14 @@ The same page installs rsrs when it is missing (**Install**), and **Run doctor**
 | **Save chat turns** | Appends each finished chat exchange to today's memory diary |
 | **Save chat sessions on end** | Summarizes a chat session when you archive or delete it |
 
-A chat composer has no brain button and no **Save to memory** control. With memory on, **Save chat turns** stores each finished turn, and **Save chat sessions on end** summarizes the session when you archive or delete it. A failed recall for the current turn is reported with a toast. Save a session by hand with `cocurdex memory save-session`.
+A chat composer has no brain button and no **Save to memory** control. With memory on, **Save chat turns** stores each finished turn, and **Save chat sessions on end** summarizes the session when you archive or delete it. A failed recall for the current turn is reported with a toast. Save a session by hand with `windilo memory save-session`.
 
 ## Multi-device sync
 
 Off by default. **Multi-device sync** opens **Connect cloud memory**, where you **Create account** or **Sign in**.
 
-- The username and login password belong to the rsrs account. Cocurdex does not store the password.
-- Creating an account shows a **recovery key** once in the dialog. Save it. It decrypts your memories on another device, and neither Cocurdex nor the server can recreate it. You can show it again from **Settings → Memory → Recovery key**.
+- The username and login password belong to the rsrs account. Windilo does not store the password.
+- Creating an account shows a **recovery key** once in the dialog. Save it. It decrypts your memories on another device, and neither Windilo nor the server can recreate it. You can show it again from **Settings → Memory → Recovery key**.
 - Signing in on another device needs the same username, password, and recovery key.
 - Records are encrypted on this device before they are uploaded. The page says how many memories are waiting to upload, and when sync fails.
 - **Sign out** stops automatic sync and leaves the memories on this device where they are. Signing back in needs the same username, password, and recovery key.
@@ -49,9 +49,9 @@ The page links to the Respire site and source for what rsrs is.
 
 | You see | Meaning |
 | --- | --- |
-| `Memory is paused in rsrs. Restore it in rsrs before using memory in Cocurdex.` | Memory is paused. Restore it in rsrs before using it here |
+| `Memory is paused in rsrs. Restore it in rsrs before using memory in Windilo.` | Memory is paused. Restore it in rsrs before using it here |
 | `Memory is read-only in rsrs. Recall is available, but new memories cannot be saved.` | Recall still works. New memories cannot be saved |
-| `Local memory has not been initialized. For local-only memory, initialize rsrs with rsrs keygen. For multi-device sync, register or sign in from Settings > Memory > Multi-device sync, or run: cocurdex memory cloud register --user <name> (use cloud signin for an existing account).` | This computer has no memory identity yet |
+| `Local memory has not been initialized. For local-only memory, initialize rsrs with rsrs keygen. For multi-device sync, register or sign in from Settings > Memory > Multi-device sync, or run: windilo memory cloud register --user <name> (use cloud signin for an existing account).` | This computer has no memory identity yet |
 
 A recall that reports no session, or that you are not signed in, adds the same identity note.
 
@@ -80,25 +80,25 @@ Which memories an assistant sees still follows **Recall for agent sessions**. Wh
 ## CLI
 
 ```bash
-cocurdex memory status [--refresh]
-cocurdex memory on | off
-cocurdex memory install [--force]
-cocurdex memory doctor [--remote] [--check-update]
-cocurdex memory recall <query> [--limit <n>] [--project <name>]
-cocurdex memory show <id>
-cocurdex memory remember --title <title> [--content <text> | --file <path> | <text>] [--importance important|trivial] [--tags a,b]
-cocurdex memory list [--partition me|agent:<persona-id>] [--since <date>] [--limit <n>]
-cocurdex memory update <id> [--title <title>] [--content <text> | --file <path>] [--tags a,b] [--importance important|trivial]
-cocurdex memory forget <id>
-cocurdex memory restore <full-id>
-cocurdex memory history [<id>] [--limit <n>]
-cocurdex memory export <file>
-cocurdex memory import <file>
-cocurdex memory save-session <session-id> [--force] [--importance important|trivial]
-cocurdex memory sync on | off
-cocurdex memory cloud register|signin --user <name>
-cocurdex memory cloud signout | keys
-cocurdex memory policy
+windilo memory status [--refresh]
+windilo memory on | off
+windilo memory install [--force]
+windilo memory doctor [--remote] [--check-update]
+windilo memory recall <query> [--limit <n>] [--project <name>]
+windilo memory show <id>
+windilo memory remember --title <title> [--content <text> | --file <path> | <text>] [--importance important|trivial] [--tags a,b]
+windilo memory list [--partition me|agent:<persona-id>] [--since <date>] [--limit <n>]
+windilo memory update <id> [--title <title>] [--content <text> | --file <path>] [--tags a,b] [--importance important|trivial]
+windilo memory forget <id>
+windilo memory restore <full-id>
+windilo memory history [<id>] [--limit <n>]
+windilo memory export <file>
+windilo memory import <file>
+windilo memory save-session <session-id> [--force] [--importance important|trivial]
+windilo memory sync on | off
+windilo memory cloud register|signin --user <name>
+windilo memory cloud signout | keys
+windilo memory policy
 ```
 
 `cloud register` and `cloud signin` read the password from a hidden prompt (and the recovery key on sign-in). When stdin is not a terminal, they read those secrets from the pipe instead. `cloud keys` prints the recovery key. `memory policy` prints the rules the memory tools follow.

@@ -6,14 +6,14 @@ import {
   resolveAndroidApkUrls,
 } from "./github-apk";
 
-const arm64 = "Cocurdex-android-arm64-v8a.apk";
-const armv7 = "Cocurdex-android-armeabi-v7a.apk";
+const arm64 = "Windilo-android-arm64-v8a.apk";
+const armv7 = "Windilo-android-armeabi-v7a.apk";
 const names = [arm64, armv7];
 
 function asset(name: string, tag: string) {
   return {
     name,
-    browser_download_url: `https://github.com/softmeta/cocurdex/releases/download/${tag}/${name}`,
+    browser_download_url: `https://github.com/softmeta/windilo/releases/download/${tag}/${name}`,
   };
 }
 
@@ -28,13 +28,13 @@ describe("isDirectReleaseAssetUrl", () => {
   it("accepts a tagged download URL and rejects /releases/latest", () => {
     expect(
       isDirectReleaseAssetUrl(
-        "https://github.com/softmeta/cocurdex/releases/download/v0.1.103-beta.11/Cocurdex-android-arm64-v8a.apk",
+        "https://github.com/softmeta/windilo/releases/download/v0.1.103-beta.11/Windilo-android-arm64-v8a.apk",
         arm64,
       ),
     ).toBe(true);
     expect(
       isDirectReleaseAssetUrl(
-        "https://github.com/softmeta/cocurdex/releases/latest/download/Cocurdex-android-arm64-v8a.apk",
+        "https://github.com/softmeta/windilo/releases/latest/download/Windilo-android-arm64-v8a.apk",
         arm64,
       ),
     ).toBe(false);
@@ -52,9 +52,9 @@ describe("findReleaseAssetUrls", () => {
     );
     expect(urls).toEqual({
       [arm64]:
-        "https://github.com/softmeta/cocurdex/releases/download/v0.1.103-beta.11/Cocurdex-android-arm64-v8a.apk",
+        "https://github.com/softmeta/windilo/releases/download/v0.1.103-beta.11/Windilo-android-arm64-v8a.apk",
       [armv7]:
-        "https://github.com/softmeta/cocurdex/releases/download/v0.1.103-beta.11/Cocurdex-android-armeabi-v7a.apk",
+        "https://github.com/softmeta/windilo/releases/download/v0.1.103-beta.11/Windilo-android-armeabi-v7a.apk",
     });
   });
 
@@ -79,11 +79,11 @@ describe("findReleaseAssetUrls", () => {
           assets: [
             {
               name: arm64,
-              browser_download_url: `https://github.com/softmeta/cocurdex/releases/latest/download/${arm64}`,
+              browser_download_url: `https://github.com/softmeta/windilo/releases/latest/download/${arm64}`,
             },
             {
               name: armv7,
-              browser_download_url: `https://github.com/softmeta/cocurdex/releases/latest/download/${armv7}`,
+              browser_download_url: `https://github.com/softmeta/windilo/releases/latest/download/${armv7}`,
             },
           ],
         },

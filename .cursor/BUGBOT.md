@@ -5,13 +5,13 @@ Who must approve: [REVIEW-POLICY.md](../docs/REVIEW-POLICY.md).
 
 This is a docs and marketing site. The failure mode that matters is **it lies**:
 a command, flag, setting name, or UI behavior that does not match the product
-in [softmeta/cocurdex](https://github.com/softmeta/cocurdex).
+in [softmeta/windilo](https://github.com/softmeta/windilo).
 
 ## Flag these
 
 - **Important.** A user-facing claim with no file and line. Cite the line in
   this diff. When the claim is about product behavior, also cite a file and
-  line in `softmeta/cocurdex`. If you cannot find that line, say the claim is
+  line in `softmeta/windilo`. If you cannot find that line, say the claim is
   unverified. Never invent a citation from a name.
 - **Important.** English and zh-CN copies that disagree on facts (commands,
   flags, settings, UI, or where a link goes). Wording that is only translation

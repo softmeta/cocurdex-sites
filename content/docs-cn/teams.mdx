@@ -1,9 +1,9 @@
 ---
 title: 团队与编排
-description: Agent 团队、会话间消息和脚本编排——Cocurdex 中的 Agent 如何在你的掌控下协调其他 Agent。
+description: Agent 团队、会话间消息和脚本编排——Windilo 中的 Agent 如何在你的掌控下协调其他 Agent。
 ---
 
-一个会话就是一个 Agent 的一段对话。当任务宽到值得拆分时，Cocurdex 为 Agent 提供三种由 daemon 托管的方式来协调其他 Agent：
+一个会话就是一个 Agent 的一段对话。当任务宽到值得拆分时，Windilo 为 Agent 提供三种由 daemon 托管的方式来协调其他 Agent：
 
 | 原语 | 形态 | 适用场景 |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ description: Agent 团队、会话间消息和脚本编排——Cocurdex 中的 
 | [会话间消息](#会话间消息) | 任意主会话可以给另一个会话发消息 | 在你已开着的会话之间交接 |
 | [脚本编排](#脚本编排) | 一段沙箱中的 JavaScript，把工作分发给子 Agent | 大量同构单元：按文件、按模块、按 Issue |
 
-这些能力以 **Cocurdex Agent 工具**（daemon 为每个会话挂载的本地 MCP 服务）的形式提供给 Agent，也可以通过桌面 UI 和 [CLI](/zh-cn/docs/cli/) 使用。状态是持久化的：运行、团队和任务在应用重启后依然保留。
+这些能力以 **Windilo Agent 工具**（daemon 为每个会话挂载的本地 MCP 服务）的形式提供给 Agent，也可以通过桌面 UI 和 [CLI](/zh-cn/docs/cli/) 使用。状态是持久化的：运行、团队和任务在应用重启后依然保留。
 
 <Callout title="工具可用范围">
 只有**主会话**可以派生团队或提出脚本编排。队友可以使用共享任务清单和消息工具。脚本编排启动的子 Agent 不获得任何协调工具。
@@ -44,34 +44,34 @@ description: Agent 团队、会话间消息和脚本编排——Cocurdex 中的 
 在 **设置 → 团队** 中定义可复用的团队：为每个队友命名、选择已保存的角色、写好固定提示词。主会话 Agent 可以一次性派生整个模板，你也可以在 CLI 中执行。
 
 ```bash
-cocurdex team templates
-cocurdex team spawn-template --lead <session-id> --template <template-id> [--prompt "<给团队的任务>"]
+windilo team templates
+windilo team spawn-template --lead <session-id> --template <template-id> [--prompt "<给团队的任务>"]
 ```
 
 ### 通过 CLI
 
 ```bash
-cocurdex team get --lead <session-id>
-cocurdex team create --lead <session-id> --template <template-id>
-cocurdex team spawn --lead <session-id> --name reviewer --prompt "审阅 auth 相关改动" \
+windilo team get --lead <session-id>
+windilo team create --lead <session-id> --template <template-id>
+windilo team spawn --lead <session-id> --name reviewer --prompt "审阅 auth 相关改动" \
   [--role <role-id>] [--agent codex] [--worktree]
-cocurdex team roles
-cocurdex team stop-member --team <team-id> --session <session-id>
-cocurdex team stop --team <team-id>
+windilo team roles
+windilo team stop-member --team <team-id> --session <session-id>
+windilo team stop --team <team-id>
 ```
 
 队友名是小写 slug（`a-z`、`0-9`、`-`）。桌面端会在主会话中显示团队：每个成员的状态（启动中、运行中、空闲、错误、已停止）、队友需要输入时的回复框，以及**全部停止**。
 
-可选的 [`/cocurdex-team`](/zh-cn/docs/skills/) skill 会教主会话 Agent 判断何时真的需要团队、如何给队友下达简报、如何合并它们的报告。
+可选的 [`/windilo-team`](/zh-cn/docs/skills/) skill 会教主会话 Agent 判断何时真的需要团队、如何给队友下达简报、如何合并它们的报告。
 
 ## 会话间消息
 
 主会话之间可以通过会话 id 互发消息。接收方空闲时，消息作为新一轮开始；否则排在当前一轮之后。
 
 ```bash
-cocurdex session peers <session-id>
-cocurdex session send-peer <from-session-id> <to-session-id> "API 契约已合并，rebase 后继续"
-cocurdex session peer-inbound <session-id> deliver|refuse
+windilo session peers <session-id>
+windilo session send-peer <from-session-id> <to-session-id> "API 契约已合并，rebase 后继续"
+windilo session peer-inbound <session-id> deliver|refuse
 ```
 
 | 保护机制 | 行为 |
@@ -121,11 +121,11 @@ return reports;
 运行状态依次为 `draft`（等待批准）→ `running` → `completed`、`failed`、`cancelled` 或 `interrupted`。桌面端的**脚本运行**面板会显示每个子 Agent 的状态，并提供取消操作。
 
 ```bash
-cocurdex script-run list [--session <session-id>] [--workspace <workspace-id>]
-cocurdex script-run get --run <run-id>
-cocurdex script-run create --session <session-id> --name <kebab-name> --file script.js
-cocurdex script-run start --run <run-id> [--max-agents <n>]
-cocurdex script-run cancel --run <run-id>
+windilo script-run list [--session <session-id>] [--workspace <workspace-id>]
+windilo script-run get --run <run-id>
+windilo script-run create --session <session-id> --name <kebab-name> --file script.js
+windilo script-run start --run <run-id> [--max-agents <n>]
+windilo script-run cancel --run <run-id>
 ```
 
 ## 如何选择

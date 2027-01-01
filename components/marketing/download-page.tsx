@@ -6,9 +6,9 @@ import { DownloadBuilds } from "./download-builds";
 import { SiteShell, secondaryButton } from "./shell";
 
 const headlessUnixInstall =
-  "curl -fsSL https://github.com/softmeta/cocurdex/releases/latest/download/install.sh | sh";
+  "curl -fsSL https://github.com/softmeta/windilo/releases/latest/download/install.sh | sh";
 const headlessWindowsInstall =
-  "irm https://github.com/softmeta/cocurdex/releases/latest/download/install.ps1 | iex";
+  "irm https://github.com/softmeta/windilo/releases/latest/download/install.ps1 | iex";
 
 export function DownloadPage({ locale }: { locale: SiteLocale }) {
   const t = getMarketingDict(locale);
@@ -125,12 +125,12 @@ export function DownloadPage({ locale }: { locale: SiteLocale }) {
                 {site.github}
               </div>
               <div>
-                <span className="text-fd-primary">$</span> cd cocurdex && pnpm
+                <span className="text-fd-primary">$</span> cd windilo && pnpm
                 install
               </div>
               <div>
                 <span className="text-fd-primary">$</span> pnpm --filter
-                @cocurdex/desktop dev
+                @windilo/desktop dev
               </div>
             </pre>
           </div>

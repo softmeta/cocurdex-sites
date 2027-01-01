@@ -1,40 +1,40 @@
 ---
 title: CLI
-description: cocurdex CLI 参考——headless daemon 安装、打开桌面应用，管理笔记、事项、记忆、助理、委派工作、应用、例行任务、演示文稿、会话、团队、脚本编排、设备、provider、MCP 与 skills。
+description: windilo CLI 参考——headless daemon 安装、打开桌面应用，管理笔记、事项、记忆、助理、委派工作、应用、例行任务、演示文稿、会话、团队、脚本编排、设备、provider、MCP 与 skills。
 ---
 
-**`cocurdex` CLI** 是应用私有产品数据和 daemon 操作受支持的命令行边界。外部工具和 Agent 应该使用 CLI,而不是读取私有数据库文件。
+**`windilo` CLI** 是应用私有产品数据和 daemon 操作受支持的命令行边界。外部工具和 Agent 应该使用 CLI,而不是读取私有数据库文件。
 
-大多数数据和会话命令需要 **daemon**。打开桌面应用会启动它。随桌面应用打包的 CLI，以及 [headless 安装](#headless-安装)里的 CLI，会在没有 daemon 监听时自己启动 daemon，因此桌面窗口关掉后、或者根本没有桌面应用时，命令仍然可用。不是 headless 安装、又启动不了 daemon 的开发用 CLI，仍会让你打开桌面应用，原文是 `Cocurdex is not running. Open the Cocurdex desktop app, then retry.`
+大多数数据和会话命令需要 **daemon**。打开桌面应用会启动它。随桌面应用打包的 CLI，以及 [headless 安装](#headless-安装)里的 CLI，会在没有 daemon 监听时自己启动 daemon，因此桌面窗口关掉后、或者根本没有桌面应用时，命令仍然可用。不是 headless 安装、又启动不了 daemon 的开发用 CLI，仍会让你打开桌面应用，原文是 `Windilo is not running. Open the Windilo desktop app, then retry.`
 
 **后台常驻**（**设置 → 常规 → Daemon**）默认关闭。在桌面应用里打开后，退出时 daemon 继续为 CLI 和已配对设备服务，并在登录时启动。关闭后，退出桌面应用会停掉它自己管理的 daemon。Headless 安装使用同一条命令。它登记什么、状态行怎么写，见 [Daemon 与工作区](#daemon-与工作区)。
 
 ## 安装
 
-当 CLI 随桌面应用打包时，从 **设置 → 常规 → Shell 命令** 安装启动器，让 `cocurdex` 出现在 `PATH` 上。
+当 CLI 随桌面应用打包时，从 **设置 → 常规 → Shell 命令** 安装启动器，让 `windilo` 出现在 `PATH` 上。
 
 ```bash
-cocurdex --version
-cocurdex --help
+windilo --version
+windilo --help
 ```
 
 在 monorepo 开发中，使用 workspace 里的 CLI 包(`apps/cli`)。
 
 ### Headless 安装
 
-Headless 安装是 CLI 和 daemon，跑在安装包自带的 Node 运行时上，没有桌面应用。在 Windows 上，后台 daemon 不会弹出控制台窗口。安装包里带有本地网页客户端，daemon 起来之后 `cocurdex web` 就能用。安装步骤、目录和环境变量见[快速上手](/zh-cn/docs/getting-started/#headless-安装)。命令是：
+Headless 安装是 CLI 和 daemon，跑在安装包自带的 Node 运行时上，没有桌面应用。在 Windows 上，后台 daemon 不会弹出控制台窗口。安装包里带有本地网页客户端，daemon 起来之后 `windilo web` 就能用。安装步骤、目录和环境变量见[快速上手](/zh-cn/docs/getting-started/#headless-安装)。命令是：
 
 ```bash
 # macOS 或 Linux
-curl -fsSL https://github.com/softmeta/cocurdex/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/softmeta/windilo/releases/latest/download/install.sh | sh
 ```
 
 ```powershell
 # Windows PowerShell
-irm https://github.com/softmeta/cocurdex/releases/latest/download/install.ps1 | iex
+irm https://github.com/softmeta/windilo/releases/latest/download/install.ps1 | iex
 ```
 
-安装包有 `darwin-arm64`、`darwin-x64`、`linux-x64`、`linux-arm64` 和 `win32-x64`。Linux arm64 只有这份安装包；桌面应用没有 Linux arm64 构建。新安装完成后，运行 `cocurdex daemon background on`。macOS 和 Linux 的脚本说这样可以让 daemon 跨重启保持运行。Windows 的脚本说这样会在你登录时启动 daemon。
+安装包有 `darwin-arm64`、`darwin-x64`、`linux-x64`、`linux-arm64` 和 `win32-x64`。Linux arm64 只有这份安装包；桌面应用没有 Linux arm64 构建。新安装完成后，运行 `windilo daemon background on`。macOS 和 Linux 的脚本说这样可以让 daemon 跨重启保持运行。Windows 的脚本说这样会在你登录时启动 daemon。
 
 这份安装里的 CLI 会在没有进程监听时自己启动 daemon，和随桌面应用打包的 CLI 一样。
 
@@ -44,23 +44,23 @@ Provider 凭据：
 - Headless 的 Linux 安装把它们放在[数据目录](/zh-cn/docs/concepts/workspaces-and-data/#数据目录)里一份仅所有者可读写（`0600`）的 `credentials.json` 中。服务器上常常没有可用的系统钥匙串。
 - Headless 的 macOS 和 Windows 使用系统钥匙串，只有钥匙串不可用时才用那份文件。
 
-`cocurdex daemon health` 会报告当前用的是哪一种。见[诊断](#诊断)。
+`windilo daemon health` 会报告当前用的是哪一种。见[诊断](#诊断)。
 
 ### 找到桌面二进制
 
-打开流程需要 Cocurdex / Electron 二进制。解析顺序包括：
+打开流程需要 Windilo / Electron 二进制。解析顺序包括：
 
-1. `COCURDEX_ELECTRON` 环境变量
+1. `WINDILO_ELECTRON` 环境变量
 2. 正运行在 Electron / 打包应用内
 3. monorepo 下开发用的 `node_modules/electron`
-4. 常见 macOS 安装路径(`/Applications/Cocurdex.app/...`)
+4. 常见 macOS 安装路径(`/Applications/Windilo.app/...`)
 
-解析失败时，先打开一次桌面应用并安装 CLI 启动器，或设置 `COCURDEX_ELECTRON`。
+解析失败时，先打开一次桌面应用并安装 CLI 启动器，或设置 `WINDILO_ELECTRON`。
 
 平台说明：
 
 - **Linux AppImage**——启动器运行一份稳定的 CLI 副本，AppImage 挂载点消失后依然可用。
-- **Windows**——启动器是用户 `PATH` 上的一个 shim;卸载 Cocurdex 时会一并移除 shim 及其 `PATH` 条目。
+- **Windows**——启动器是用户 `PATH` 上的一个 shim;卸载 Windilo 时会一并移除 shim 及其 `PATH` 条目。
 
 ## 全局 flags
 
@@ -72,20 +72,20 @@ Provider 凭据：
 
 ## 帮助
 
-`cocurdex --help`、`cocurdex -h`，以及不带命令的 `cocurdex help`，都会打印一份按类别排列的总览。开头是 CLI 版本，然后是这些用法：
+`windilo --help`、`windilo -h`，以及不带命令的 `windilo help`，都会打印一份按类别排列的总览。开头是 CLI 版本，然后是这些用法：
 
 | 用法 | 含义 |
 | --- | --- |
-| `cocurdex [path]` | 在桌面应用中打开一个文件夹（如同 `code .`） |
-| `cocurdex <command> <action>` | 运行一条命令 |
-| `cocurdex <command> --help` | 显示该命令的操作和 flags |
-| `cocurdex help --all` | 显示每条命令的用法 |
+| `windilo [path]` | 在桌面应用中打开一个文件夹（如同 `code .`） |
+| `windilo <command> <action>` | 运行一条命令 |
+| `windilo <command> --help` | 显示该命令的操作和 flags |
+| `windilo help --all` | 显示每条命令的用法 |
 
 命令归在 **Knowledge**、**Sessions and agents**、**Setup** 和 **App and host** 下面。每个命令有一行摘要。总览里还会列出 `--json`、`-h, --help` 和 `-v, --version`。
 
-`cocurdex <command> --help` 和 `cocurdex help <command>` 打印该命令的操作和 flags，并按终端宽度换行。页首一行是 `Usage: cocurdex <command> <action> [options]`。
+`windilo <command> --help` 和 `windilo help <command>` 打印该命令的操作和 flags，并按终端宽度换行。页首一行是 `Usage: windilo <command> <action> [options]`。
 
-`cocurdex help --all` 打印完整参考：按总览里的顺序，依次列出每个命令的那一页。
+`windilo help --all` 打印完整参考：按总览里的顺序，依次列出每个命令的那一页。
 
 未知的命令名会先打印 `Unknown command: <name>`，再打印这份总览。
 
@@ -94,23 +94,23 @@ Provider 凭据：
 VS Code 风格的文件夹打开：
 
 ```bash
-cocurdex                 # 打开应用
-cocurdex .               # 把当前目录作为工作区打开
-cocurdex open            # 打开应用
-cocurdex open /path/to/project
+windilo                 # 打开应用
+windilo .               # 把当前目录作为工作区打开
+windilo open            # 打开应用
+windilo open /path/to/project
 ```
 
 ## 笔记
 
 ```bash
-cocurdex note list [--json]
-cocurdex note show <id> [--json]
-cocurdex note create --title <title> [--body <markdown>] [--parent <id>] [--workspace <id>] [--folder] [--json]
-cocurdex note update <id> [--title <title>] [--body <markdown>] [--json]
-cocurdex note move <id> --parent <note-id> | --root [--json]
-cocurdex note delete <id> [--json]
-cocurdex note backlinks <id> [--json]
-cocurdex note tags [note-id] [--json]
+windilo note list [--json]
+windilo note show <id> [--json]
+windilo note create --title <title> [--body <markdown>] [--parent <id>] [--workspace <id>] [--folder] [--json]
+windilo note update <id> [--title <title>] [--body <markdown>] [--json]
+windilo note move <id> --parent <note-id> | --root [--json]
+windilo note delete <id> [--json]
+windilo note backlinks <id> [--json]
+windilo note tags [note-id] [--json]
 ```
 
 | Flag | 含义 |
@@ -129,19 +129,19 @@ cocurdex note tags [note-id] [--json]
 默认视图 id 是 `project`,除非传入 `--view`。
 
 ```bash
-cocurdex issue list [--status <column>] [--label <name>] [--parent <id>] [--open] [--view <id>] [--json]
-cocurdex issue show <id> [--detail] [--view <id>] [--json]
-cocurdex issue create --title <title> [--status <column>] [--priority <id>] [--body <markdown>|--body-file <path>] [--workspace <id>] [--parent <id>] [--labels <ids>] [--view <id>] [--json]
-cocurdex issue update <id> [--title <title>] [--body <markdown>|--body-file <path>] [--status <column>] [--priority <id>] [--workspace <id>|none] [--parent <id>|none] [--labels <ids>] [--view <id>] [--json]
-cocurdex issue move <id> <column> [--view <id>] [--json]
-cocurdex issue comment <id> --body <markdown>|--body-file <path> [--json]
-cocurdex issue relate <id> blocks|related|duplicate <id> [--json]
-cocurdex issue unrelate <id> blocks|related|duplicate <id> [--json]
-cocurdex issue labels [--json]
-cocurdex issue label create --name <name> [--color <color>] [--json]
-cocurdex issue label delete <id|name> [--json]
-cocurdex issue delete <id> [--view <id>] [--json]
-cocurdex issue views [--json]
+windilo issue list [--status <column>] [--label <name>] [--parent <id>] [--open] [--view <id>] [--json]
+windilo issue show <id> [--detail] [--view <id>] [--json]
+windilo issue create --title <title> [--status <column>] [--priority <id>] [--body <markdown>|--body-file <path>] [--workspace <id>] [--parent <id>] [--labels <ids>] [--view <id>] [--json]
+windilo issue update <id> [--title <title>] [--body <markdown>|--body-file <path>] [--status <column>] [--priority <id>] [--workspace <id>|none] [--parent <id>|none] [--labels <ids>] [--view <id>] [--json]
+windilo issue move <id> <column> [--view <id>] [--json]
+windilo issue comment <id> --body <markdown>|--body-file <path> [--json]
+windilo issue relate <id> blocks|related|duplicate <id> [--json]
+windilo issue unrelate <id> blocks|related|duplicate <id> [--json]
+windilo issue labels [--json]
+windilo issue label create --name <name> [--color <color>] [--json]
+windilo issue label delete <id|name> [--json]
+windilo issue delete <id> [--view <id>] [--json]
+windilo issue views [--json]
 ```
 
 默认**状态**：`backlog`（Backlog）、`todo`（Todo）、`doing`（In Progress）、`review`（In Review）、`done`（Done）、`canceled`（Canceled）。每个状态有一个类别：`backlog`、`unstarted`、`started`、`completed` 或 `canceled`。
@@ -150,14 +150,14 @@ cocurdex issue views [--json]
 状态、标签和已保存的视图：
 
 ```bash
-cocurdex issue statuses [--json]
-cocurdex issue status create --name <name> --category backlog|unstarted|started|completed|canceled [--color <color>]
-cocurdex issue status update <id|name> [--name <name>] [--category <category>] [--color <color>]
-cocurdex issue status move <id|name> --position <n>
-cocurdex issue status delete <id|name>
-cocurdex issue label update <id|name> [--name <name>] [--color <color>]
-cocurdex issue view update <id> [--title <title>] [--group-by status|priority|label|workspace|parent] [--layout board|list] [--show-empty true|false] [--properties <a,b>]
-cocurdex issue move <id> <column> [--from <column>]
+windilo issue statuses [--json]
+windilo issue status create --name <name> --category backlog|unstarted|started|completed|canceled [--color <color>]
+windilo issue status update <id|name> [--name <name>] [--category <category>] [--color <color>]
+windilo issue status move <id|name> --position <n>
+windilo issue status delete <id|name>
+windilo issue label update <id|name> [--name <name>] [--color <color>]
+windilo issue view update <id> [--title <title>] [--group-by status|priority|label|workspace|parent] [--layout board|list] [--show-empty true|false] [--properties <a,b>]
+windilo issue move <id> <column> [--from <column>]
 ```
 
 `create`、`update` 和 `comment` 的正文与笔记相同：`--body -` 从 stdin 读取，`--body-file <path>` 从文件读取。未知参数会被拒绝，事项保持不变。错误是 `Unknown flag --<name> for "issue <action>". Accepted flags: ...`。
@@ -167,27 +167,27 @@ cocurdex issue move <id> <column> [--from <column>]
 示例：
 
 ```bash
-cocurdex issue create --title "Fix download page" --status backlog --priority high
-cocurdex issue move <id> doing
-cocurdex issue list --status doing
+windilo issue create --title "Fix download page" --status backlog --priority high
+windilo issue move <id> doing
+windilo issue list --status doing
 ```
 
 ## 演示文稿
 
-演示文稿是应用私有记录：用 Markdown 写入，得到 16:9 的幻灯片，并检查溢出、空白页和未知槽位。版式、主题、放映和 `/cocurdex-deck` skill 见[演示文稿](/zh-cn/docs/decks/)。
+演示文稿是应用私有记录：用 Markdown 写入，得到 16:9 的幻灯片，并检查溢出、空白页和未知槽位。版式、主题、放映和 `/windilo-deck` skill 见[演示文稿](/zh-cn/docs/decks/)。
 
 ```bash
-cocurdex deck list [--json]
-cocurdex deck show <id> [--json]
-cocurdex deck create [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--workspace <id>] [--json]
-cocurdex deck update <id> [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--expected-revision <n>] [--json]
-cocurdex deck edit <id> --ops-file <path|-> [--expected-revision <n>] [--json]
-cocurdex deck image <id> --slide <slideId> --file <path.png|path.jpg> [--alt <text>] [--replace <elementId>] [--expected-revision <n>] [--json]
-cocurdex deck check <id> [--json]
-cocurdex deck export <id> --output <path.pptx|path.pdf> [--format pptx|pdf] [--json]
-cocurdex deck import <file.pptx> [--title <title>] [--workspace <id>] [--json]
-cocurdex deck read <file.pptx> [--json]
-cocurdex deck delete <id> [--json]
+windilo deck list [--json]
+windilo deck show <id> [--json]
+windilo deck create [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--workspace <id>] [--json]
+windilo deck update <id> [--title <title>] [--markdown-file <path|-> | --content-file <path|->] [--expected-revision <n>] [--json]
+windilo deck edit <id> --ops-file <path|-> [--expected-revision <n>] [--json]
+windilo deck image <id> --slide <slideId> --file <path.png|path.jpg> [--alt <text>] [--replace <elementId>] [--expected-revision <n>] [--json]
+windilo deck check <id> [--json]
+windilo deck export <id> --output <path.pptx|path.pdf> [--format pptx|pdf] [--json]
+windilo deck import <file.pptx> [--title <title>] [--workspace <id>] [--json]
+windilo deck read <file.pptx> [--json]
+windilo deck delete <id> [--json]
 ```
 
 | Flag | 含义 |
@@ -204,39 +204,39 @@ cocurdex deck delete <id> [--json]
 ## 链接与图片
 
 ```bash
-cocurdex link list <ref> [--json]
-cocurdex link add <ref> <ref> [--json]
-cocurdex link remove <ref> <ref> [--json]
-cocurdex image import <path.png|jpg|gif|webp> [--name <alt text>] [--json]
-cocurdex image locate <cocurdex://image/...> [--json]
+windilo link list <ref> [--json]
+windilo link add <ref> <ref> [--json]
+windilo link remove <ref> <ref> [--json]
+windilo image import <path.png|jpg|gif|webp> [--name <alt text>] [--json]
+windilo image locate <windilo://image/...> [--json]
 ```
 
-ref 是 `<kind>:<id>` 或 `cocurdex://<kind>/<id>`，kind 为 `session`、`note`、`issue` 或 `deck`。事项也可以用标识符（`issue:ACME-12`）。`image import` 打印可放进笔记或事项正文的 Markdown。见[笔记与 Issue](/zh-cn/docs/notes-and-issues/)。
+ref 是 `<kind>:<id>` 或 `windilo://<kind>/<id>`，kind 为 `session`、`note`、`issue` 或 `deck`。事项也可以用标识符（`issue:ACME-12`）。`image import` 打印可放进笔记或事项正文的 Markdown。见[笔记与 Issue](/zh-cn/docs/notes-and-issues/)。
 
 ## 记忆
 
 长期记忆、召回，以及可选的 rsrs 同步。完整说明见[记忆](/zh-cn/docs/memory/)。
 
 ```bash
-cocurdex memory status [--refresh] [--json]
-cocurdex memory on | off [--json]
-cocurdex memory install [--force] [--json]
-cocurdex memory doctor [--remote] [--check-update] [--json]
-cocurdex memory recall <query> [--limit <n>] [--project <name>] [--json]
-cocurdex memory show <id> [--json]
-cocurdex memory remember --title <title> [--content <text> | --file <path> | <text>] [--importance important|trivial] [--parent <id>] [--tags a,b] [--force] [--json]
-cocurdex memory list [--partition me|agent:<persona-id>] [--since <date>] [--limit <n>] [--json]
-cocurdex memory update <id> [--title <title>] [--content <text> | --file <path>] [--tags a,b] [--importance important|trivial] [--json]
-cocurdex memory forget <id> [--json]
-cocurdex memory restore <full-id> [--json]
-cocurdex memory history [<id>] [--limit <n>] [--json]
-cocurdex memory export <file> [--json]
-cocurdex memory import <file> [--json]
-cocurdex memory save-session <session-id> [--force] [--importance important|trivial] [--json]
-cocurdex memory sync on | off [--json]
-cocurdex memory cloud register|signin --user <name> [--json]
-cocurdex memory cloud signout | keys [--json]
-cocurdex memory policy
+windilo memory status [--refresh] [--json]
+windilo memory on | off [--json]
+windilo memory install [--force] [--json]
+windilo memory doctor [--remote] [--check-update] [--json]
+windilo memory recall <query> [--limit <n>] [--project <name>] [--json]
+windilo memory show <id> [--json]
+windilo memory remember --title <title> [--content <text> | --file <path> | <text>] [--importance important|trivial] [--parent <id>] [--tags a,b] [--force] [--json]
+windilo memory list [--partition me|agent:<persona-id>] [--since <date>] [--limit <n>] [--json]
+windilo memory update <id> [--title <title>] [--content <text> | --file <path>] [--tags a,b] [--importance important|trivial] [--json]
+windilo memory forget <id> [--json]
+windilo memory restore <full-id> [--json]
+windilo memory history [<id>] [--limit <n>] [--json]
+windilo memory export <file> [--json]
+windilo memory import <file> [--json]
+windilo memory save-session <session-id> [--force] [--importance important|trivial] [--json]
+windilo memory sync on | off [--json]
+windilo memory cloud register|signin --user <name> [--json]
+windilo memory cloud signout | keys [--json]
+windilo memory policy
 ```
 
 账号密钥从隐藏提示读取；进程不是终端时，从管道读入。登录先读密码，再读恢复密钥。
@@ -248,31 +248,31 @@ cocurdex memory policy
 个人助理、委派工作、应用、例行任务和收件箱。完整说明见[助理](/zh-cn/docs/assistants/)。`<persona>` 或 `<routine>` 可以是 id、唯一的 id 前缀或名称。
 
 ```bash
-cocurdex persona list [--json]
-cocurdex persona show <persona> [--json]
-cocurdex persona create --name <name> [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>] [--json]
-cocurdex persona update <persona> [--name <name>] [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>] [--pin|--unpin] [--mute|--unmute] [--json]
-cocurdex persona duplicate <persona> --name <name> [--json]
-cocurdex persona delete <persona>
-cocurdex persona send <persona> <message> [--wait] [--timeout <seconds>] [--json]
-cocurdex persona thread <persona> [--limit <n>] [--json]
-cocurdex persona work catalog [--host <paired computer>] [--json]
-cocurdex persona work list <persona> [--json]
-cocurdex persona work start <persona> --workspace <id|name> --prompt <text>|--prompt-file <path> [--title <title>] [--role <role>|--team <template>] [--worktree] [--host <paired computer>] [--issue <COC-12|id>] [--json]
-cocurdex persona work send <persona> <session-id> <message> [--json]
-cocurdex persona work stop <persona> <session-id> [--json]
-cocurdex routine list [--persona <persona>] [--json]
-cocurdex routine show <routine> [--json]
-cocurdex routine create --persona <persona> --name <name> (--prompt <text>|--prompt-file <path>) (--every <minutes>|--at <HH:MM> [--days <mon,wed|weekdays|weekends>]) [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent] [--json]
-cocurdex routine update <routine> [--name <name>] [--prompt <text>|--prompt-file <path>] [--every <minutes>|--at <HH:MM> [--days <days>]] [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent] [--json]
-cocurdex routine pause|resume <routine> [--json]
-cocurdex routine run <routine> [--wait] [--timeout <seconds>] [--json]
-cocurdex routine runs [<routine>] [--limit <n>] [--json]
-cocurdex routine delete <routine>
-cocurdex inbox [list] [--json]
-cocurdex inbox read <item-id> [--json]
-cocurdex inbox brief [--tz <zone>] [--json]
-cocurdex inbox brief post [--tz <zone>] [--locale en-US|zh-CN] [--json]
+windilo persona list [--json]
+windilo persona show <persona> [--json]
+windilo persona create --name <name> [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>] [--json]
+windilo persona update <persona> [--name <name>] [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>] [--pin|--unpin] [--mute|--unmute] [--json]
+windilo persona duplicate <persona> --name <name> [--json]
+windilo persona delete <persona>
+windilo persona send <persona> <message> [--wait] [--timeout <seconds>] [--json]
+windilo persona thread <persona> [--limit <n>] [--json]
+windilo persona work catalog [--host <paired computer>] [--json]
+windilo persona work list <persona> [--json]
+windilo persona work start <persona> --workspace <id|name> --prompt <text>|--prompt-file <path> [--title <title>] [--role <role>|--team <template>] [--worktree] [--host <paired computer>] [--issue <COC-12|id>] [--json]
+windilo persona work send <persona> <session-id> <message> [--json]
+windilo persona work stop <persona> <session-id> [--json]
+windilo routine list [--persona <persona>] [--json]
+windilo routine show <routine> [--json]
+windilo routine create --persona <persona> --name <name> (--prompt <text>|--prompt-file <path>) (--every <minutes>|--at <HH:MM> [--days <mon,wed|weekdays|weekends>]) [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent] [--json]
+windilo routine update <routine> [--name <name>] [--prompt <text>|--prompt-file <path>] [--every <minutes>|--at <HH:MM> [--days <days>]] [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent] [--json]
+windilo routine pause|resume <routine> [--json]
+windilo routine run <routine> [--wait] [--timeout <seconds>] [--json]
+windilo routine runs [<routine>] [--limit <n>] [--json]
+windilo routine delete <routine>
+windilo inbox [list] [--json]
+windilo inbox read <item-id> [--json]
+windilo inbox brief [--tz <zone>] [--json]
+windilo inbox brief post [--tz <zone>] [--locale en-US|zh-CN] [--json]
 ```
 
 个人助理始终跑在 Pi 上。`persona create` 和 `persona update` 没有 `--agent` 参数。`--provider` 和 `--model` 要一起给出。`persona create` 两个都省略时，会使用默认助理的模型（这个模型仍然可用时），否则用第一个兼容的模型。`persona send --wait` 打印回复（默认超时 600 秒）。`persona delete` 会删除那个助理，包括默认助理：列表里的下一个成为默认助理；一个都不剩时列表保持为空。`routine create` 需要 `--prompt` 或 `--prompt-file`，以及 `--every`（至少 5）或 `--at` 其中之一。`--access` 为 `read-and-draft`（默认）或 `full`。`--deliver` 为 `inbox`（默认；应用里是**仅失败时**）、`push` 或 `silent`。`inbox` 列出需要你处理的事项，也包括已完成的助理线程和例行任务结果。助理委派的工作在正常结束后不会单独出现；未读项是助理的回答。失败的委派会话仍作为失败出现，它的审批、提问和计划也仍会出现。你自己开始的工作和聊天会话不会出现在里面。`inbox read` 把该项的线程标为已访问。没有可报告的内容时，`inbox brief` 打印 `Nothing to brief today.` `inbox brief post` 把今日简报写入默认助理的主线程。`--locale` 为 `en-US` 或 `zh-CN`；省略则沿用上次发布所用的语言。没有新内容可发布时打印 `Nothing new to post.`
@@ -282,29 +282,29 @@ cocurdex inbox brief post [--tz <zone>] [--locale en-US|zh-CN] [--json]
 ## 搜索
 
 ```bash
-cocurdex search <query> [--kind note|issue] [--workspace <id>] [--json]
+windilo search <query> [--kind note|issue] [--workspace <id>] [--json]
 ```
 
 ## Skills
 
-产品 skills 以 `cocurdex-*` 命名空间隔离。安装是**手动**的（非自动）。
+产品 skills 以 `windilo-*` 命名空间隔离。安装是**手动**的（非自动）。
 
 ```bash
-cocurdex skills list [--json]
-cocurdex skills status --scope project|global [--root <path>] [--json]
-cocurdex skills install --scope project|global [--root <path>] [--json]
-cocurdex skills remove --scope project|global [--root <path>] [--json]
+windilo skills list [--json]
+windilo skills status --scope project|global [--root <path>] [--json]
+windilo skills install --scope project|global [--root <path>] [--json]
+windilo skills remove --scope project|global [--root <path>] [--json]
 ```
 
-`--root` 在 project 范围下默认为当前工作目录。`cocurdex skill` 也可作为别名。见 [Skills](/zh-cn/docs/skills/)。
+`--root` 在 project 范围下默认为当前工作目录。`windilo skill` 也可作为别名。见 [Skills](/zh-cn/docs/skills/)。
 
 ## Daemon 与工作区
 
 ```bash
-cocurdex daemon status
-cocurdex daemon stop [--json]
-cocurdex daemon background on|off|status [--json]
-cocurdex workspace list
+windilo daemon status
+windilo daemon stop [--json]
+windilo daemon background on|off|status [--json]
+windilo workspace list
 ```
 
 `daemon stop` 会停掉空闲的 daemon。它打印 `Stopped daemon <pid>`。加上 `--json` 时打印 `{ "status": "stopped", "pid": <pid> }`。如果没有在运行，它打印 `Daemon is not running`；加上 `--json` 时是 `{ "status": "notRunning" }`。如果还有工作在跑，命令会失败。提示里会给出 agent 回合、排队输入、搜索和进行中的请求数量，并让你等它空闲后再试：
@@ -317,14 +317,14 @@ Daemon is busy (<agent turns> agent turns, <queued inputs> queued inputs, <searc
 
 `daemon background` 在桌面应用里就是 **设置 → 常规 → Daemon → 后台常驻**。桌面应用的登录项没有变：macOS 用 LaunchAgent，Windows 用 Run 键，Linux 用 XDG autostart。Headless 的 Linux 安装改为登记一个 systemd 用户单元，并尝试开启 lingering，让用户服务可以在开机时启动。Headless 的 macOS 和 Windows 仍使用 LaunchAgent 和 Run 键。
 
-- `on` 让 daemon 在退出 Cocurdex 后继续运行，并登记这个登录项。
+- `on` 让 daemon 在退出 Windilo 后继续运行，并登记这个登录项。
 - `off` 移除它。之后退出桌面应用会停掉它自己管理的 daemon。
 - `status` 打印一行。更改成功后，`on` 和 `off` 也打印这一行：
-  - 后台模式关闭：退出 Cocurdex 时 daemon 停止
-  - 后台模式开启：退出 Cocurdex 后 daemon 继续运行，并在这台电脑开机时启动。原文是 `Background mode is on: the daemon keeps running after Cocurdex quits and starts when this computer boots`
-  - 后台模式开启：退出 Cocurdex 后 daemon 继续运行，并在你登录时启动。若要在重启后、尚未登录时就已经在跑，请为这个账号打开自动登录。原文是 `Background mode is on: the daemon keeps running after Cocurdex quits and starts when you sign in. To have it running after a restart without signing in, turn on automatic login for this account`
-  - 后台模式开启：退出 Cocurdex 后 daemon 继续运行，并在你登录时启动。若要在重启后、尚未登录时就已经在跑，运行 `sudo loginctl enable-linger <username>`。原文是 `` `Background mode is on: the daemon keeps running after Cocurdex quits and starts when you sign in. To have it running after a restart without signing in, run `sudo loginctl enable-linger <username>` ``
-  - 后台模式已开启，但登录项缺失；再运行 `cocurdex daemon background on` 可以补回
+  - 后台模式关闭：退出 Windilo 时 daemon 停止
+  - 后台模式开启：退出 Windilo 后 daemon 继续运行，并在这台电脑开机时启动。原文是 `Background mode is on: the daemon keeps running after Windilo quits and starts when this computer boots`
+  - 后台模式开启：退出 Windilo 后 daemon 继续运行，并在你登录时启动。若要在重启后、尚未登录时就已经在跑，请为这个账号打开自动登录。原文是 `Background mode is on: the daemon keeps running after Windilo quits and starts when you sign in. To have it running after a restart without signing in, turn on automatic login for this account`
+  - 后台模式开启：退出 Windilo 后 daemon 继续运行，并在你登录时启动。若要在重启后、尚未登录时就已经在跑，运行 `sudo loginctl enable-linger <username>`。原文是 `` `Background mode is on: the daemon keeps running after Windilo quits and starts when you sign in. To have it running after a restart without signing in, run `sudo loginctl enable-linger <username>` ``
+  - 后台模式已开启，但登录项缺失；再运行 `windilo daemon background on` 可以补回
   - 源码构建不可用。终端原文是 `Background mode is not available for this daemon (source build)`。此时 **设置 → 常规 → Daemon** 不显示这个开关，`on` 或 `off` 会失败，原文是 `Background mode is not available for this daemon`
 
 开机那一行在 `startsAt` 为 `boot` 时打印，也就是 lingering 已开启的 headless Linux 安装。其他情况下，状态都说 daemon 在你登录时启动。macOS 和 Windows 上的下一步是为这个账号打开自动登录。Linux 上是那条 `loginctl` 命令，用户名已经填好。桌面应用在 Linux 上仍使用 XDG autostart，所以它的 `startsAt` 保持 `login`，你看到的就是这行 `loginctl`。Headless 的 Linux 安装如果没能打开 lingering，看到的也是同一行。
@@ -338,31 +338,31 @@ Daemon is busy (<agent turns> agent turns, <queued inputs> queued inputs, <searc
 打印本地网页客户端 URL。daemon 必须在运行。随桌面应用打包的 CLI，以及 headless 安装，会在它没在跑时启动它。**后台常驻**让桌面应用的 daemon 在退出后继续提供服务：
 
 ```bash
-cocurdex web [--json]
+windilo web [--json]
 ```
 
 把另一台设备配对到主机 daemon。完整模型见[设备与本地网页](/zh-cn/docs/devices-and-web/)。
 
 ```bash
-cocurdex host status [--json]
-cocurdex host remote enable [--port <port>] [--keep-awake on|off] | disable [--json]
-cocurdex host pair --label <name> [--scopes read,interact,approvals] [--ttl <minutes>] [--json]
-cocurdex host pairings [--json]
-cocurdex host pairing cancel <pairing-id>
-cocurdex host devices [--json]
-cocurdex host approve <device-id> --code <safety code>
-cocurdex host revoke <device-id>
-cocurdex host scopes <device-id> --scopes <list>
-cocurdex host traffic [--reset] [--json]
-cocurdex host relay set [official|<url>] [--relay-only on|off] [--credential <file>]
-cocurdex host relay off
-cocurdex host push set <url> | off
-cocurdex host push status [--json]
-cocurdex host audit [--limit <n>] [--json]
-cocurdex host remotes list [--json]
-cocurdex host remotes pair <pairing link> [--label <name for this computer>] [--json]
-cocurdex host remotes workspaces <computer> [--json]
-cocurdex host remotes remove <computer>
+windilo host status [--json]
+windilo host remote enable [--port <port>] [--keep-awake on|off] | disable [--json]
+windilo host pair --label <name> [--scopes read,interact,approvals] [--ttl <minutes>] [--json]
+windilo host pairings [--json]
+windilo host pairing cancel <pairing-id>
+windilo host devices [--json]
+windilo host approve <device-id> --code <safety code>
+windilo host revoke <device-id>
+windilo host scopes <device-id> --scopes <list>
+windilo host traffic [--reset] [--json]
+windilo host relay set [official|<url>] [--relay-only on|off] [--credential <file>]
+windilo host relay off
+windilo host push set <url> | off
+windilo host push status [--json]
+windilo host audit [--limit <n>] [--json]
+windilo host remotes list [--json]
+windilo host remotes pair <pairing link> [--label <name for this computer>] [--json]
+windilo host remotes workspaces <computer> [--json]
+windilo host remotes remove <computer>
 ```
 
 `--scopes` 是逗号分隔的 `read`、`interact`、`execute`、`files.read`、`files.write`、`git.destructive`、`approvals`、`credentials`、`devices`。默认配对权限是 `read,interact,approvals`。`host.admin` 不能授出。`host approve` 输入正在等待的设备上显示的安全码。
@@ -374,32 +374,32 @@ cocurdex host remotes remove <computer>
 托管的 git 工作树为会话提供工作区仓库的隔离检出。
 
 ```bash
-cocurdex worktree list [--json]
-cocurdex worktree settings [--root <path>] [--fetch|--no-fetch] [--json]
-cocurdex worktree create --workspace <id|path> --branch <name> [--start-point <rev>] [--json]
-cocurdex worktree remove --workspace <id|path> --path <worktree-path> [--json]
+windilo worktree list [--json]
+windilo worktree settings [--root <path>] [--fetch|--no-fetch] [--json]
+windilo worktree create --workspace <id|path> --branch <name> [--start-point <rev>] [--json]
+windilo worktree remove --workspace <id|path> --path <worktree-path> [--json]
 ```
 
-不带 flags 的 `worktree settings` 打印当前设置；传 `--root` 和/或 `--fetch`/`--no-fetch` 则更新。`--root` 设置 Cocurdex 创建托管工作树的目录（置空则恢复默认位置）；`--fetch` 控制创建工作树之前是否先 fetch 仓库。
+不带 flags 的 `worktree settings` 打印当前设置；传 `--root` 和/或 `--fetch`/`--no-fetch` 则更新。`--root` 设置 Windilo 创建托管工作树的目录（置空则恢复默认位置）；`--fetch` 控制创建工作树之前是否先 fetch 仓库。
 
 ## 会话
 
 ```bash
-cocurdex session list
-cocurdex session create --workspace <id|path> [--agent <agent>] [--provider <provider> --model <model>] [--permission <mode>] [--role <role-id>] [--title <title>]
-cocurdex session runtime <session-id> [--json]
-cocurdex session configure <session-id> [--provider <id> --model <id>] [--effort <level|default>] [--thinking <level|off|default>] [--fast on|off|default] [--service-tier <tier|default>] [--opencode-agent <name|default>] [--opencode-variant <name|default>] [--json]
-cocurdex session tui [session-id]
-cocurdex session tui --workspace <id|path> [--agent <agent>] [--provider <provider> --model <model>] [--permission <mode>] [--title <title>]
-cocurdex session send <session-id> <prompt>
-cocurdex session tree <session-id> [--depth <n>] [--json]
-cocurdex session fork <session-id> [--through <message-id>] [--title <title>] [--json]
-cocurdex session switch-agent <session-id> <agent> [--json]
-cocurdex session handoffs <session-id> [--json]
-cocurdex session peers <session-id>
-cocurdex session send-peer <from-session-id> <to-session-id> <message>
-cocurdex session peer-inbound <session-id> deliver|refuse
-cocurdex session stop <session-id>
+windilo session list
+windilo session create --workspace <id|path> [--agent <agent>] [--provider <provider> --model <model>] [--permission <mode>] [--role <role-id>] [--title <title>]
+windilo session runtime <session-id> [--json]
+windilo session configure <session-id> [--provider <id> --model <id>] [--effort <level|default>] [--thinking <level|off|default>] [--fast on|off|default] [--service-tier <tier|default>] [--opencode-agent <name|default>] [--opencode-variant <name|default>] [--json]
+windilo session tui [session-id]
+windilo session tui --workspace <id|path> [--agent <agent>] [--provider <provider> --model <model>] [--permission <mode>] [--title <title>]
+windilo session send <session-id> <prompt>
+windilo session tree <session-id> [--depth <n>] [--json]
+windilo session fork <session-id> [--through <message-id>] [--title <title>] [--json]
+windilo session switch-agent <session-id> <agent> [--json]
+windilo session handoffs <session-id> [--json]
+windilo session peers <session-id>
+windilo session send-peer <from-session-id> <to-session-id> <message>
+windilo session peer-inbound <session-id> deliver|refuse
+windilo session stop <session-id>
 ```
 
 | Flag | 必填场景 | 含义 |
@@ -431,14 +431,14 @@ Agent id 与权限见 [Agent](/zh-cn/docs/agents/)。
 一个主会话及其队友。完整模型见 [Agent 团队](/zh-cn/docs/teams/#agent-团队)。
 
 ```bash
-cocurdex team get --lead <session-id> [--json]
-cocurdex team create --lead <session-id> --template <template-id>
-cocurdex team spawn --lead <session-id> --name <name> [--title <title>] --prompt <prompt> [--role <role-id>] [--agent <agent>] [--worktree]
-cocurdex team stop --team <team-id>
-cocurdex team stop-member --team <team-id> --session <session-id>
-cocurdex team roles [--json]
-cocurdex team templates [--json]
-cocurdex team spawn-template --lead <session-id> --template <template-id> [--prompt <prompt>]
+windilo team get --lead <session-id> [--json]
+windilo team create --lead <session-id> --template <template-id>
+windilo team spawn --lead <session-id> --name <name> [--title <title>] --prompt <prompt> [--role <role-id>] [--agent <agent>] [--worktree]
+windilo team stop --team <team-id>
+windilo team stop-member --team <team-id> --session <session-id>
+windilo team roles [--json]
+windilo team templates [--json]
+windilo team spawn-template --lead <session-id> --template <template-id> [--prompt <prompt>]
 ```
 
 | Flag | 含义 |
@@ -455,11 +455,11 @@ cocurdex team spawn-template --lead <session-id> --template <template-id> [--pro
 经批准后分发给子 Agent 的 JavaScript 扇出。完整模型见[脚本编排](/zh-cn/docs/teams/#脚本编排)。
 
 ```bash
-cocurdex script-run list [--session <requester-session-id>] [--workspace <workspace-id>] [--json]
-cocurdex script-run get --run <run-id> [--json]
-cocurdex script-run create --session <requester-session-id> --name <name> --file <script.js>
-cocurdex script-run start --run <run-id> [--max-agents <n>]
-cocurdex script-run cancel --run <run-id>
+windilo script-run list [--session <requester-session-id>] [--workspace <workspace-id>] [--json]
+windilo script-run get --run <run-id> [--json]
+windilo script-run create --session <requester-session-id> --name <name> --file <script.js>
+windilo script-run start --run <run-id> [--max-agents <n>]
+windilo script-run cancel --run <run-id>
 ```
 
 `create` 创建一个归属于发起会话的 `draft` 运行；`start` 批准并以给定的 Agent 上限（正整数）运行。结果会送回发起会话。
@@ -469,22 +469,22 @@ cocurdex script-run cancel --run <run-id>
 Provider 配置是内置 Pi Agent 的模型目录。Claude Agent、Codex、OpenCode 和 ACP Registry Agent 使用各自的目录。见 [Provider 与设置](/zh-cn/docs/providers-and-settings/#provider-与模型)。
 
 ```bash
-cocurdex provider list [--json]
-cocurdex provider templates [--json]
-cocurdex provider add <id> [--template <template-id>] [--name <name>] [--base-url <url>]
-cocurdex provider update <id> [--name <name>] [--base-url <url>] [--enable|--disable]
-cocurdex provider remove <id>
-cocurdex provider status <id> [--json]
-cocurdex provider login <id> [--method oauth|api_key] [--no-tui]
-cocurdex provider logout <id>
-cocurdex provider key set <id>        # 从 stdin(或隐藏输入提示)读取密钥
-cocurdex provider key clear <id>
-cocurdex provider models <id> [--refresh] [--json]
-cocurdex provider model add <id> <model-id> --api <api> [--name <name>]
-cocurdex provider model remove <id> <model-id>
-cocurdex provider default [--agent <agent>] [--provider <id> --model <model-id>] [--json]
-cocurdex provider import <file|->     # pi models.json 格式
-cocurdex provider export [--output <file>]
+windilo provider list [--json]
+windilo provider templates [--json]
+windilo provider add <id> [--template <template-id>] [--name <name>] [--base-url <url>]
+windilo provider update <id> [--name <name>] [--base-url <url>] [--enable|--disable]
+windilo provider remove <id>
+windilo provider status <id> [--json]
+windilo provider login <id> [--method oauth|api_key] [--no-tui]
+windilo provider logout <id>
+windilo provider key set <id>        # 从 stdin(或隐藏输入提示)读取密钥
+windilo provider key clear <id>
+windilo provider models <id> [--refresh] [--json]
+windilo provider model add <id> <model-id> --api <api> [--name <name>]
+windilo provider model remove <id> <model-id>
+windilo provider default [--agent <agent>] [--provider <id> --model <model-id>] [--json]
+windilo provider import <file|->     # pi models.json 格式
+windilo provider export [--output <file>]
 ```
 
 | 命令 | 说明 |
@@ -498,8 +498,8 @@ cocurdex provider export [--output <file>]
 | `model reset` | 丢掉这些修改，恢复目录里的值。在你重置之前，设置里该模型一行会标为**已修改** |
 
 ```bash
-cocurdex provider model set <id> <model-id> [--enable|--disable] [--api <api>] [--context <tokens>|none] [--output <tokens>|none] [--capabilities <a,b>] [--reasoning on|off]
-cocurdex provider model reset <id> <model-id>
+windilo provider model set <id> <model-id> [--enable|--disable] [--api <api>] [--context <tokens>|none] [--output <tokens>|none] [--capabilities <a,b>] [--reasoning on|off]
+windilo provider model reset <id> <model-id>
 ```
 
 ## Agent
@@ -507,50 +507,50 @@ cocurdex provider model reset <id> <model-id>
 ACP Registry Agent 的登录和更新。桌面入口是 [Agent CLI](/zh-cn/docs/providers-and-settings/#agent-cli)。
 
 ```bash
-cocurdex agent auth <agent> [--json]
-cocurdex agent login <agent> [--method <method-id>]
-cocurdex agent login cancel <agent>
-cocurdex agent logout <agent>
-cocurdex agent updates [--refresh] [--json]
-cocurdex agent update <agent> [--json]
+windilo agent auth <agent> [--json]
+windilo agent login <agent> [--method <method-id>]
+windilo agent login cancel <agent>
+windilo agent logout <agent>
+windilo agent updates [--refresh] [--json]
+windilo agent update <agent> [--json]
 ```
 
 `agent auth` 列出登录方式，星号标出正在使用的一种。`agent updates` 列出已安装、且有更新版本的 Registry Agent。`agent update` 安装那个版本。
 
 ## MCP 服务器
 
-Cocurdex 提供给 Agent 的服务器。桌面入口是 [MCP 服务器](/zh-cn/docs/providers-and-settings/#mcp-服务器)，位于**设置 → 连接**。
+Windilo 提供给 Agent 的服务器。桌面入口是 [MCP 服务器](/zh-cn/docs/providers-and-settings/#mcp-服务器)，位于**设置 → 连接**。
 
 ```bash
-cocurdex mcp list [--workspace <id|path>] [--json]
-cocurdex mcp show [<name>]
-cocurdex mcp add <name> [--env KEY=VALUE]... [--cwd <dir>] [--description <text>] [--disabled] [--agent <id>]... -- <command> [args...]
-cocurdex mcp add <name> --url <url> [--header KEY=VALUE]... [--bearer-token-env-var <NAME>] [--description <text>] [--disabled] [--agent <id>]...
-cocurdex mcp remove <name>
-cocurdex mcp enable|disable <name>
-cocurdex mcp agents <name> [<agent>...|--none] [--json]
-cocurdex mcp test <name> [--workspace <id|path>] [--json]
-cocurdex mcp login <name> [--workspace <id|path>]
-cocurdex mcp logout <name> [--workspace <id|path>]
-cocurdex mcp import <file|-> [--overwrite]
-cocurdex mcp import --from claude|claude-project|codex|codex-project|cursor|opencode|opencode-project|antigravity [--name <name>]... [--overwrite] [--workspace <id|path>]
+windilo mcp list [--workspace <id|path>] [--json]
+windilo mcp show [<name>]
+windilo mcp add <name> [--env KEY=VALUE]... [--cwd <dir>] [--description <text>] [--disabled] [--agent <id>]... -- <command> [args...]
+windilo mcp add <name> --url <url> [--header KEY=VALUE]... [--bearer-token-env-var <NAME>] [--description <text>] [--disabled] [--agent <id>]...
+windilo mcp remove <name>
+windilo mcp enable|disable <name>
+windilo mcp agents <name> [<agent>...|--none] [--json]
+windilo mcp test <name> [--workspace <id|path>] [--json]
+windilo mcp login <name> [--workspace <id|path>]
+windilo mcp logout <name> [--workspace <id|path>]
+windilo mcp import <file|-> [--overwrite]
+windilo mcp import --from claude|claude-project|codex|codex-project|cursor|opencode|opencode-project|antigravity [--name <name>]... [--overwrite] [--workspace <id|path>]
 ```
 
-`--agent` 可以重复。`agents <name> --none` 清空 Agent 列表。`import --from` 读取这台电脑上该 Agent 已经有的服务器；重复 `--name` 则只导入这些服务器。在**应用**里管理的 Notion、Linear 或 GitHub 连接，不在这里分配给 Agent。对它执行 `mcp agents` 会失败，提示 `Manage assistant access with cocurdex apps update.`
+`--agent` 可以重复。`agents <name> --none` 清空 Agent 列表。`import --from` 读取这台电脑上该 Agent 已经有的服务器；重复 `--name` 则只导入这些服务器。在**应用**里管理的 Notion、Linear 或 GitHub 连接，不在这里分配给 Agent。对它执行 `mcp agents` 会失败，提示 `Manage assistant access with windilo apps update.`
 
 ## 应用
 
 给助理使用的 Notion、Linear 和 GitHub 账号。桌面入口是[应用](/zh-cn/docs/assistants/#应用)。这些命令打印 JSON。`login-cancel` 只停止这次授权，不打印内容。
 
 ```bash
-cocurdex apps catalog|list [--json]
-cocurdex apps add <notion|linear|github> --name <name> [--assistants <id,id>|--all-assistants true|false] [--delegated true|false] [--work-sessions true|false] [--json]
-cocurdex apps update --stdin [--json]
-cocurdex apps check|tools|logout|remove <connection-id> [--json]
-cocurdex apps login <connection-id> [--json]
-cocurdex apps login-wait|login-cancel <connection-id> --login <id> [--json]
-cocurdex apps login-return <connection-id> --login <id> --stdin [--json]
-cocurdex apps read|call <connection-id> --tool <name> --stdin [--json]
+windilo apps catalog|list [--json]
+windilo apps add <notion|linear|github> --name <name> [--assistants <id,id>|--all-assistants true|false] [--delegated true|false] [--work-sessions true|false] [--json]
+windilo apps update --stdin [--json]
+windilo apps check|tools|logout|remove <connection-id> [--json]
+windilo apps login <connection-id> [--json]
+windilo apps login-wait|login-cancel <connection-id> --login <id> [--json]
+windilo apps login-return <connection-id> --login <id> --stdin [--json]
+windilo apps read|call <connection-id> --tool <name> --stdin [--json]
 ```
 
 | 命令 | 说明 |
@@ -567,12 +567,12 @@ cocurdex apps read|call <connection-id> --tool <name> --stdin [--json]
 ## 诊断
 
 ```bash
-cocurdex daemon status [--json]
-cocurdex daemon stop [--json]
-cocurdex daemon health [--json]
-cocurdex daemon background on|off|status [--json]
-cocurdex diagnostics export [--json]
-cocurdex diagnostics level debug|info [--json]
+windilo daemon status [--json]
+windilo daemon stop [--json]
+windilo daemon health [--json]
+windilo daemon background on|off|status [--json]
+windilo diagnostics export [--json]
+windilo diagnostics level debug|info [--json]
 ```
 
 `daemon health` 打印进程、内存、正在进行的工作、日志位置，以及一行 `credentials`：`system keyring` 或 `owner-only file in the data directory`。加上 `--json` 时，`credentialStore` 是 `keyring` 或 `file`。`daemon stop` 停掉空闲的 daemon。`daemon background` 用来打开或关闭**后台常驻**，或打印当前状态。见 [Daemon 与工作区](#daemon-与工作区)。`diagnostics export` 写出和 **设置 → 诊断** 相同的已脱敏打包文件。`diagnostics level` 对应**详细诊断日志**：`debug` 记录更多，`info` 是平常级别。见[诊断](/zh-cn/docs/providers-and-settings/#诊断)。
@@ -582,7 +582,7 @@ cocurdex diagnostics level debug|info [--json]
 保存好的 Agent 预设（Agent + provider/模型 + 权限 + 推理轴、头像、描述），可用于会话、队友或脚本编排的子 Agent。在桌面 UI 中管理；从 CLI 列出：
 
 ```bash
-cocurdex role list [--json]
+windilo role list [--json]
 ```
 
 ## CLI 不是什么
@@ -590,11 +590,11 @@ cocurdex role list [--json]
 - 第二份事实源——本地数据库仍由 daemon 掌管
 - 多面板桌面工作台的完整替代品
 - 云端团队管理工具（那会是独立的 console + API）
-- 打开 `cocurdex.sqlite` 或私有 schema 路径的许可证
+- 打开 `windilo.sqlite` 或私有 schema 路径的许可证
 
 ## 安全
 
-不要把脚本指向 `cocurdex.sqlite` 或私有 schema 路径。它们是实现细节，预发布期间可能在没有兼容性承诺的情况下变化。优先使用 `--json` 输出和 CLI 返回的稳定 id。
+不要把脚本指向 `windilo.sqlite` 或私有 schema 路径。它们是实现细节，预发布期间可能在没有兼容性承诺的情况下变化。优先使用 `--json` 输出和 CLI 返回的稳定 id。
 
 ## 相关
 

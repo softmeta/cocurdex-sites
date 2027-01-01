@@ -17,14 +17,14 @@ description: 助理表单——个人助理、概览、委派工作、应用、�
 | --- | --- |
 | **编辑** | 打开**编辑助理**，修改名称、**模型**、**指令**、**人设**、描述和头像。没有引擎选择器 |
 | **置顶** / **取消置顶** | 把这个助理留在未置顶的那些之上。默认助理不提供这项 |
-| **免打扰** / **取消免打扰** | 隐藏这一行的未读标记。免打扰的一行会显示**免打扰**。免打扰的助理不会向桌面或手机发通知；它的线程里需要你处理的事项仍会出现在助理概览里，也可以用 `cocurdex inbox` 查看 |
+| **免打扰** / **取消免打扰** | 隐藏这一行的未读标记。免打扰的一行会显示**免打扰**。免打扰的助理不会向桌面或手机发通知；它的线程里需要你处理的事项仍会出现在助理概览里，也可以用 `windilo inbox` 查看 |
 | **标为未读** | 把主线程最近一次结果标为未读。这个助理不是当前打开的，并且那次结果已经读过时才提供 |
 | **复制** | 复制这个助理，名称后加上**副本**，并打开副本 |
 | **删除** | 删除这个助理、它的主线程和例行任务（包括每一次运行的线程）。记忆保留。每个助理都提供，包括默认助理。确认框写着**将删除这个助理和它的对话。记忆仍保留在记忆库中。** |
 
 切换器那一行和空窗格上的**新建助理**是同一个操作。有可用模型时，侧边栏收起也能打开**编辑助理**。草稿名称是一个还没有助理用过的随机名字。模型是默认助理的模型（这个模型仍然可用时），否则是第一个兼容的模型。只有保存对话框才会创建助理。不保存就关掉，什么都不会创建。没有兼容模型时，一条提示写着**请先配置一个模型，再新建助理。** 并打开**设置 → 服务商**。什么都不会创建。
 
-助理的角色和主线程不能单独删除或归档。在 **设置 → 角色** 里删除这个角色会失败，提示 `Delete the personal agent instead of its role`。删除或归档主线程会失败，提示 `A personal agent's home thread cannot be removed`。删除默认助理时，列表里的下一个成为默认助理，并取消它的置顶。一个都不剩时，列表保持为空，直到你再创建一个。`cocurdex persona delete` 同样如此，包括默认助理。
+助理的角色和主线程不能单独删除或归档。在 **设置 → 角色** 里删除这个角色会失败，提示 `Delete the personal agent instead of its role`。删除或归档主线程会失败，提示 `A personal agent's home thread cannot be removed`。删除默认助理时，列表里的下一个成为默认助理，并取消它的置顶。一个都不剩时，列表保持为空，直到你再创建一个。`windilo persona delete` 同样如此，包括默认助理。
 
 助理只在 Pi 上运行。创建、更新或保存角色时如果指定了别的 Agent，会失败，提示 `Personal agents run on pi, not <agent>`。原来用其他 Agent 的助理，连同主线程和例行任务线程，都会改到 Pi。Pi 已经提供这个模型时，模型保持不变；否则改用 Pi 的默认模型。
 
@@ -83,7 +83,7 @@ description: 助理表单——个人助理、概览、委派工作、应用、�
 
 助理还没回答时，汇报是一行浅色文字，不会变成气泡：会话标题、**·**、结果，然后是 **· 等待助理处理**。结果写成**已完成**（`ready`，或没有汇报就结束的一轮）、**需要你决定**、**受阻**、**失败**、**已取消**或**已中断**。助理列表不显示这段文字。助理回答之后，这一行收起来。回复上写着**依据**和会话标题；点标题打开这个会话。一条回复可以列出不止一个会话。同一个会话也可以从[概览](#概览)打开。本机上的工作需要批准、提问和计划时，仍出现在那里的**需要你处理**里，并且仍会通知你。委派工作正常结束的一轮，不会自己增加未读收件项，也不会自己发通知；助理的回答会做这两件事。失败的一轮同样不会自己发通知，但仍会作为失败出现在收件箱里。助理只能列出、发消息和停止它自己委派的会话。
 
-可以直接让助理做这件事。工具是 `work_catalog`、`work_start`、`work_list`、`work_send` 和 `work_stop`。`work_catalog` 列出工作区（不包括聊天，也不包括助理自己的工作区）、已保存的 Agent 角色和团队模板。这台电脑已经配对了其他电脑时，还会返回 `hosts`：每台电脑的 id、名称和状态。角色和团队模板二选一。都不填时，会话使用这个工作区最近用过的 Agent 和模型。团队模板让这个会话带领那份模板，并用模板里的第一名成员作为它自己的角色。后续消息在这个 Agent 支持插入时会进入当前这一轮，否则等到这一轮结束。例行任务只有在**完全权限**下才能委派。`work_catalog` 和 `work_start` 还可以带 `host`，指向一台已配对的电脑。`work_start` 还可以带 `issue`，即像 `COC-12` 这样的标识符，或一个 id。会话会作为 **Agent 会话**链到这条事项上。状态类别还不是**进行中**、**已完成**或**已取消**的事项，会改到**进行中**这一类里排在最前的状态。新建的数据库里，**Backlog** 和 **Todo** 会改成 **In Progress**。除了 `dropped`，每一份汇报都会加一条评论：摘要，有问题时再加上问题。没有汇报的一轮，评论用的是回复，超过 6,000 个字符会截短。`issue` 和 `host` 不能一起用。`work_report` 只在这个助理委派出去的会话里提供。同样的操作是 `cocurdex persona work`。见[另一台电脑](#另一台电脑)、[事项](/zh-cn/docs/notes-and-issues/#事项页)和 [CLI](#cli)。
+可以直接让助理做这件事。工具是 `work_catalog`、`work_start`、`work_list`、`work_send` 和 `work_stop`。`work_catalog` 列出工作区（不包括聊天，也不包括助理自己的工作区）、已保存的 Agent 角色和团队模板。这台电脑已经配对了其他电脑时，还会返回 `hosts`：每台电脑的 id、名称和状态。角色和团队模板二选一。都不填时，会话使用这个工作区最近用过的 Agent 和模型。团队模板让这个会话带领那份模板，并用模板里的第一名成员作为它自己的角色。后续消息在这个 Agent 支持插入时会进入当前这一轮，否则等到这一轮结束。例行任务只有在**完全权限**下才能委派。`work_catalog` 和 `work_start` 还可以带 `host`，指向一台已配对的电脑。`work_start` 还可以带 `issue`，即像 `COC-12` 这样的标识符，或一个 id。会话会作为 **Agent 会话**链到这条事项上。状态类别还不是**进行中**、**已完成**或**已取消**的事项，会改到**进行中**这一类里排在最前的状态。新建的数据库里，**Backlog** 和 **Todo** 会改成 **In Progress**。除了 `dropped`，每一份汇报都会加一条评论：摘要，有问题时再加上问题。没有汇报的一轮，评论用的是回复，超过 6,000 个字符会截短。`issue` 和 `host` 不能一起用。`work_report` 只在这个助理委派出去的会话里提供。同样的操作是 `windilo persona work`。见[另一台电脑](#另一台电脑)、[事项](/zh-cn/docs/notes-and-issues/#事项页)和 [CLI](#cli)。
 
 ### 另一台电脑
 
@@ -147,7 +147,7 @@ Notion 和 Linear 会在浏览器里打开应用自己的页面。**请在浏览
 
 还没有授权时，助理会请你打开**应用**，而不会让你把凭据贴进对话。工具是 `applications_list`、`applications_tools`、`applications_read` 和 `applications_call`。`applications_read` 是只读调用。`applications_call` 是一般调用。`applications_tools`、`applications_read` 和 `applications_call` 使用 `applications_list` 里的连接 `id`。这个会话对某个应用恰好只有一条可用连接时，也可以传入 `notion`、`linear` 或 `github`。匹配到多条会失败，提示 `Several <app> connections are available. Pass one of these connection ids: …`，其中 `<app>` 是这个目录 id。一条都没有会失败，提示 `Application connection not found. Pass the id field from applications_list.`
 
-**MCP** 页上的 Notion、Linear 或 GitHub 连接会写明**此连接由「应用」管理。请在那里选择助理使用权限，不使用按引擎分配 MCP 的方式。** 对它执行 `cocurdex mcp agents` 会失败，提示 `Manage assistant access with cocurdex apps update.` 同样的操作是 `cocurdex apps`。见 [CLI](#cli)。
+**MCP** 页上的 Notion、Linear 或 GitHub 连接会写明**此连接由「应用」管理。请在那里选择助理使用权限，不使用按引擎分配 MCP 的方式。** 对它执行 `windilo mcp agents` 会失败，提示 `Manage assistant access with windilo apps update.` 同样的操作是 `windilo apps`。见 [CLI](#cli)。
 
 ## 例行任务
 
@@ -200,7 +200,7 @@ Notion 和 Linear 会在浏览器里打开应用自己的页面。**请在浏览
 
 已完成的会话，以及不需要你处理的例行任务结果，不会出现在**需要你处理**里。它们进入主线程和今日简报。
 
-`cocurdex inbox` 从命令行列出需要你处理的事项，也包括已完成的会话和例行任务结果。见 [CLI](#cli)。
+`windilo inbox` 从命令行列出需要你处理的事项，也包括已完成的会话和例行任务结果。见 [CLI](#cli)。
 
 每日简报不再是对话框。应用按你的语言来写。切换器那一行上的**今日简报**会在你回来时把最新简报贴进默认助理的主线程，并打开那条线程。这条消息是普通回复，标为**今日简报**，里面有**需要你处理**、**例行任务结果**和**失败**。没有变化时，再次发布会跳过。没有可报告的内容时，这个按钮不显示；没有助理时也不显示。静默例行任务的结果不会出现在**例行任务结果**里。需要你处理的运行仍会出现在**需要你处理**下面。
 
@@ -209,61 +209,61 @@ Notion 和 Linear 会在浏览器里打开应用自己的页面。**请在浏览
 `<persona>` 或 `<routine>` 参数可以是 id、唯一的 id 前缀，或名称（不区分大小写）。个人助理始终跑在 Pi 上。完整参考见 [CLI](/zh-cn/docs/cli/#助理)。
 
 ```bash
-cocurdex persona list
-cocurdex persona show <persona>
-cocurdex persona create --name <name> [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>]
-cocurdex persona update <persona> [--name <name>] [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>] [--pin|--unpin] [--mute|--unmute]
-cocurdex persona duplicate <persona> --name <name>
-cocurdex persona delete <persona>
-cocurdex persona send <persona> <message> [--wait] [--timeout <seconds>]
-cocurdex persona thread <persona> [--limit <n>]
-cocurdex persona work catalog [--host <paired computer>] [--json]
-cocurdex persona work list <persona> [--json]
-cocurdex persona work start <persona> --workspace <id|name> --prompt <text>|--prompt-file <path> [--title <title>] [--role <role>|--team <template>] [--worktree] [--host <paired computer>] [--issue <COC-12|id>] [--json]
-cocurdex persona work send <persona> <session-id> <message> [--json]
-cocurdex persona work stop <persona> <session-id> [--json]
+windilo persona list
+windilo persona show <persona>
+windilo persona create --name <name> [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>]
+windilo persona update <persona> [--name <name>] [--provider <id> --model <id>] [--description <text>] [--instructions <text>|--instructions-file <path>] [--soul <text>|--soul-file <path>] [--pin|--unpin] [--mute|--unmute]
+windilo persona duplicate <persona> --name <name>
+windilo persona delete <persona>
+windilo persona send <persona> <message> [--wait] [--timeout <seconds>]
+windilo persona thread <persona> [--limit <n>]
+windilo persona work catalog [--host <paired computer>] [--json]
+windilo persona work list <persona> [--json]
+windilo persona work start <persona> --workspace <id|name> --prompt <text>|--prompt-file <path> [--title <title>] [--role <role>|--team <template>] [--worktree] [--host <paired computer>] [--issue <COC-12|id>] [--json]
+windilo persona work send <persona> <session-id> <message> [--json]
+windilo persona work stop <persona> <session-id> [--json]
 ```
 
-`--provider` 和 `--model` 要一起给出。两个都省略时，创建会使用默认助理的模型（这个模型仍然可用时），否则用第一个兼容的模型。没有 `--agent` 参数。`persona send` 发到主线程。`--wait` 在这一轮结束时打印回复（默认等待 600 秒）。`persona thread` 打印最近的消息（默认 20 条）。`--mute` 停止这个助理的桌面和手机通知。它的线程里需要你处理的事项仍会出现在助理概览里，也可以用 `cocurdex inbox` 查看。`persona delete` 会删除那个助理，包括默认助理：列表里的下一个成为默认助理；一个都不剩时列表保持为空。
+`--provider` 和 `--model` 要一起给出。两个都省略时，创建会使用默认助理的模型（这个模型仍然可用时），否则用第一个兼容的模型。没有 `--agent` 参数。`persona send` 发到主线程。`--wait` 在这一轮结束时打印回复（默认等待 600 秒）。`persona thread` 打印最近的消息（默认 20 条）。`--mute` 停止这个助理的桌面和手机通知。它的线程里需要你处理的事项仍会出现在助理概览里，也可以用 `windilo inbox` 查看。`persona delete` 会删除那个助理，包括默认助理：列表里的下一个成为默认助理；一个都不剩时列表保持为空。
 
 `persona work catalog` 列出工作区、已保存的 Agent 角色和团队模板。已经配对了其他电脑时，还会列出 `hosts`。`--host` 改为列出那台电脑的工作区和 Agent 角色；那边的团队模板是空的。`list` 打印 `sessionId`、`title`、`host`、`workspaceName`、`agentType`、`state` 和 `waitingFor`。`host` 是已配对电脑的名称，本机上的工作这一列为空。`waitingFor` 是 `permission`、`question`、`plan`，或为空。`--json` 包含 `host.reachable`。`--workspace` 是 `--host` 所指电脑上的 id 或名称。名称匹配到不止一个工作区时失败，提示 `Several workspaces are named "<name>"; pass its id.` 没有匹配时提示 `No workspace matches "<name>". List the workspaces first.` `--role` 和 `--team` 二选一；两个都给会失败，提示 `Pass either an agent role or a team template, not both.` `--team` 和 `--host` 一起给会失败，提示 `Team templates run only on this computer; pick an agent role for a paired computer.` 找不到这台电脑时提示 `No paired computer matches "<name>". List them with work_catalog.` 多台电脑同名时提示 `Several paired computers are named "<name>"; pass its id.` 任务是空的会失败，提示 `Describe the task to delegate.` `--issue` 是像 `COC-12` 这样的标识符，或一个 id。它把会话链到这条事项上，把状态类别还不是**进行中**、**已完成**或**已取消**的事项改到**进行中**这一类里排在最前的状态，并把除无可汇报的一轮之外的每份汇报加为评论。和 `--host` 一起用会失败，提示 `Issues track work on this computer only; leave out the issue for a paired computer.` 没有匹配时提示 `No issue matches "<ref>".` 那台电脑离线时，`start`、`send` 和 `stop` 会失败，提示以 `<name> is not reachable right now:` 开头。`send` 和 `stop` 只接受这个助理委派过的会话。其他会话会失败，提示 `No work session you delegated has this id.`
 
 ```bash
-cocurdex routine list [--persona <persona>]
-cocurdex routine show <routine>
-cocurdex routine create --persona <persona> --name <name> (--prompt <text>|--prompt-file <path>) (--every <minutes>|--at <HH:MM> [--days <mon,wed|weekdays|weekends>]) [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent]
-cocurdex routine update <routine> [--name <name>] [--prompt <text>|--prompt-file <path>] [--every <minutes>|--at <HH:MM> [--days <days>]] [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent]
-cocurdex routine pause|resume <routine>
-cocurdex routine run <routine> [--wait] [--timeout <seconds>]
-cocurdex routine runs [<routine>] [--limit <n>]
-cocurdex routine delete <routine>
+windilo routine list [--persona <persona>]
+windilo routine show <routine>
+windilo routine create --persona <persona> --name <name> (--prompt <text>|--prompt-file <path>) (--every <minutes>|--at <HH:MM> [--days <mon,wed|weekdays|weekends>]) [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent]
+windilo routine update <routine> [--name <name>] [--prompt <text>|--prompt-file <path>] [--every <minutes>|--at <HH:MM> [--days <days>]] [--tz <zone>] [--access read-and-draft|full] [--deliver inbox|push|silent]
+windilo routine pause|resume <routine>
+windilo routine run <routine> [--wait] [--timeout <seconds>]
+windilo routine runs [<routine>] [--limit <n>]
+windilo routine delete <routine>
 ```
 
 `--every` 和 `--at` 二选一。`--days` 需要 `--at`。`--access` 为 `read-and-draft`（默认）或 `full`。`--deliver` 为 `inbox`（默认；应用里是**仅失败时**）、`push` 或 `silent`。`routine runs` 列出每次运行的状态、开始时间和摘要。`--json` 还会带上 `outcome` 和 `question`。
 
 ```bash
-cocurdex inbox
-cocurdex inbox read <item-id>
-cocurdex inbox brief [--tz <zone>]
-cocurdex inbox brief post [--tz <zone>] [--locale en-US|zh-CN]
+windilo inbox
+windilo inbox read <item-id>
+windilo inbox brief [--tz <zone>]
+windilo inbox brief post [--tz <zone>] [--locale en-US|zh-CN]
 ```
 
 `inbox` 列出需要你处理的事项，也包括已完成的助理线程和例行任务结果。助理委派的工作在正常结束后不会单独出现；未读项是助理的回答。失败的委派会话仍作为失败出现，它的审批、提问和计划也仍会出现。你自己在**工作**和**聊天**里开始的会话不会出现在里面。`inbox read` 把该项的线程标为已访问，从而把它从列表里清掉。`inbox brief` 打印今日简报；没有内容时打印 `Nothing to brief today.` `inbox brief post` 把这份简报按你传入的语言贴进默认助理的主线程。`--locale` 为 `en-US` 或 `zh-CN`；省略则沿用上次发布所用的语言。没有新内容可发布时打印 `Nothing new to post.`
 
 ```bash
-cocurdex apps catalog|list [--json]
-cocurdex apps add <notion|linear|github> --name <name> [--assistants <id,id>|--all-assistants true|false] [--delegated true|false] [--work-sessions true|false] [--json]
-cocurdex apps update --stdin [--json]
-cocurdex apps check|tools|logout|remove <connection-id> [--json]
-cocurdex apps login <connection-id> [--json]
-cocurdex apps login-wait|login-cancel <connection-id> --login <id> [--json]
-cocurdex apps login-return <connection-id> --login <id> --stdin [--json]
-cocurdex apps read|call <connection-id> --tool <name> --stdin [--json]
+windilo apps catalog|list [--json]
+windilo apps add <notion|linear|github> --name <name> [--assistants <id,id>|--all-assistants true|false] [--delegated true|false] [--work-sessions true|false] [--json]
+windilo apps update --stdin [--json]
+windilo apps check|tools|logout|remove <connection-id> [--json]
+windilo apps login <connection-id> [--json]
+windilo apps login-wait|login-cancel <connection-id> --login <id> [--json]
+windilo apps login-return <connection-id> --login <id> --stdin [--json]
+windilo apps read|call <connection-id> --tool <name> --stdin [--json]
 ```
 
 `catalog` 打印 Notion、Linear 和 GitHub。`add --name` 是连接名称。省略 `--all-assistants` 和 `--assistants` 时，**所有助理**保持打开。只给 `--assistants`、不给 `--all-assistants` 时，会关掉**所有助理**，并授权这些用逗号分开的 id。`--all-assistants`、`--delegated` 和 `--work-sessions` 取 `true` 或 `false`。参数不带值时相当于 `true`。其他值会失败，提示 `--<flag> takes true or false`。省略 `--delegated` 或 `--work-sessions` 时，对应开关保持打开。未知应用会失败，提示 `Choose notion, linear, or github`。`update`、`login-return` 和 `read` / `call` 从标准输入读 JSON。把更新写在参数里会失败，提示 `Pass the update JSON through --stdin; never put credentials in command arguments.` `login` 开始授权。`login-wait` 等待那次开始返回的 login id。`login-return` 从标准输入读完整的回调地址。`read` 调用提供方声明为只读的工具。`call` 是一般调用。两者都把工具参数作为 JSON 从标准输入读入，并使用连接 id。`remove` 打印 `{ "removed": true }`。`update` 的对象包含 `id`、`revision`、`displayName`、`allPersonas`、`personaIds`、`allowDelegatedWork`、`allowWorkSessions` 和 `enabled`。省略 `allPersonas` 或 `allowWorkSessions` 时，这条连接保持原来的这项设置。
 
-对应的产品 skill 是 [`cocurdex-persona`](/zh-cn/docs/skills/)。这些助理的记忆见[记忆](/zh-cn/docs/memory/)。
+对应的产品 skill 是 [`windilo-persona`](/zh-cn/docs/skills/)。这些助理的记忆见[记忆](/zh-cn/docs/memory/)。
 
 ## 相关
 

@@ -1,12 +1,12 @@
-# cocurdex-sites
+# windilo-sites
 
 Source for the public **marketing site** and **product documentation**
-at [cocurdex.com](https://cocurdex.com) (static, SEO-first).
+at [windilo.com](https://windilo.com) (static, SEO-first).
 
 ## Stack
 
 - [Next.js](https://nextjs.org/) 16 App Router, `output: "export"` → `out/`
-- [Fumadocs](https://fumadocs.dev/) (`fumadocs-ui` + `fumadocs-mdx`) for `/docs/*`, custom theme tokens in `styles/globals.css` (Geist fonts, Cocurdex teal); zh-CN UI strings via `@fumadocs/language`
+- [Fumadocs](https://fumadocs.dev/) (`fumadocs-ui` + `fumadocs-mdx`) for `/docs/*`, custom theme tokens in `styles/globals.css` (Geist fonts, Windilo teal); zh-CN UI strings via `@fumadocs/language`
 - Tailwind CSS 4 (`@tailwindcss/postcss`), sitemap via `app/sitemap.ts`
 
 ## Scripts
@@ -68,5 +68,5 @@ npx wrangler pages deploy out --project-name=cocurdex-web
 
 ### Domain
 
-`cocurdex.com` points at the Cloudflare Pages project. Keep `site.url` in
+`windilo.com` points at the Cloudflare Pages project. Keep `site.url` in
 `lib/site.ts` equal to the public origin so sitemap/canonical URLs stay correct.

@@ -29,11 +29,11 @@ export const dict: MarketingDict = {
     badge: "早期 Beta · Windows · macOS · Linux · iOS · Android · Web",
     heading: "任意模型，任意 Agent。",
     headingAccent: "聊天、助理与工作，是同一个产品。",
-    lede: "Cocurdex 处于早期 Beta。使用你已有的模型和提供商——Cocurdex 不转售模型额度——并通过 ACP 或原生协议运行任意 Agent。聊天、助理与工作会话是同一个产品。欢迎试用，也欢迎反馈问题。",
+    lede: "Windilo 处于早期 Beta。使用你已有的模型和提供商——Windilo 不转售模型额度——并通过 ACP 或原生协议运行任意 Agent。聊天、助理与工作会话是同一个产品。欢迎试用，也欢迎反馈问题。",
     pitch: [
       {
         title: "任意模型",
-        body: "使用你已有的模型和提供商。Cocurdex 不转售模型额度。",
+        body: "使用你已有的模型和提供商。Windilo 不转售模型额度。",
       },
       {
         title: "任意 Agent",
@@ -61,21 +61,21 @@ export const dict: MarketingDict = {
     shots: {
       note: "真实桌面应用，由项目自带的场景测试打开。对话是预置的演示数据，不是线上 Agent 的实时记录。",
       work: {
-        alt: "Cocurdex 工作会话，工作区为夹具 acme-shop。预置会话 Add percentage discount codes 显示了对 src/discount.ts 的一处编辑。",
+        alt: "Windilo 工作会话，工作区为夹具 acme-shop。预置会话 Add percentage discount codes 显示了对 src/discount.ts 的一处编辑。",
         caption: "工作 · acme-shop 夹具 · Add percentage discount codes",
       },
       chat: {
-        alt: "Cocurdex 聊天会话 Debounce vs throttle。回复来自夹具文本，输入框显示夹具模型名 E2E Model。",
+        alt: "Windilo 聊天会话 Debounce vs throttle。回复来自夹具文本，输入框显示夹具模型名 E2E Model。",
         caption: "聊天 · 夹具会话 · Debounce vs throttle",
       },
       assistants: {
-        alt: "Cocurdex 助理 Coach，来自 personal-agents 场景。问候和回复由本地桩模型生成，不是真实提供商的输出。",
+        alt: "Windilo 助理 Coach，来自 personal-agents 场景。问候和回复由本地桩模型生成，不是真实提供商的输出。",
         caption: "助理 · personal-agents 场景 · Coach，本地桩模型",
       },
     },
     statesHeading: "所有会话，状态如实",
     statesIntro:
-      "Cocurdex 把运行状态与关注状态合成一个主信号——扫一眼侧边栏，就知道哪里需要你。",
+      "Windilo 把运行状态与关注状态合成一个主信号——扫一眼侧边栏，就知道哪里需要你。",
     states: [
       {
         state: "wait",
@@ -113,7 +113,7 @@ export const dict: MarketingDict = {
     ],
     agentsHeading: "用你已有的 Agent",
     agentsIntro:
-      "Cocurdex 驱动你本机已安装并登录的 Agent CLI，也能从 ACP Registry 安装更多 Agent。不转售模型额度。",
+      "Windilo 驱动你本机已安装并登录的 Agent CLI，也能从 ACP Registry 安装更多 Agent。不转售模型额度。",
     agents: [
       { name: "Claude Agent", cmd: "claude", tags: ["plan", "steer"] },
       { name: "Codex", cmd: "codex", tags: ["plan", "steer"] },
@@ -130,13 +130,13 @@ export const dict: MarketingDict = {
     agentsMore: "从 ACP Registry 添加更多 Agent →",
     orchestrationHeading: "编排能力，由 daemon 托管",
     orchestrationIntro:
-      "超过一个会话，Agent 就需要结构。Cocurdex 提供可持久化的编排原语——重启不丢，始终在你的批准之下。",
+      "超过一个会话，Agent 就需要结构。Windilo 提供可持久化的编排原语——重启不丢，始终在你的批准之下。",
     orchestration: [
       {
         title: "Agent 团队",
         body: "主会话派生队友，共享带前置依赖和审阅证据的任务清单。常用阵容可存为团队模板。",
         href: "/docs/teams/",
-        code: "cocurdex team spawn-template \\\n  --lead <session> --template reviewers",
+        code: "windilo team spawn-template \\\n  --lead <session> --template reviewers",
       },
       {
         title: "脚本编排",
@@ -148,16 +148,16 @@ export const dict: MarketingDict = {
         title: "托管工作树",
         body: "新建会话时勾选 Worktree 即得独立检出。setup 脚本在后台运行，移除检出时执行 cleanup。",
         href: "/docs/cli/#工作树",
-        code: "cocurdex worktree create \\\n  --workspace . --branch feat/cookies",
+        code: "windilo worktree create \\\n  --workspace . --branch feat/cookies",
       },
     ],
     cliHeading: "真正可脚本化的 CLI",
     cliIntro:
-      "所有应用数据都经由 daemon。Agent 和脚本使用 cocurdex 命令（支持 --json），而不是直接操作数据库。",
+      "所有应用数据都经由 daemon。Agent 和脚本使用 windilo 命令（支持 --json），而不是直接操作数据库。",
     cliMore: "CLI 参考 →",
     skillsTitle: "产品 Skills",
     skillsBody:
-      "可选的 cocurdex-* skill 包，教会 Agent 在同一套数据上执行 笔记 → Issue → 交付 的循环，以及带团队、改设置、做演示文稿。",
+      "可选的 windilo-* skill 包，教会 Agent 在同一套数据上执行 笔记 → Issue → 交付 的循环，以及带团队、改设置、做演示文稿。",
     ctaHeading: "欢迎试用早期 Beta。",
     ctaBody:
       "Windows、macOS、Linux、iOS、Android 与 Web 都可以用。欢迎反馈问题。",
@@ -166,9 +166,9 @@ export const dict: MarketingDict = {
   download: {
     pageTitle: "下载",
     metaDescription:
-      "下载 macOS、Windows、Linux 和 Android 版 Cocurdex 早期 Beta，或安装 headless daemon 与 CLI。",
+      "下载 macOS、Windows、Linux 和 Android 版 Windilo 早期 Beta，或安装 headless daemon 与 CLI。",
     eyebrow: "早期 Beta",
-    heading: "下载 Cocurdex",
+    heading: "下载 Windilo",
     intro:
       "macOS、Windows、Linux 和 Android 的早期 Beta 构建，以及一份不需要桌面应用的 headless daemon 与 CLI。各版本之间的 API 与行为可能发生变化。",
     desktopHeading: "桌面端",
@@ -213,26 +213,26 @@ export const dict: MarketingDict = {
       },
       {
         title: "安装 CLI 启动器",
-        body: "设置 → 常规 → Shell 命令，把 cocurdex 加入 PATH。",
+        body: "设置 → 常规 → Shell 命令，把 windilo 加入 PATH。",
       },
       {
         title: "打开项目",
-        body: "在任意仓库里运行 cocurdex .，然后新建会话。",
+        body: "在任意仓库里运行 windilo .，然后新建会话。",
       },
     ],
     installNote:
-      "在 macOS 上，打开 DMG 并将 Cocurdex 拖入「应用程序」。每个公开的 macOS 构建都经过 Developer ID 签名并由 Apple 公证。Windows 安装包未签名。在 Android 上旁加载 APK，并允许安装未知来源。arm64-v8a 是通常的选择。",
+      "在 macOS 上，打开 DMG 并将 Windilo 拖入「应用程序」。每个公开的 macOS 构建都经过 Developer ID 签名并由 Apple 公证。Windows 安装包未签名。在 Android 上旁加载 APK，并允许安装未知来源。arm64-v8a 是通常的选择。",
     androidNote:
       "Android 按钮指向实际包含这些 APK 的最新已发布 GitHub Release（包含预发布版本）。桌面端按钮仍使用最新正式版本。如果 Android 按钮打开的是发布列表，请在其中选择包含该文件的最新版本。",
     devicesNote:
-      "本页没有 iOS 安装包。请把 iPhone 或 Android 手机配对到电脑上的 Cocurdex。",
+      "本页没有 iOS 安装包。请把 iPhone 或 Android 手机配对到电脑上的 Windilo。",
     devicesLink: "设备与本地网页",
     headlessHeading: "Headless daemon 与 CLI",
     headlessNote: "不需要桌面应用",
     headlessUnixLabel: "macOS 或 Linux",
     headlessWindowsLabel: "Windows PowerShell",
     headlessBody:
-      "脚本会安装适合这台机器的 cocurdex-headless：macOS（Apple silicon 与 Intel）、Windows x64、Linux x64 和 Linux arm64。Linux arm64 只有这份安装包，桌面应用没有 Linux arm64 构建。macOS 和 Linux 需要 curl 或 wget，以及 sha256sum 或 shasum。脚本会校验安装包，校验不一致就拒绝安装。新安装完成后，运行 cocurdex daemon background on。",
+      "脚本会安装适合这台机器的 windilo-headless：macOS（Apple silicon 与 Intel）、Windows x64、Linux x64 和 Linux arm64。Linux arm64 只有这份安装包，桌面应用没有 Linux arm64 构建。macOS 和 Linux 需要 curl 或 wget，以及 sha256sum 或 shasum。脚本会校验安装包，校验不一致就拒绝安装。新安装完成后，运行 windilo daemon background on。",
     headlessDocs: "Headless 安装",
     headlessDocsPath: "/docs/getting-started/#headless-安装",
     sourceHeading: "从源码运行",
@@ -246,7 +246,7 @@ export const dict: MarketingDict = {
     jurisdictionLabel: "注册地",
     jurisdiction: "美国怀俄明州",
     productLabel: "产品",
-    product: "Cocurdex",
+    product: "Windilo",
     websiteLabel: "网站",
     emailLabel: "邮箱",
     addressLabel: "地址",
@@ -256,18 +256,18 @@ export const dict: MarketingDict = {
   privacy: {
     pageTitle: "隐私政策",
     metaDescription:
-      "Cocurdex 桌面端、CLI、iOS 和 Android App、它们连接的服务以及 cocurdex.com 如何处理数据。",
+      "Windilo 桌面端、CLI、iOS 和 Android App、它们连接的服务以及 windilo.com 如何处理数据。",
     updatedLabel: "最后更新",
     updated: "2026-11-05",
     heading: "隐私政策",
     intro:
-      "Cocurdex 运行在你自己的电脑上，其设计目标是把你的工作数据（如项目、会话、对话记录、笔记、设置和凭据）保存在你自己的设备上。本政策说明这在实际中意味着什么，也说明哪些数据会离开你的设备。本政策适用于 Cocurdex 桌面端、cocurdex CLI、Cocurdex iOS 和 Android App、这些 App 连接的在线服务，以及 cocurdex.com。Cocurdex 由美国怀俄明州有限责任公司 softmeta LLC（下称「我们」）发布。",
+      "Windilo 运行在你自己的电脑上，其设计目标是把你的工作数据（如项目、会话、对话记录、笔记、设置和凭据）保存在你自己的设备上。本政策说明这在实际中意味着什么，也说明哪些数据会离开你的设备。本政策适用于 Windilo 桌面端、windilo CLI、Windilo iOS 和 Android App、这些 App 连接的在线服务，以及 windilo.com。Windilo 由美国怀俄明州有限责任公司 softmeta LLC（下称「我们」）发布。",
     sections: [
       {
         heading: "简要说明",
         body: [],
         items: [
-          "App 没有 Cocurdex 用户账号，使用时不需要注册或登录。",
+          "App 没有 Windilo 用户账号，使用时不需要注册或登录。",
           "我们没有在 App 中加入统计、广告或追踪 SDK，App 也不会向我们上传崩溃报告。",
           "配对的手机或浏览器直接连接你自己的电脑，连接是端到端加密的，经过 Relay 转发时也是如此。",
           "Agent 处理的提示词和文件由你的电脑发送给你选择的 AI 提供商，而不是发给我们。",
@@ -321,10 +321,10 @@ export const dict: MarketingDict = {
       {
         heading: "推送通知",
         body: [
-          "在你于电脑上设置推送网关（例如运行 cocurdex host push set）之前，手机通知不会开启。推送网关可以由我们运营，也可以由你自己用开源的 cocurdex-push 服务运行。",
-          "如果你允许通知，手机会从 Apple 或 Google 获取推送令牌并交给已配对的电脑。你的电脑把令牌发给推送网关，网关将其封装成加密句柄后返回给你的电脑保存。cocurdex-push 网关不存储令牌或句柄。",
-          "每条通知都在你的电脑上用手机的密钥加密。推送网关、Apple 推送通知服务和 Firebase Cloud Messaging 只能看到加密后的内容以及投递所需的信息，例如令牌、优先级和过期时间，无法读取 Agent 做了什么。cocurdex-push 网关仅在内存中使用 IP 地址和电脑标识进行限流，不会把它们写入日志。",
-          "要停止通知，可以在手机设置中关闭 Cocurdex 的通知、在电脑上撤销该手机，或运行 cocurdex host push off。",
+          "在你于电脑上设置推送网关（例如运行 windilo host push set）之前，手机通知不会开启。推送网关可以由我们运营，也可以由你自己用开源的 windilo-push 服务运行。",
+          "如果你允许通知，手机会从 Apple 或 Google 获取推送令牌并交给已配对的电脑。你的电脑把令牌发给推送网关，网关将其封装成加密句柄后返回给你的电脑保存。windilo-push 网关不存储令牌或句柄。",
+          "每条通知都在你的电脑上用手机的密钥加密。推送网关、Apple 推送通知服务和 Firebase Cloud Messaging 只能看到加密后的内容以及投递所需的信息，例如令牌、优先级和过期时间，无法读取 Agent 做了什么。windilo-push 网关仅在内存中使用 IP 地址和电脑标识进行限流，不会把它们写入日志。",
+          "要停止通知，可以在手机设置中关闭 Windilo 的通知、在电脑上撤销该手机，或运行 windilo host push off。",
         ],
       },
       {
@@ -338,13 +338,13 @@ export const dict: MarketingDict = {
       {
         heading: "应用更新",
         body: [
-          "桌面端会访问 updates.cocurdex.com 检查新版本，并从 GitHub 下载安装包。这些请求包含你的 IP 地址和常规请求信息，例如应用版本、平台和更新渠道。我们只将其用于提供更新。",
+          "桌面端会访问 GitHub Releases 检查新版本，并从 GitHub 下载安装包。这些请求包含你的 IP 地址和常规请求信息，例如应用版本、平台和更新渠道。我们只将其用于提供更新。",
         ],
       },
       {
         heading: "本网站",
         body: [
-          "cocurdex.com 是托管在 Cloudflare Pages 上的静态网站。我们没有在网站上加入统计脚本，也不设置 Cookie。Cloudflare 会处理你的 IP 地址和请求信息以提供和保护网站，并可能向我们提供汇总的访问统计。",
+          "windilo.com 是托管在 Cloudflare Pages 上的静态网站。我们没有在网站上加入统计脚本，也不设置 Cookie。Cloudflare 会处理你的 IP 地址和请求信息以提供和保护网站，并可能向我们提供汇总的访问统计。",
           "网站会在浏览器的本地存储中记住你的主题选择。文档搜索在本站内完成，不会发送给第三方。下载文件由 GitHub 提供。",
         ],
       },
@@ -371,7 +371,7 @@ export const dict: MarketingDict = {
       {
         heading: "儿童",
         body: [
-          "Cocurdex 是开发者工具，不面向 13 岁以下的儿童（在欧洲经济区和英国为 16 岁以下）。我们不会在知情的情况下收集他们的个人信息。",
+          "Windilo 是开发者工具，不面向 13 岁以下的儿童（在欧洲经济区和英国为 16 岁以下）。我们不会在知情的情况下收集他们的个人信息。",
         ],
       },
       {
@@ -393,19 +393,19 @@ export const dict: MarketingDict = {
   terms: {
     pageTitle: "服务条款",
     metaDescription:
-      "使用 Cocurdex 桌面端、CLI、iOS 和 Android App、相关在线服务以及 cocurdex.com 的条款。",
+      "使用 Windilo 桌面端、CLI、iOS 和 Android App、相关在线服务以及 windilo.com 的条款。",
     updatedLabel: "最后更新",
     updated: "2026-11-05",
     heading: "服务条款",
     intro:
-      "本条款适用于你使用 Cocurdex 桌面端、cocurdex CLI、Cocurdex iOS 和 Android App、这些 App 连接的在线服务，以及 cocurdex.com。Cocurdex 由美国怀俄明州有限责任公司 softmeta LLC（下称「我们」）发布。使用 Cocurdex 即表示你同意本条款；如果不同意，请不要使用。本条款以英文版为准，中文版仅供参考。",
+      "本条款适用于你使用 Windilo 桌面端、windilo CLI、Windilo iOS 和 Android App、这些 App 连接的在线服务，以及 windilo.com。Windilo 由美国怀俄明州有限责任公司 softmeta LLC（下称「我们」）发布。使用 Windilo 即表示你同意本条款；如果不同意，请不要使用。本条款以英文版为准，中文版仅供参考。",
     sections: [
       {
         heading: "简要说明",
         body: [],
         items: [
-          "Cocurdex 是预发布软件，功能可能变化或出错。",
-          "你的代码、提示词、对话记录、笔记和其他内容都归你所有。Cocurdex 的设计目标是把它们保存在你的设备上。",
+          "Windilo 是预发布软件，功能可能变化或出错。",
+          "你的代码、提示词、对话记录、笔记和其他内容都归你所有。Windilo 的设计目标是把它们保存在你的设备上。",
           "你运行的 Agent 会在你授予的权限范围内操作你的电脑，包括你从已配对设备控制它们时。请检查它们做了什么，并做好备份。",
           "你接入的模型提供商和 Agent 工具是独立的服务，适用它们自己的条款和费用。",
           "目前不收取任何费用。如果以后收费，我们会在你付款前告知价格。",
@@ -415,35 +415,35 @@ export const dict: MarketingDict = {
       {
         heading: "源代码许可",
         body: [
-          "Cocurdex 源代码以 Functional Source License 1.1 版、ALv2 Future License（FSL-1.1-ALv2）发布在 GitHub 上的 Cocurdex 仓库中。你使用、复制、修改和再分发源代码的权利由该许可而非本条款规定。第三方组件适用其各自的许可。",
+          "Windilo 源代码以 Functional Source License 1.1 版、ALv2 Future License（FSL-1.1-ALv2）发布在 GitHub 上的 Windilo 仓库中。你使用、复制、修改和再分发源代码的权利由该许可而非本条款规定。第三方组件适用其各自的许可。",
           "在遵守本条款的前提下，我们另外授予你个人的、非独占的许可，在你拥有或控制的设备上安装和使用我们分发的 App。该许可是对源代码许可下你所享有权利的补充，不构成限制。除此之外，本条款适用于我们分发的 App 和我们运营的在线服务。",
         ],
       },
       {
         heading: "预发布软件",
         body: [
-          "Cocurdex 仍在积极开发中。我们可能增加、修改或移除功能，某次更新也可能改变某项功能的行为。部分版本会标注为 Beta。我们不承诺任何功能、平台或服务会一直可用。",
+          "Windilo 仍在积极开发中。我们可能增加、修改或移除功能，某次更新也可能改变某项功能的行为。部分版本会标注为 Beta。我们不承诺任何功能、平台或服务会一直可用。",
         ],
       },
       {
         heading: "你的内容和你的责任",
         body: [
-          "你用 Cocurdex 创建或处理的代码、文件、提示词、对话记录、笔记、Issue、Deck 和其他内容，其全部权利都归你所有。我们不主张对你内容的所有权。App 的设计目标是把这些内容保存在你的设备上，除隐私政策所述情形外，不会上传给我们。",
-          "Cocurdex 会启动 AI Agent，它们可以在你设定的权限内读取和修改文件、运行命令、访问网络。使用哪些 Agent、模型、权限和工作区由你选择。Agent 可能出错、执行错误的命令或损坏文件，AI 模型的输出也可能有误、不安全或侵犯他人权利。请检查 Agent 的操作，在依赖其输出前先核对，并备份重要数据。",
+          "你用 Windilo 创建或处理的代码、文件、提示词、对话记录、笔记、Issue、Deck 和其他内容，其全部权利都归你所有。我们不主张对你内容的所有权。App 的设计目标是把这些内容保存在你的设备上，除隐私政策所述情形外，不会上传给我们。",
+          "Windilo 会启动 AI Agent，它们可以在你设定的权限内读取和修改文件、运行命令、访问网络。使用哪些 Agent、模型、权限和工作区由你选择。Agent 可能出错、执行错误的命令或损坏文件，AI 模型的输出也可能有误、不安全或侵犯他人权利。请检查 Agent 的操作，在依赖其输出前先核对，并备份重要数据。",
         ],
       },
       {
         heading: "远程访问与设备授权",
         body: [
-          "远程访问让已配对的手机或浏览器查看和控制你的电脑。请只配对你拥有或有权使用的设备，并且只用 Cocurdex 访问你拥有或有权控制的电脑。",
-          "根据你授予的权限，已配对设备可以启动在你电脑上运行命令和修改文件的 Agent、批准它们的请求，以及读取你的文件。请妥善保管配对码、安全码、邀请凭据和已配对的设备。你可以随时在「已配对设备」中，或通过 cocurdex host revoke，限制每台设备的权限或撤销设备。",
+          "远程访问让已配对的手机或浏览器查看和控制你的电脑。请只配对你拥有或有权使用的设备，并且只用 Windilo 访问你拥有或有权控制的电脑。",
+          "根据你授予的权限，已配对设备可以启动在你电脑上运行命令和修改文件的 Agent、批准它们的请求，以及读取你的文件。请妥善保管配对码、安全码、邀请凭据和已配对的设备。你可以随时在「已配对设备」中，或通过 windilo host revoke，限制每台设备的权限或撤销设备。",
           "我们使用端到端加密和设备批准来保护远程连接，但没有任何安全措施是完美的，我们无法保证永远不会发生未经授权的访问。这不限制我们依适用法律对自身过失应承担的责任。",
         ],
       },
       {
         heading: "第三方服务",
         body: [
-          "Cocurdex 会与不由我们运营的服务配合使用，例如模型提供商（如 Anthropic、OpenAI 和 Google）、Agent CLI、GitHub、Tailscale、rsrs、Apple 和 Google。其中许多服务需要你自己的账号、API Key 或订阅，并可能单独收费。它们依据各自的条款和隐私政策处理你发送给它们的内容，你在这些服务上的账号、费用和用量限制由你自己负责。",
+          "Windilo 会与不由我们运营的服务配合使用，例如模型提供商（如 Anthropic、OpenAI 和 Google）、Agent CLI、GitHub、Tailscale、rsrs、Apple 和 Google。其中许多服务需要你自己的账号、API Key 或订阅，并可能单独收费。它们依据各自的条款和隐私政策处理你发送给它们的内容，你在这些服务上的账号、费用和用量限制由你自己负责。",
           "我们无法控制第三方服务，也不保证它们的可用性、准确性或输出。在适用法律允许的范围内，我们不对其负责，但因我们违反本条款或适用法律而造成的损失除外。",
         ],
       },
@@ -455,7 +455,7 @@ export const dict: MarketingDict = {
       },
       {
         heading: "使用规范",
-        body: ["你不得利用 Cocurdex 或我们的服务："],
+        body: ["你不得利用 Windilo 或我们的服务："],
         items: [
           "违反法律或侵犯他人权利；",
           "未经许可访问他人的计算机、账号或数据；",
@@ -467,13 +467,13 @@ export const dict: MarketingDict = {
       {
         heading: "费用",
         body: [
-          "Cocurdex 及其服务目前免费。如果我们推出付费方案或付费服务，会在收费前展示价格、所含内容以及包括计费、续费、取消和退款在内的附加条款，未经你同意不会收取任何费用。付费服务的价格或条款变更，会按你所在地法律的要求在适用于你之前告知你。",
+          "Windilo 及其服务目前免费。如果我们推出付费方案或付费服务，会在收费前展示价格、所含内容以及包括计费、续费、取消和退款在内的附加条款，未经你同意不会收取任何费用。付费服务的价格或条款变更，会按你所在地法律的要求在适用于你之前告知你。",
         ],
       },
       {
         heading: "商标与反馈",
         body: [
-          "Cocurdex 及其标志和图标是 softmeta LLC 的商标。Cocurdex 仓库中的商标政策说明了你可以如何提及它们；除此之外，本条款不授予你使用它们的任何权利。",
+          "Windilo 及其标志和图标是 softmeta LLC 的商标。Windilo 仓库中的商标政策说明了你可以如何提及它们；除此之外，本条款不授予你使用它们的任何权利。",
           "如果你向我们提供反馈或建议，我们可以使用，且对你不负任何义务。代码贡献适用仓库中的贡献条款。",
         ],
       },
@@ -487,65 +487,65 @@ export const dict: MarketingDict = {
       {
         heading: "免责声明",
         body: [
-          "在适用法律允许的最大范围内，Cocurdex 和我们的服务按「现状」和「现有」提供，不附带任何明示或默示的保证，包括适销性、特定用途适用性和不侵权的保证。在同样的范围内，我们不保证 Cocurdex 没有错误、不会中断、不会丢失数据，也不保证任何 Agent 或模型的输出准确或安全。",
+          "在适用法律允许的最大范围内，Windilo 和我们的服务按「现状」和「现有」提供，不附带任何明示或默示的保证，包括适销性、特定用途适用性和不侵权的保证。在同样的范围内，我们不保证 Windilo 没有错误、不会中断、不会丢失数据，也不保证任何 Agent 或模型的输出准确或安全。",
         ],
       },
       {
         heading: "责任限制",
         body: [
-          "在适用法律允许的最大范围内，对于因 Cocurdex 或本条款引起或与之相关的任何间接、附带、特殊、后果性或惩罚性损害，以及数据、代码、利润或收入的损失，即使我们已被告知可能发生，softmeta LLC 也不承担责任。在同样的范围内，我们就与 Cocurdex 或本条款相关的全部索赔承担的总责任，以下列两者中较高者为限：索赔前 12 个月内你为 Cocurdex 向我们支付的金额，或 100 美元。",
+          "在适用法律允许的最大范围内，对于因 Windilo 或本条款引起或与之相关的任何间接、附带、特殊、后果性或惩罚性损害，以及数据、代码、利润或收入的损失，即使我们已被告知可能发生，softmeta LLC 也不承担责任。在同样的范围内，我们就与 Windilo 或本条款相关的全部索赔承担的总责任，以下列两者中较高者为限：索赔前 12 个月内你为 Windilo 向我们支付的金额，或 100 美元。",
           "上述限制仅在你所在地法律允许的范围内适用，可能不适用于你。本条款中的任何内容都不限制或排除依法不得限制或排除的责任或法定消费者权利，包括因过失造成死亡或人身伤害的责任以及欺诈责任。",
         ],
       },
       {
         heading: "欧洲经济区、英国及其他地区的消费者",
         body: [
-          "如果你以消费者身份使用 Cocurdex，你所在国家强制性消费者保护法赋予你的所有权利和救济都不受影响。本条款中的任何内容，包括免责声明、责任限制以及法律适用和管辖法院的约定，都不会剥夺这些权利。",
+          "如果你以消费者身份使用 Windilo，你所在国家强制性消费者保护法赋予你的所有权利和救济都不受影响。本条款中的任何内容，包括免责声明、责任限制以及法律适用和管辖法院的约定，都不会剥夺这些权利。",
         ],
       },
       {
         heading: "停止使用",
         body: [
-          "你可以随时卸载 Cocurdex 并撤销已配对的设备，以停止使用。如果你违反本条款，我们可以终止你对我们服务的访问。关于你的内容、商标与反馈、免责声明、责任限制以及适用法律的条款，在你停止使用后继续有效。",
+          "你可以随时卸载 Windilo 并撤销已配对的设备，以停止使用。如果你违反本条款，我们可以终止你对我们服务的访问。关于你的内容、商标与反馈、免责声明、责任限制以及适用法律的条款，在你停止使用后继续有效。",
         ],
       },
       {
         heading: "出口管制与制裁",
         body: [
-          "你不得在违反美国出口管制或制裁法律的情况下使用 Cocurdex 或我们的服务；如果这些法律禁止你获得它们，你也不得使用。",
+          "你不得在违反美国出口管制或制裁法律的情况下使用 Windilo 或我们的服务；如果这些法律禁止你获得它们，你也不得使用。",
         ],
       },
       {
         heading: "适用法律与争议解决",
         body: [
-          "本条款适用美国怀俄明州法律及适用的美国联邦法律，不考虑冲突法规则。在适用法律允许的范围内，因本条款或 Cocurdex 引起或与之相关的争议，由位于怀俄明州的州法院或联邦法院管辖，你和我们均同意接受其管辖。",
+          "本条款适用美国怀俄明州法律及适用的美国联邦法律，不考虑冲突法规则。在适用法律允许的范围内，因本条款或 Windilo 引起或与之相关的争议，由位于怀俄明州的州法院或联邦法院管辖，你和我们均同意接受其管辖。",
           "如果你是消费者，上述法律选择不会剥夺你居住国强制性法律对你的保护；如该等法律允许，你也可以在你居住地的法院提起诉讼。",
         ],
       },
       {
         heading: "其他",
         body: [
-          "本条款连同隐私政策和源代码许可，构成你与我们之间关于 Cocurdex 的完整协议。如果本条款的某一部分被认定无法执行，其余部分仍然有效。我们未立即执行某项条款，不代表放弃日后执行的权利。未经我们同意，你不得转让本条款下的权利；我们可以在合并、收购或资产出售中转让我们的权利，但不得因此减损你作为消费者的权利。",
+          "本条款连同隐私政策和源代码许可，构成你与我们之间关于 Windilo 的完整协议。如果本条款的某一部分被认定无法执行，其余部分仍然有效。我们未立即执行某项条款，不代表放弃日后执行的权利。未经我们同意，你不得转让本条款下的权利；我们可以在合并、收购或资产出售中转让我们的权利，但不得因此减损你作为消费者的权利。",
         ],
       },
       {
         heading: "条款变更",
         body: [
-          "当我们调整 Cocurdex 或我们的服务、出于法律、监管或安全原因，或为了让条款更清楚时，我们可能修改本条款。我们会在此发布新条款并修改上方的日期。如果变更是实质性的，我们会在生效前的合理时间内在本站说明。",
-          "变更自所述日期起生效，不适用于此前发生的事项。如果你不同意变更，请在变更生效前停止使用并卸载 Cocurdex；生效后继续使用即表示你接受更新后的条款。这不影响你依消费者保护法享有的终止协议或其他救济的权利。",
+          "当我们调整 Windilo 或我们的服务、出于法律、监管或安全原因，或为了让条款更清楚时，我们可能修改本条款。我们会在此发布新条款并修改上方的日期。如果变更是实质性的，我们会在生效前的合理时间内在本站说明。",
+          "变更自所述日期起生效，不适用于此前发生的事项。如果你不同意变更，请在变更生效前停止使用并卸载 Windilo；生效后继续使用即表示你接受更新后的条款。这不影响你依消费者保护法享有的终止协议或其他救济的权利。",
         ],
       },
     ],
     contactHeading: "联系方式",
-    contactBody: "关于本条款或 Cocurdex 的问题或投诉，请联系 softmeta LLC：",
+    contactBody: "关于本条款或 Windilo 的问题或投诉，请联系 softmeta LLC：",
   },
   support: {
     pageTitle: "支持",
-    metaDescription: "获取 Cocurdex 桌面端、CLI、iOS 和 Android 的帮助。",
+    metaDescription: "获取 Windilo 桌面端、CLI、iOS 和 Android 的帮助。",
     eyebrow: "支持",
-    heading: "获取 Cocurdex 帮助",
+    heading: "获取 Windilo 帮助",
     intro:
-      "Cocurdex 处于预发布阶段，不提供支持 SLA。通过以下渠道可以直接联系到开发团队。",
+      "Windilo 处于预发布阶段，不提供支持 SLA。通过以下渠道可以直接联系到开发团队。",
     channels: [
       {
         id: "email" as const,
@@ -556,7 +556,7 @@ export const dict: MarketingDict = {
       {
         id: "issues" as const,
         title: "Bug 反馈和功能建议",
-        body: "请附上 Cocurdex 版本、操作系统、所用 Agent 和复现步骤。不要附带凭据、私有代码或对话记录。",
+        body: "请附上 Windilo 版本、操作系统、所用 Agent 和复现步骤。不要附带凭据、私有代码或对话记录。",
         linkLabel: "GitHub Issues",
       },
       {
@@ -589,7 +589,7 @@ export const dict: MarketingDict = {
       {
         question: "怎么移除手机或删除我的数据？",
         answer:
-          "Cocurdex 没有需要删除的账号。在电脑的 Paired devices 里撤销这台手机，然后卸载 App。你的会话和设置都在电脑上，可以在电脑上删除。",
+          "Windilo 没有需要删除的账号。在电脑的 Paired devices 里撤销这台手机，然后卸载 App。你的会话和设置都在电脑上，可以在电脑上删除。",
         docPath: "/docs/concepts/workspaces-and-data/",
       },
     ],

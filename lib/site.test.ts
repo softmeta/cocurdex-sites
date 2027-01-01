@@ -12,7 +12,7 @@ describe("download builds", () => {
   it("keeps desktop installers on /releases/latest", () => {
     for (const build of desktopDownloads) {
       expect(build.href).toContain(
-        "https://github.com/softmeta/cocurdex/releases/latest/download/",
+        "https://github.com/softmeta/windilo/releases/latest/download/",
       );
     }
   });

@@ -4,7 +4,7 @@
 
 ## Source
 
-<!-- 这次在记录的 cocurdex PR 或 commit。纯站内改动写 n/a，并说明原因。 -->
+<!-- 这次在记录的 windilo PR 或 commit。纯站内改动写 n/a，并说明原因。 -->
 
 ## Testing
 

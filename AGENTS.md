@@ -1,8 +1,8 @@
 # Agent instructions
 
-Public marketing site and product docs for [cocurdex.com](https://cocurdex.com).
+Public marketing site and product docs for [windilo.com](https://windilo.com).
 Most pull requests sync user-visible behavior from
-[softmeta/cocurdex](https://github.com/softmeta/cocurdex).
+[softmeta/windilo](https://github.com/softmeta/windilo).
 
 Keep this file short. Risk tiers and who must approve:
 [docs/REVIEW-POLICY.md](docs/REVIEW-POLICY.md).
@@ -52,7 +52,7 @@ Visual changes need screenshots in the Testing section.
 
 ## Review
 
-Fill in the PR template, including Source (the cocurdex PR or commit), Risk,
+Fill in the PR template, including Source (the windilo PR or commit), Risk,
 and How to revert. After 3 review rounds, stop and reconsider the approach
 instead of looping with the reviewer. Re-reviews look at the new diff only,
 not comments already posted.
